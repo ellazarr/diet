@@ -1,0 +1,21 @@
+<!-- הדביקו את הקטע הזה בקובץ public/index.html של אתר הגלריה, ממש לפני התגית </body> -->
+<!-- ואז: firebase deploy --only hosting -->
+<style>
+  .diet-fabs{position:fixed;left:14px;bottom:16px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+  .diet-fab{position:relative;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#1f7a58,#0f4a3a);color:#ffe9a8;border:2px solid #b88a2e;box-shadow:0 8px 20px rgba(0,0,0,.3);
+    text-decoration:none;transition:transform .2s}
+  .diet-fab:hover{transform:scale(1.1)}
+  .diet-fab svg{width:28px;height:28px}
+  .diet-fab::after{content:attr(data-tip);position:absolute;left:66px;white-space:nowrap;background:#12372c;color:#fff;padding:4px 12px;
+    border-radius:99px;font:13px Arial,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;border:1px solid #b88a2e}
+  .diet-fab:hover::after{opacity:1}
+</style>
+<nav class="diet-fabs" aria-label="מעבר לאתר התחרות">
+  <a class="diet-fab" href="https://legendary-lollipop-02ea17.netlify.app/" data-tip="תחרות דיאטה משפחתית" aria-label="תחרות דיאטה משפחתית">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M7.5 20h9M4 7h16"/><path d="M4 7l-2.5 6.5a3.2 3.2 0 0 0 5 0L4 7zM20 7l-2.5 6.5a3.2 3.2 0 0 0 5 0L20 7z"/></svg>
+  </a>
+  <a class="diet-fab" href="https://legendary-lollipop-02ea17.netlify.app/tree.html" data-tip="עץ המשפחה" aria-label="עץ המשפחה">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.6"/><circle cx="5.5" cy="19" r="2.6"/><circle cx="18.5" cy="19" r="2.6"/><path d="M12 7.6v5M12 12.6H5.5v3.8M12 12.6h6.5v3.8"/></svg>
+  </a>
+</nav>

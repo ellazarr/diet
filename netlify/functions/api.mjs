@@ -66,6 +66,7 @@ export default async req=>{
   return new Response(r.data,{headers:{"content-type":md.type||"application/octet-stream","content-disposition":img?"inline":"attachment; filename*=UTF-8''"+encodeURIComponent(md.name||"file"),"x-content-type-options":"nosniff","cache-control":"private, max-age=86400"}})}
  if(req.method==="GET"&&act==="pushkey")return J({key:await vapidPublic(st)});
  const pub=(await st.get("public",{type:"json"}))||SEED();
+ if(req.method==="GET"&&act==="family")return J({family:pub.family||[]});
  const priv=(await st.get("priv",{type:"json"}))||{};let dirty=false;
  Object.entries(priv).forEach(([id,p])=>{if(migrate(p))dirty=true;if(mig3(pub,id,p))dirty=true});
  PATCH.forEach(([wk,id,v])=>{const k=wk+"__"+id;if(pub.members[id]&&!pub.members[id].claimed&&!(k in pub.entries)){pub.entries[k]=v;dirty=true}});

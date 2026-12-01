@@ -572,6 +572,14 @@ h2[id],#weekly{scroll-margin-top:14px}
 .t-bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width 1.4s}
 .t-b{font-size:14px;min-height:20px;letter-spacing:2px}
 @media(max-width:640px){.tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tile{min-width:148px;scroll-snap-align:start}}
+
+.fabs{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;flex-direction:column;gap:10px}
+.fab{position:relative;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#1f7a58,#0f4a3a);color:#ffe9a8;border:2px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.3);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.fab:hover,.fab:focus-visible{transform:scale(1.1);box-shadow:0 12px 26px rgba(0,0,0,.4);outline:none}
+.fab svg{width:28px;height:28px}
+.fab::after{content:attr(data-tip);position:absolute;left:66px;white-space:nowrap;background:#12372c;color:#fff;padding:4px 12px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;border:1px solid var(--gold)}
+.fab:hover::after,.fab:focus-visible::after{opacity:1}
+@media print{.fabs,.rail,#chatBtn{display:none!important}}
 </style>
 </head>
 <body>
@@ -623,11 +631,8 @@ h2[id],#weekly{scroll-margin-top:14px}
    <li><b>היסטוריה ועריכה:</b> באזור האישי רואים את כל השקילות ואפשר לערוך או למחוק אותן בכל עת. האחוזים והנקודות מתעדכנים לבד.</li>
    <li><b>תאריכים:</b> כל התאריכים באתר מחושבים אוטומטית לפי הלוח העברי.</li>
   </ol></div>
-  <h2 class="reveal" id="s-tree">👪 עץ המשפחה <span class="fmbtns"><button class="sec" onclick="famZoom(-1)" title="הקטנה">➖</button><button class="sec" onclick="famZoom(1)" title="הגדלה">➕</button><button class="sec" id="famMgr" hidden onclick="famAdmin()">✏️ עריכה</button></span></h2>
-  <div class="card reveal famcard"><div class="tree-wrap" id="treeWrap"><div id="tree"></div></div></div>
-  <h2 class="reveal" id="s-gallery">📸 גלריה משפחתית</h2>
-  <div class="card reveal" id="galCard"><div class="note" style="margin:0 0 10px">הגלריה המשפחתית של משפחת דיסלדורף. ההתחברות בחשבון גוגל מתבצעת בתוך הגלריה.</div><div class="actions" style="margin:0 0 10px"><a class="btn" href="https://duseldorp-family.web.app/" target="_blank" rel="noopener">פתיחה במסך מלא ↗</a></div><iframe id="galFrame" title="גלריה משפחתית" loading="lazy" allow="clipboard-write; fullscreen" src="https://duseldorp-family.web.app/" style="width:100%;height:620px;border:1px solid var(--line);border-radius:14px;background:var(--bg)"></iframe></div>
 </main>
+<nav class="fabs" aria-label="מעבר בין דפי האתר"><a class="fab" href="https://duseldorp-family.web.app/" data-tip="גלריית תמונות" aria-label="גלריית תמונות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></a><a class="fab" href="/tree.html" data-tip="עץ המשפחה" aria-label="עץ המשפחה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><circle cx="5.5" cy="19" r="2.6"/><circle cx="18.5" cy="19" r="2.6"/><path d="M12 7.6v5M12 12.6H5.5v3.8M12 12.6h6.5v3.8"/></svg></a></nav>
 <nav class="rail" id="rail" aria-label="ניווט בין קטגוריות"></nav>
 <button id="chatBtn" aria-label="צ'אט המשפחה">💬 צ'אט<i id="chatBadge" hidden></i></button>
 <aside id="chat" aria-label="צ'אט המשפחה">
@@ -798,7 +803,7 @@ function render(){
  tick("tkJokes",say("joke","😄"),"עדיין אין בדיחות");
  renderExtras(P,W,RW,cnt);
  renderPoll(P,W);
- renderFamily();renderRibbon();
+ renderRibbon();
  if(CH.open)chatRender();
  countUp();
 }
@@ -873,7 +878,7 @@ A.area=async()=>{
  IS_ADMIN=!!p.admin;
  const me0=memOf(cur),pz=isPaused(me0);
  const pauseBox=`<div class="box"><b>⏸ השהיית ההשתתפות שלי</b><div class="note">${pz?"אתה מושהה"+(me0.pause<"9999"?" עד "+esc(dm(me0.pause)):" עד שתחזור")+". לא מהמרים עליך, ולא מחכים לעדכון שלך.":"אם אתה יוצא לתקופה: לא יהמרו עליך ולא יחכו לעדכון השקילה שלך."}</div>${pz?`<div class="actions"><button onclick="A.pause(null)">▶ חזרה לתחרות</button></div>`:`<div class="g2"><select id="ps_d"><option value="7">שבוע</option><option value="14">שבועיים</option><option value="30">חודש</option><option value="90">3 חודשים</option><option value="forever">עד שאחזור</option><option value="date">עד תאריך…</option></select><input type="date" id="ps_x"></div><div class="actions"><button onclick="A.pause('go')">⏸ השהיה</button></div>`}</div>`;
- const famBox=true?`<div class="box"><b>👪 עץ המשפחה (כולם יכולים לערוך)</b><div class="note">הוספת בני משפחה עם ימי הולדת וימי נישואין. הם מופיעים בעץ המשפחה בתחתית האתר, והאתר מאחל מזל טוב לקראת האירועים ובמהלכם.</div><div class="actions"><button onclick="famAdmin()">ניהול עץ המשפחה</button></div></div>`:"";
+ const famBox=true?`<div class="box"><b>👪 עץ המשפחה (כולם יכולים לערוך)</b><div class="note">עץ המשפחה נמצא בדף נפרד. אפשר להוסיף שם בני משפחה עם ימי הולדת וימי נישואין, והאתר מאחל מזל טוב לקראת האירועים ובמהלכם.</div><div class="actions"><button onclick="location.href='/tree.html'">פתיחת עץ המשפחה</button></div></div>`:"";
  const bw=betWeek();
  const predBox=`<div class="box"><b>🎲 הימור: מי ינצח בשבוע ${esc(hl(bw))}?</b><div class="g2"><select id="pr_g">${D.ms.filter(x=>x.claimed&&!isPaused(x)).sort((a,b)=>famRank(a)-famRank(b)).map(x=>`<option value="${esc(x.id)}" ${(p.mypreds||{})[bw]===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select><button onclick="A.pred('${bw}')">שמירת הימור</button></div>${(p.mypreds||{})[bw]?`<div class="actions"><button class="sec" onclick="A.predDel('${bw}')">🗑️ ביטול ההימור</button></div>`:""}<div class="note">אפשר להמר ולשנות עד יום חמישי בחצות (00:00 ליל שישי). ניחוש נכון שווה נקודה, וההימורים אנונימיים: אף אחד לא רואה מי הימר על מי.</div></div>`;
  const legN=p.legacy&&p.legacy.w?Object.keys(p.legacy.w).length:0;
@@ -1153,7 +1158,7 @@ setInterval(betCountdown,30000);
 function betSwitch(){const c=chatTok();if(c){delete TOK[c.id];saveTok()}MYB={};A.close();updateWho();if(D)predRender(D.ms,D.ws);$("bMe").click()}
 let myId="";
 async function loadMyBets(){const c=chatTok();myId=c?c.id:"";if(!c){MYB={};if(D)predRender(D.ms,D.ws);return}
- const r=await api("mybets",{token:c.t});MYB=r.mine||{};IS_ADMIN=!!r.admin;if(D){predRender(D.ms,D.ws);$("famMgr").hidden=!chatTok()}}
+ const r=await api("mybets",{token:c.t});MYB=r.mine||{};IS_ADMIN=!!r.admin;if(D){predRender(D.ms,D.ws)}}
 function updateWho(){const c=chatTok(),t=c&&D?"👤 "+(memOf(c.id).name||"האזור האישי")+" · מחובר":"👤 האזור האישי";const b=$("bMe");if(b.textContent!==t)b.textContent=t}
 setInterval(()=>{updateWho();const c=chatTok(),id=c?c.id:"";if(id!==myId)loadMyBets()},1500);
 function betPick(id){
@@ -1511,6 +1516,7 @@ async function pushOff(){const c=chatTok();try{const reg=await navigator.service
 $("chBell").onclick=pushUi;
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 if(location.hash==="#chat")setTimeout(()=>chatToggle(true),1500);
+if(location.hash==="#me")setTimeout(()=>$("bMe").click(),1200);
 window.addEventListener("hashchange",()=>{if(location.hash==="#chat")chatToggle(true)});
 setInterval(()=>{if(document.hidden)return;chTick++;if(CH.open||chTick%18===0)chatLoad()},5000);
 
@@ -1575,109 +1581,7 @@ function renderRibbon(){const el=$("famRibbon"),R=famWeekEvents(),ti=R.todayIdx,
   +row("השבוע היה:",before)+row("בהמשך השבוע:",later)+row("בשבוע הבא יהיה:",next)
   +(before.length||later.length||next.length?`<div class="fr-soon">מזל טוב לכל החוגגים!</div>`:"");
  if(td.length)try{const k="famconf"+ilToday();if(!localStorage.getItem(k)){localStorage.setItem(k,"1");confetti()}}catch(x){}}
-/* פריסת העץ */
-function famLayout(F){
- const CW=200,CH=118,SPG=28,GAPX=32,ROWH=210,TOP=46,GUT=70;
- const byId=Object.fromEntries(F.map(p=>[p.id,p]));
- const ord=ordKey;
- const unitOf={},units=[];
- F.forEach(p=>{if(unitOf[p.id])return;const sp=p.spouse&&byId[p.spouse];let mem=[p];if(sp&&!unitOf[sp.id])mem=[p,sp];
-  if(mem.length===2&&mem[1].gender==="m"&&mem[0].gender!=="m")mem.reverse();
-  const u={mem,kids:[],parent:null};units.push(u);mem.forEach(m=>unitOf[m.id]=u)});
- units.forEach(u=>{for(const m of u.mem){const pu=(m.father&&unitOf[m.father])||(m.mother&&unitOf[m.mother]);if(pu&&pu!==u){u.parent=pu;u.anchor=u.mem.indexOf(m);break}}});
- units.forEach(u=>{let x=u,n=0;while(x.parent&&n<60){x=x.parent;n++}if(n>=60){u.parent=null}});
- units.forEach(u=>{if(u.parent)u.parent.kids.push(u)});
- units.forEach(u=>u.kids.sort((a,b)=>Math.min(...a.mem.map(ord))-Math.min(...b.mem.map(ord))));
- const uw=u=>u.mem.length*CW+(u.mem.length-1)*SPG;
- let maxD=0;
- const measure=(u,d)=>{u.depth=d;maxD=Math.max(maxD,d);u.kids.forEach(k=>measure(k,d+1));u.kw=u.kids.reduce((s,k)=>s+k.sw,0)+Math.max(0,u.kids.length-1)*GAPX;u.sw=Math.max(uw(u),u.kw)};
- const place=(u,x0)=>{
-  if(u.kids.length){let cx=x0+(u.sw-u.kw)/2;u.kids.forEach(k=>{place(k,cx);cx+=k.sw+GAPX});
-   const f=u.kids[0],l=u.kids[u.kids.length-1],mid=((f.x+uw(f)/2)+(l.x+uw(l)/2))/2;u.x=mid-uw(u)/2}
-  else u.x=x0+(u.sw-uw(u))/2};
- const roots=units.filter(u=>!u.parent);
- let cur=0;roots.forEach(r=>{measure(r,0);place(r,cur);cur+=r.sw+GAPX*2});
- const W=Math.max(CW,cur-GAPX*2),H=(maxD+1)*ROWH+TOP;
- const flip=(x,w)=>W-(x+w),nodes=[],links=[],rings=[];const _CH=CH;
- units.forEach(u=>{
-  u.mem.forEach((m,i)=>{const x=u.x+i*(CW+SPG);nodes.push({p:m,left:flip(x,CW),top:u.depth*ROWH+TOP,depth:u.depth})});
-  const top=u.depth*ROWH+TOP,uc=W-(u.x+uw(u)/2);
-  if(u.mem.length===2)rings.push({x:W-(u.x+CW+SPG/2)-17,y:top+CH/2-17,a:u.mem[0]});
-  if(u.kids.length){const y1=top+CH,ym=y1+(ROWH-CH)/2,xs=u.kids.map(k=>W-(k.x+(k.anchor||0)*(CW+SPG)+CW/2));
-   const xl=Math.min(uc,...xs),xr=Math.max(uc,...xs);
-   links.push(`M${uc} ${y1}V${ym}`,`M${xl} ${ym}H${xr}`);
-   u.kids.forEach((k,i)=>links.push(`M${xs[i]} ${ym}V${k.depth*ROWH+TOP}`))}});
- return{nodes,links,rings,W:W+GUT,TW:W,H}}
-function renderFamily(){const el=$("tree"),wrap=$("treeWrap");$("famMgr").hidden=!chatTok();
- if(!FAM_L.length){el.style.cssText="";wrap.style.height="auto";el.innerHTML=`<div class="empty">עץ המשפחה עוד לא הוגדר${chatTok()?". אפשר להוסיף בני משפחה דרך כפתור העריכה.":". אחרי כניסה לאזור האישי אפשר להוסיף בני משפחה."}</div>`;return}
- const L=famLayout(FAM_L),evs=famEvents(),bd={};evs.forEach(e=>{if(e.t==="b")bd[e.p.id]=e.o});
- const an={};evs.forEach(e=>{if(e.t==="a"){an[e.p.id]=e.o;an[e.q.id]=e.o}});
- const cards=L.nodes.map(n=>{const p=n.p,o=bd[p.id],td=o&&o.days===0,soon=o&&o.days>0&&o.days<=7;
-  return `<div class="fm-card g${n.depth%4} ${p.dead?"dead":""} ${td?"today":""}" style="left:${n.left}px;top:${n.top}px" tabindex="0" role="button" aria-label="${esc(p.name)}" onclick="famOpen('${esc(p.id)}')" onkeydown="if(event.key==='Enter')famOpen('${esc(p.id)}')"><div class="fm-av">${p.photoId?`<img src="/api/file/${esc(p.photoId)}" alt="">`:famInit(p)}</div><b class="fm-n">${famName(p)}</b><small class="fm-d">${p.birth?"🎂 "+esc(famBirthTxt(p)):"&nbsp;"}</small>${td?`<span class="fm-b">🎉 היום!</span>`:soon?`<span class="fm-b">בעוד ${o.days} ימים</span>`:""}</div>`}).join("");
- const rings=L.rings.map(r=>{const a=r.a,sp=FAM_L.find(x=>x.id===a.spouse),o=an[a.id];
-  const tip=a.anniv?"נישואין: "+(a.anniv.k==="h"?gem(a.anniv.d)+" "+a.anniv.m:a.anniv.date.split("-").reverse().join(".")):"";
-  return `<div class="fm-ring" style="left:${r.x}px;top:${r.y}px" title="${esc(tip)}">${o&&o.days===0?"🎉":"💍"}</div>`}).join("");
- const gens=[...new Map(L.nodes.map(n=>[n.depth,n.top])).entries()].map(([dp,tp])=>`<div class="fm-gen" style="left:${L.TW+10}px;top:${tp+30}px">דור ${gem(dp+1)}</div>`).join("");
- el.innerHTML=`<svg class="fm-lines" width="${L.W}" height="${L.H}">${L.links.map(d=>`<path d="${d}"/>`).join("")}</svg>${cards}${rings}${gens}`;
- const cw=wrap.clientWidth,sc=(cw?Math.max(.78,Math.min(1,(cw-6)/L.W)):1)*FZ;
- el.style.width=L.W+"px";el.style.height=L.H+"px";el.style.transform=`scale(${sc})`;wrap.style.height=Math.round((L.H+12)*sc)+"px";
- if(sc<1)wrap.scrollLeft=0;else wrap.scrollLeft=wrap.scrollWidth}
-let FZ=1;function famZoom(d){FZ=Math.max(.6,Math.min(1.8,Math.round((FZ+d*.2)*10)/10));renderFamily()}
-let famRz=0;addEventListener("resize",()=>{clearTimeout(famRz);famRz=setTimeout(()=>{if(FAM_L.length)renderFamily()},250)});
-function famOpen(id){const p=FAM_L.find(x=>x.id===id);if(!p)return;
- const nm=i=>{const x=FAM_L.find(y=>y.id===i);return x?esc(x.name):""};
- const evs=famEvents(),b=evs.find(e=>e.key==="b"+id),sp=p.spouse?FAM_L.find(x=>x.id===p.spouse):null,an=sp?evs.find(e=>e.key==="a"+[p.id,p.spouse].sort().join("-")):null;
- const kids=FAM_L.filter(x=>x.father===id||x.mother===id);
- const dstr=iso=>new Date(iso+"T12:00:00Z").toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
- const when=o=>o.days===0?"היום! 🎉":o.days===1?"מחר":"בעוד "+o.days+" ימים";
- const bl=p.birth?(p.birth.k==="h"?`${gem(p.birth.d)} ${p.birth.m}${p.birth.y?" "+gemYear(p.birth.y):""}`:`${p.birth.date.split("-").reverse().join(".")} (${hl(p.birth.date)})`):"";
- const al=p.anniv?(p.anniv.k==="h"?`${gem(p.anniv.d)} ${p.anniv.m}${p.anniv.y?" "+gemYear(p.anniv.y):""}`:`${p.anniv.date.split("-").reverse().join(".")} (${hl(p.anniv.date)})`):"";
- open(`<div class="bconf">${famAvHtml(p,96)}<h3>${famName(p)}</h3>
-  ${p.birth?`<div class="sub">🎂 תאריך לידה: ${esc(bl)}</div>`:""}
-  ${b?`<div class="note">יום ההולדת הבא: ${esc(dstr(b.o.date))} · ${when(b.o)}${b.o.n>0?" · יהיו "+b.o.n:""}</div>`:""}
-  ${sp?`<div class="sub">💍 בן/בת זוג: ${esc(sp.name)}${al?" · נישואין: "+esc(al):""}</div>`:""}
-  ${an?`<div class="note">יום הנישואין הבא: ${esc(dstr(an.o.date))} · ${when(an.o)}${an.o.n>0?" · "+an.o.n+" שנים":""}</div>`:""}
-  ${(p.father||p.mother)?`<div class="sub">הורים: ${[nm(p.father),nm(p.mother)].filter(Boolean).join(" ו")}</div>`:""}
-  ${kids.length?`<div class="sub">ילדים: ${kids.map(k=>esc(k.name)).join(", ")}</div>`:""}
-  <div class="actions" style="justify-content:center">${chatTok()?`<button onclick="famForm('${esc(id)}')">✏️ עריכה</button>`:""}<button class="sec" onclick="A.close()">סגירה</button></div></div>`)}
-/* ניהול (רק מנהל האתר) */
-function famAdmin(){if(!chatTok())return open(`<h3>עץ המשפחה</h3><p>כדי לערוך צריך להיכנס לאזור האישי.</p><div class="actions"><button onclick="A.close();$('bMe').click()">כניסה</button></div>`);
- const rows=FAM_L.map(p=>`<div class="sch-row"><div><b>${famName(p)}</b><small>${p.birth?"🎂 "+esc(famBirthTxt(p)):"ללא תאריך לידה"}${p.spouse?" · 💍 "+esc((FAM_L.find(x=>x.id===p.spouse)||{}).name||""):""}</small></div><button class="sec" onclick="famForm('${esc(p.id)}')">✏️</button><button class="sec" onclick="famDel('${esc(p.id)}')">🗑️</button></div>`).join("")||`<div class="empty">עוד לא נוספו בני משפחה</div>`;
- open(`<h3>👪 ניהול עץ המשפחה</h3><div class="note" style="margin:0 0 8px">כל בני המשפחה מחוברים יכולים להוסיף ולערוך. כל אחד מקבל כרטיס בעץ. אפשר לציין הורים ובן/בת זוג כדי שהעץ יתחבר, ותאריכי לידה ונישואין (עבריים או לועזיים) כדי שהאתר יאחל מזל טוב.</div>${rows}<div class="actions"><button onclick="famForm()">➕ הוספת בן משפחה</button><button class="sec" onclick="A.close()">סגירה</button></div>`)}
-function gemYear(n){n=+n;if(!n)return"";let r=n%1000,s="";for(const[v,l]of[[400,"ת"],[300,"ש"],[200,"ר"],[100,"ק"]])while(r>=v){s+=l;r-=v}
- const T=["","י","כ","ל","מ","נ","ס","ע","פ","צ"],O=["","א","ב","ג","ד","ה","ו","ז","ח","ט"];
- if(r===15)s+="טו";else if(r===16)s+="טז";else s+=T[Math.floor(r/10)]+O[r%10];
- return s.length>1?s.slice(0,-1)+"״"+s.slice(-1):s+"׳"}
-function parseHebYear(x){x=String(x||"").replace(/[\s"'״׳]/g,"");if(!x)return null;if(/^\d+$/.test(x))return+x;
- const V={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ך:20,ל:30,מ:40,ם:40,נ:50,ן:50,ס:60,ע:70,פ:80,ף:80,צ:90,ץ:90,ק:100,ר:200,ש:300,ת:400};
- let v=0;for(const ch of x){if(!(ch in V))return null;v+=V[ch]}return v<1000?v+5000:v}
-function dateWidget(pfx,d){const k=d?d.k:"n",days=Array.from({length:30},(_,i)=>`<option value="${i+1}" ${d&&d.k==="h"&&d.d===i+1?"selected":""}>${gem(i+1)}</option>`).join(""),ms=HEBM.map(m=>`<option ${d&&d.k==="h"&&d.m===m?"selected":""}>${m}</option>`).join("");
- return `<div class="dw" id="${pfx}"><div class="dw-k">${[["n","לא ידוע"],["h","לוח עברי"],["g","לוח לועזי"]].map(([v,l])=>`<label><input type="radio" name="${pfx}k" value="${v}" ${k===v?"checked":""} onchange="famDw('${pfx}')"> ${l}</label>`).join("")}</div>
- <div class="dw-h g3" ${k==="h"?"":"hidden"}><select id="${pfx}d">${days}</select><select id="${pfx}m">${ms}</select><input id="${pfx}y" type="text" placeholder="שנה באותיות (תשפ״ז)" value="${d&&d.k==="h"&&d.y?gemYear(d.y):""}"></div>
- <div class="dw-g" ${k==="g"?"":"hidden"}><input id="${pfx}g" type="date" value="${d&&d.k==="g"?d.date:""}"></div></div>`}
-function famDw(pfx){const k=document.querySelector(`input[name=${pfx}k]:checked`).value;document.querySelector(`#${pfx} .dw-h`).hidden=k!=="h";document.querySelector(`#${pfx} .dw-g`).hidden=k!=="g"}
-function dwRead(pfx){const k=document.querySelector(`input[name=${pfx}k]:checked`).value;if(k==="h")return{k:"h",d:+$(pfx+"d").value,m:$(pfx+"m").value,y:parseHebYear($(pfx+"y").value)||""};if(k==="g"&&$(pfx+"g").value)return{k:"g",date:$(pfx+"g").value};return null}
-function famForm(id){const p=id?FAM_L.find(x=>x.id===id)||{}:{};famPhotoData=null;famRm=false;
- const opts=cur0=>`<option value="">—</option>`+FAM_L.filter(x=>x.id!==p.id).map(x=>`<option value="${esc(x.id)}" ${cur0===x.id?"selected":""}>${esc(x.name)}</option>`).join("");
- open(`<h3>${id?"עריכת בן משפחה":"הוספת בן משפחה"}</h3>
- <label>שם<input id="f_n" maxlength="40" value="${esc(p.name||"")}"></label>
- <div class="g2"><label>מין (לצורך ז״ל / ע״ה)<select id="f_g"><option value="">לא צוין</option><option value="m" ${p.gender==="m"?"selected":""}>זכר</option><option value="f" ${p.gender==="f"?"selected":""}>נקבה</option></select></label>
- <label style="display:flex;align-items:flex-end;gap:6px"><input type="checkbox" id="f_x" ${p.dead?"checked":""}> נפטר/ת (ז״ל / ע״ה)</label></div>
- <label>תמונה (לא חובה)<input type="file" accept="image/*" onchange="famPh(this)"></label><img id="f_prev" class="pvimg" ${p.photoId?`src="/api/file/${esc(p.photoId)}"`:"hidden"} alt="">${p.photoId?`<button class="sec" type="button" onclick="famRePh('${esc(p.id)}')">✂️ התאמת התמונה הנוכחית</button>`:""}${p.photoId?`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" onchange="famRm=this.checked"> הסרת התמונה הקיימת</label>`:""}
- <label>תאריך לידה</label>${dateWidget("fb",p.birth)}
- <div class="g2"><label>אבא<select id="f_f">${opts(p.father)}</select></label><label>אמא<select id="f_mo">${opts(p.mother)}</select></label></div>
- <label>בן/בת זוג<select id="f_s">${opts(p.spouse)}</select></label>
- <label>תאריך נישואין (כשיש בן/בת זוג)</label>${dateWidget("fa",p.anniv)}
- <div class="msg" id="msg"></div><div class="actions"><button id="f_ok" onclick="famSave('${esc(id||"")}')">שמירה</button><button class="sec" onclick="famAdmin()">חזרה לרשימה</button></div>`)}
-async function famSave(id){const c=chatTok();if(!c)return;const name=$("f_n").value.trim();if(!name)return err("נא למלא שם");
- const ok=$("f_ok");ok.disabled=true;
- const r=await api("famsave",{token:c.t,p:{id:id||undefined,name,gender:$("f_g").value,dead:$("f_x").checked,birth:dwRead("fb"),father:$("f_f").value,mother:$("f_mo").value,spouse:$("f_s").value,anniv:dwRead("fa"),photo:famPhotoData||undefined,rmPhoto:famRm}});
- if(r.err){ok.disabled=false;return err(r.err)}
- A.sig="";await refresh();famAdmin()}
-async function famDel(id){const p=FAM_L.find(x=>x.id===id);if(!p||!confirm("למחוק את "+p.name+" מעץ המשפחה?"))return;const c=chatTok();if(!c)return;
- const r=await api("famdel",{token:c.t,id});if(r.err)return alert(r.err);A.sig="";await refresh();famAdmin()}
-
-
+function famOpen(id){location.href="/tree.html#"+id}
 /* ===== עורך תמונה: מיקום, גודל וחיתוך ===== */
 const CR={img:null,s:1,min:1,ox:0,oy:0,done:null,drag:null,S:240};
 function cropClamp(){const S=CR.S,w=CR.img.width*CR.s,h=CR.img.height*CR.s;CR.ox=Math.min(0,Math.max(S-w,CR.ox));CR.oy=Math.min(0,Math.max(S-h,CR.oy))}
@@ -1737,7 +1641,7 @@ function exportXlsx(){if(!D||!D.ms.length)return toast("אין עדיין נתו
  a.href=URL.createObjectURL(blob);a.download="תחרות-דיאטה-אחוזים-"+ilToday()+".xlsx";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("הקובץ הורד: אחוזים בלבד, בלי משקלים")}
 
 /* ===== סרגל ניווט צדדי ===== */
-const RAIL=[["weekly","👑","מנצח השבוע"],["s-bets","🎲","הימורי השבוע"],["s-league","🏅","ליגת הנקודות"],["s-weeks","🗓️","כל השבועות"],["s-stats","🔥","סטטיסטיקות"],["s-words","💬","משפטים ובדיחות"],["s-chart","📈","המסע של כולנו"],["s-race","🏁","מרוץ השבועות"],["s-family","🎯","היעד המשפחתי"],["rulesH","📜","חוקי התחרות"],["s-tree","👪","עץ המשפחה"],["s-gallery","📸","גלריה משפחתית"]];
+const RAIL=[["weekly","👑","מנצח השבוע"],["s-bets","🎲","הימורי השבוע"],["s-league","🏅","ליגת הנקודות"],["s-weeks","🗓️","כל השבועות"],["s-stats","🔥","סטטיסטיקות"],["s-words","💬","משפטים ובדיחות"],["s-chart","📈","המסע של כולנו"],["s-race","🏁","מרוץ השבועות"],["s-family","🎯","היעד המשפחתי"],["rulesH","📜","חוקי התחרות"]];
 function railJump(id){const el=document.getElementById(id);if(!el)return;const de=document.documentElement,old=de.style.scrollBehavior;de.style.scrollBehavior="auto";el.scrollIntoView({block:"start"});de.style.scrollBehavior=old}
 {const nav=$("rail");nav.innerHTML=RAIL.filter(r=>$(r[0])).map(r=>`<a href="#${r[0]}" data-t="${r[0]}" title="${r[2]}"><span class="ic">${r[1]}</span><span class="lb">${r[2]}</span></a>`).join("");
  const touch=!!(window.matchMedia&&matchMedia("(hover: none)").matches);
