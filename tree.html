@@ -599,6 +599,19 @@ h2[id],#weekly{scroll-margin-top:14px}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
 @media print{.hero .hbtns,.tbar,.fmbtns,#famRibbon,.fabs{display:none!important}.card{box-shadow:none}body{background:#fff}}
+.fam-ribbon{max-width:920px;gap:14px}
+.fr-card{padding:16px 26px;border-radius:26px;background:linear-gradient(135deg,#fff6bf,#ffd75e 50%,#f5b100);position:relative;overflow:hidden}
+.fr-card::before,.fr-card::after{position:absolute;font-size:30px;opacity:.55;animation:flt 4s ease-in-out infinite}
+.fr-card::before{content:"🎈";top:6px;inset-inline-start:12px}
+.fr-card::after{content:"🎊";bottom:4px;inset-inline-end:14px;animation-delay:-2s}
+.fr-card b{font-size:clamp(22px,5vw,34px);line-height:1.2}
+.fr-card .fr-e{font-size:56px}
+.fr-card small{font-size:15px}
+.fr-card.ms{background:linear-gradient(135deg,#c9f2d8,#7fe0a8 55%,#3fbf8c)}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(6deg)}}
+.fr-soon{background:rgba(255,255,255,.1);border:1px solid rgba(230,199,120,.6);border-radius:20px;padding:12px 16px;font-size:17px;gap:10px}
+.fr-soon b{font-size:21px;color:#ffe08a;font-family:"Frank Ruhl Libre",serif}
+.fr-chip{font-size:17px;padding:6px 18px;background:rgba(255,255,255,.18);border-color:#ffd75e}
 </style></head>
 <body>
 <header class="hero">
@@ -699,9 +712,9 @@ function renderRibbon(){const el=$("famRibbon"),R=famWeekEvents(),ti=R.todayIdx,
  const td=ev.filter(e=>e.i===ti),before=ev.filter(e=>e.i<ti),later=ev.filter(e=>e.i>ti&&e.i<7),next=ev.filter(e=>e.i>=7);
  const row=(t,a)=>a.length?`<div class="fr-soon"><b>${t}</b>${chips(a)}</div>`:"";
  el.hidden=false;
- el.innerHTML=td.map(e=>`<div class="fr-card" onclick="famOpen('${esc(e.p.id)}')"><span class="fr-e">${ico(e)}</span><div><b>${greet(e)}</b><small>${esc(hl(e.iso))} · היום</small></div></div>`).join("")
-  +row("השבוע היה:",before)+row("בהמשך השבוע:",later)+row("בשבוע הבא יהיה:",next)
-  +(before.length||later.length||next.length?`<div class="fr-soon">מזל טוב לכל החוגגים!</div>`:"");
+ el.innerHTML=td.map(e=>`<div class="fr-card" onclick="famOpen('${esc(e.p.id)}')"><span class="fr-e">${ico(e)}</span><div><b>🎉 ${greet(e)} 🎊</b><small>${esc(hl(e.iso))} · היום</small></div></div>`).join("")
+  +row("🎈 השבוע היה:",before)+row("🎊 בהמשך השבוע:",later)+row("🥳 בשבוע הבא יהיה:",next)
+  +(before.length||later.length||next.length?`<div class="fr-soon" style="justify-content:center">🎉🎈 מזל טוב לכל החוגגים! 🎈🎉</div>`:"");
  if(td.length)try{const k="famconf"+ilToday();if(!localStorage.getItem(k)){localStorage.setItem(k,"1");confetti()}}catch(x){}}
 /* פריסת העץ */
 function famLayout(F){
