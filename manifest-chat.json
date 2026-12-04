@@ -1,0 +1,27 @@
+{
+  "name": "צ'אט המשפחה",
+  "short_name": "צ'אט משפחה",
+  "description": "הצ'אט המשפחתי כאפליקציה נפרדת",
+  "start_url": "/chat.html",
+  "scope": "/chat.html",
+  "display": "standalone",
+  "background_color": "#0f4a3a",
+  "theme_color": "#0f4a3a",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/chat-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/chat-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/chat.html"
+}

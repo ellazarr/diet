@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest-chat.json">
+<meta name="theme-color" content="#0f4a3a">
+<link rel="apple-touch-icon" href="/chat-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>צ'אט המשפחה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1b2a23;--muted:#6c756e;--line:#e7dec9;--accent:#1f7a58;--accent2:#b88a2e;--gold:#b88a2e;--gold2:#e6c778;--neg:#b5483c;--hero1:#0f4a3a;--hero2:#1f7a58;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a16;--card:#17241f;--ink:#f1ede2;--muted:#a2b0a6;--line:#2a3b33;--accent:#3fbf8c;--accent2:#e0b955;--gold:#e0b955;--gold2:#f3dd9b;--neg:#e5877b;--hero1:#0b3a2d;--hero2:#16694c}}
+:root[data-theme="dark"]{--bg:#0f1a16;--card:#17241f;--ink:#f1ede2;--muted:#a2b0a6;--line:#2a3b33;--accent:#3fbf8c;--accent2:#e0b955;--gold:#e0b955;--gold2:#f3dd9b;--neg:#e5877b;--hero1:#0b3a2d;--hero2:#16694c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant","Heebo",Arial,sans-serif;line-height:1.55;font-size:17px;overflow-x:hidden}
+h1,h2,.name,.wk-t,.stat b,.pct,.ti b,.ch-h b{font-family:"Frank Ruhl Libre","David Libre",Georgia,serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 56px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--hero1),var(--hero2),var(--hero1));background-size:220% 220%;animation:flow 14s ease-in-out infinite;color:#fff;border-radius:0 0 34px 34px;padding:44px 20px 86px;text-align:center;border-bottom:2px solid var(--gold)}
+.hero-in{position:relative;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.35;animation:float 9s ease-in-out infinite}
+.o1{width:220px;height:220px;background:var(--gold2);top:-60px;right:-40px}
+.o2{width:260px;height:260px;background:#63d6a6;bottom:-120px;left:-50px;animation-delay:-4s}
+.crest{font-size:42px;display:inline-block;animation:swing 4s ease-in-out infinite;transform-origin:50% 0}
+.hero h1{margin:6px 0 6px;font-size:clamp(30px,7vw,52px);font-weight:900;letter-spacing:.3px;background:linear-gradient(100deg,#fff 20%,var(--gold2) 45%,#fff 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.hero p{margin:0;opacity:.92;font-weight:300;font-size:19px}
+.badges{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.week-badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(230,199,120,.55);padding:6px 18px;border-radius:99px;font-size:14px;backdrop-filter:blur(4px)}
+.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.hbtns button{background:linear-gradient(180deg,#fff,#f1ebdb);color:#0f4a3a;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(20,40,30,.06)}
+h2{font-size:27px;margin:44px 0 14px;font-weight:700;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+#weekly{margin:-52px 0 16px;position:relative;border-color:var(--gold);animation:glow 3.5s ease-in-out infinite}
+.wk{text-align:center}.wk-t{font-size:clamp(22px,5.2vw,32px);font-weight:900}.wk-s{color:var(--muted);margin-top:4px}.wk-q{margin:12px 0 0;font-weight:600;font-family:"Frank Ruhl Libre",serif;font-size:20px}
+.wk-t .crown{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;transition:transform .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(20,40,30,.12)}
+.stat b{display:block;font-family:"Assistant",Arial,sans-serif;font-size:clamp(32px,7vw,42px);color:var(--accent);font-weight:800;line-height:1.15}
+.stat>span{font-size:15px;color:var(--muted)}
+.stat b.t{font-size:clamp(22px,4.6vw,32px)}
+.cnt{font:inherit;color:inherit}
+.lb{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;transition:transform .3s,box-shadow .3s}
+.row:hover{transform:translateX(-4px) translateY(-2px);box-shadow:0 12px 26px rgba(20,40,30,.12)}
+.row.first{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 25%,transparent)}
+.row.first .name{background:linear-gradient(100deg,var(--ink),var(--gold),var(--ink));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.row,.stat,tbody tr{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+.av{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;overflow:hidden;flex:none;border:2px solid var(--gold)}
+.av img{width:100%;height:100%;object-fit:cover}
+.name{font-weight:700;font-size:21px}
+.sub{font-size:13px;color:var(--muted)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1);background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);background-size:60% 100%;background-repeat:no-repeat;animation:sweep 2.6s linear infinite}
+.pct{font-size:30px;font-weight:900;direction:ltr}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;text-align:center}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);font-size:16px}
+th{color:var(--gold);font-weight:700;font-family:"Frank Ruhl Libre",serif;font-size:18px}
+td:first-child,th:first-child{text-align:right;font-weight:600}
+.win{background:color-mix(in srgb,var(--gold) 26%,transparent);border-radius:8px;font-weight:800}
+.neg{color:var(--neg)}
+tfoot td{font-weight:800;border-bottom:0}
+.chart svg{width:100%;height:auto;display:block}
+.chart svg text{font-family:"Assistant",Arial,sans-serif}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+.legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:8px;font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px}
+.replay{font-size:14px;padding:4px 14px;margin-inline-start:auto;order:3}
+/* tickers */
+.ticker{overflow:hidden;direction:ltr;border-radius:20px;background:var(--card);border:1px solid var(--line);padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{display:flex;width:max-content;animation:marq var(--dur,60s) linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker.rev .track{animation-direction:reverse}
+.ti{direction:rtl;white-space:nowrap;padding:0 20px;font-size:18px;display:inline-flex;gap:9px;align-items:center}
+.ti em{font-style:normal;font-size:24px}
+.ti b{color:var(--gold);font-size:19px}
+.ti small{color:var(--muted);font-size:14px}
+.sep{color:var(--gold);align-self:center;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:10px;direction:rtl}
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* buttons, forms */
+button{font:inherit;cursor:pointer;border:0;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 80%,#000));color:#fff;padding:9px 20px;border-radius:99px;transition:transform .2s,box-shadow .2s,filter .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.2);filter:brightness(1.06)}
+button:active{transform:scale(.96)}
+button.sec{background:var(--line);color:var(--ink)}
+button:disabled{opacity:.6}
+dialog{border:1px solid var(--gold);border-radius:24px;background:var(--card);color:var(--ink);width:94%;max-width:450px;padding:20px;max-height:92vh;overflow:auto}
+dialog[open]{animation:pop .4s cubic-bezier(.2,.9,.3,1.15)}
+dialog::backdrop{background:rgba(8,20,15,.6);backdrop-filter:blur(3px)}
+dialog h3{margin:0 0 10px;font-family:"Frank Ruhl Libre",serif;font-size:24px}
+dialog label{display:block;font-size:14px;margin:8px 0;color:var(--muted)}
+dialog input,dialog textarea,dialog select{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg{font-size:13px;color:var(--neg);min-height:18px;margin-top:6px}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.emo{display:flex;flex-wrap:wrap;gap:6px}
+.emo button{background:var(--bg);color:inherit;font-size:22px;padding:4px 9px;border:2px solid transparent}
+.emo button.on{border-color:var(--gold)}
+.me{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.box{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}
+.close{float:left;background:none;color:var(--muted);padding:0 6px;font-size:20px;box-shadow:none}
+.pl{width:100%;text-align:right;margin:6px 0;background:var(--bg);color:var(--ink);display:flex;gap:10px;align-items:center}
+.hrow{display:grid;grid-template-columns:1.3fr 1fr .8fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hrow button{padding:2px 8px}
+/* chat */
+#chatBtn{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:20;padding:16px 11px;border-radius:0 18px 18px 0;background:linear-gradient(180deg,var(--accent),#0f4a3a);box-shadow:4px 6px 20px rgba(0,0,0,.3);writing-mode:vertical-rl;font-weight:700;animation:nudge 6s ease-in-out infinite}
+#chatBtn:hover{transform:translateY(-50%) translateX(4px)}
+#chatBadge{position:absolute;top:-6px;right:-6px;writing-mode:horizontal-tb;background:var(--neg);color:#fff;border-radius:99px;min-width:22px;height:22px;font-size:12px;display:flex;align-items:center;justify-content:center;font-style:normal}
+#chat{position:fixed;left:0;top:0;bottom:0;width:min(380px,94vw);z-index:40;background:var(--card);border-right:2px solid var(--gold);box-shadow:8px 0 40px rgba(0,0,0,.35);transform:translateX(-105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#chat.open{transform:none}
+.ch-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:20px}
+.ch-h .close{float:none}
+.ch-b{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ch-day{text-align:center;color:var(--muted);font-size:12px;margin:4px 0}
+.cm{display:flex;gap:8px;align-items:flex-end;animation:rise .4s both}
+.cm.mine{flex-direction:row-reverse}
+.cb{max-width:78%;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px 12px}
+.cm.mine .cb{background:color-mix(in srgb,var(--accent) 18%,var(--card));border-color:var(--accent)}
+.cb b{font-size:13px;color:var(--gold)}.cb p{margin:0;word-break:break-word;white-space:pre-wrap}.cb small{color:var(--muted);font-size:11px}
+.cm .av{width:30px;height:30px;font-size:16px;border-width:1px}
+.ch-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.ch-f input{flex:1;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti span{position:absolute;top:-40px;animation:fall 3.4s linear forwards}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,18px)}}
+@keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes glow{0%,100%{box-shadow:0 10px 30px rgba(20,40,30,.08),0 0 0 0 transparent}50%{box-shadow:0 10px 34px rgba(184,138,46,.28),0 0 22px 2px rgba(184,138,46,.25)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{background-position:-60% 0}to{background-position:200% 0}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes nudge{0%,90%,100%{transform:translateY(-50%)}94%{transform:translateY(-50%) translateX(6px)}97%{transform:translateY(-50%) translateX(0)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.ticker{overflow-x:auto}}
+
+.hbtns button#bTv{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1d00}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12.5px;background:color-mix(in srgb,var(--gold) 14%,transparent);border:1px solid var(--gold);border-radius:99px;padding:1px 10px;white-space:nowrap}
+.chip.on{background:color-mix(in srgb,var(--gold) 38%,transparent);font-weight:700}
+.wk-act{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.wk-act button{font-size:14px;padding:6px 16px}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#12372c;color:#fff;padding:10px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:120;border:1px solid var(--gold)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.famwrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap;justify-content:center}
+.fam{position:relative;width:190px;height:190px;flex:none}
+.fam svg{width:100%;height:100%}
+.ringArc{transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1)}
+.ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-c b{font-family:"Frank Ruhl Libre",serif;font-size:40px;font-weight:900;color:var(--gold)}
+.ring-c>span{font-size:14px;color:var(--muted)}
+.fam-t{text-align:center}
+.fam-h{font-family:"Frank Ruhl Libre",serif;font-size:clamp(24px,5vw,36px);font-weight:900}
+.race-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.race-head input{flex:1;accent-color:var(--gold)}
+.race-head b{min-width:110px;text-align:left;font-family:"Frank Ruhl Libre",serif;font-size:19px}
+#raceBtn{width:42px;height:42px;padding:0;border-radius:50%;font-size:16px}
+#raceBars{position:relative}
+.rb{position:absolute;left:0;right:0;top:0;height:46px;display:grid;grid-template-columns:44px 84px 1fr 78px;gap:10px;align-items:center;transition:transform .9s cubic-bezier(.3,.8,.2,1)}
+.rb .av{width:38px;height:38px;font-size:20px}
+.rb-n{font-weight:700;font-family:"Frank Ruhl Libre",serif;font-size:18px}
+.rb-t{height:18px;background:var(--line);border-radius:99px;overflow:hidden}
+.rb-t i{display:block;height:100%;width:2%;border-radius:99px;transition:width 1s cubic-bezier(.3,.8,.2,1)}
+.rb-v{font-weight:800;direction:ltr;text-align:right}
+.plist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:40px 1fr auto auto;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.prow em{font-style:normal;font-weight:800;color:var(--gold);font-family:"Frank Ruhl Libre",serif;font-size:20px}
+.prow .av{width:36px;height:36px;font-size:19px}
+.cimg{max-width:100%;max-height:220px;border-radius:12px;display:block;margin:4px 0;cursor:zoom-in}
+.cfile{display:block;color:var(--accent);word-break:break-all;text-decoration:none;font-weight:600}
+.rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center}
+.rxc{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 8px;font-size:13px;box-shadow:none}
+.rxc.on{border-color:var(--gold)}
+.rxb{background:none;color:var(--muted);padding:0 6px;box-shadow:none;opacity:.7}
+.rxw{position:relative}
+.rxp{display:none;position:absolute;bottom:100%;inset-inline-start:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 8px;gap:2px;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:5}
+.rxp.open{display:flex}
+.rxp button{background:none;padding:2px 4px;font-size:21px;box-shadow:none}
+.attach{padding:0 12px}
+#tv{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:radial-gradient(circle at 70% 15%,#16694c,#0b2a21 70%);color:#fff;padding:3vh 4vw;cursor:pointer}
+#tv.open{display:flex}
+#tvBody{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tv-slide{width:100%;max-width:1400px;text-align:center;animation:pop .8s both}
+.tvbig{font-family:"Frank Ruhl Libre",serif;font-size:clamp(40px,8vw,120px);font-weight:900;line-height:1.1}
+.tvsub{font-size:clamp(22px,3.5vw,48px);opacity:.85;margin-top:2vh}
+.tv-slide .wk-q{font-size:clamp(26px,4vw,56px);margin-top:3vh}
+.tvh{font-family:"Frank Ruhl Libre",serif;font-size:clamp(30px,5vw,64px);color:var(--gold2);margin:0 0 3vh}
+.tvr{display:grid;grid-template-columns:70px 1fr 2fr 150px;gap:16px;align-items:center;font-size:clamp(22px,3.4vw,46px);margin:1.6vh 0;text-align:right}
+.tvr em{font-style:normal;font-weight:900;direction:ltr;text-align:left}
+.tvbar{height:22px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}.tvbar i{display:block;height:100%;border-radius:99px}
+.tvchart svg{width:100%;max-height:62vh}
+#tv svg text{fill:#d4e8dd}#tv svg line{stroke:rgba(255,255,255,.2)}
+.tvfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.4vh 2vw}
+.tvfacts div{background:rgba(255,255,255,.08);border-radius:22px;padding:2vh 1.6vw;font-size:clamp(18px,2.2vw,30px)}
+.tvfacts em{display:block;font-style:normal;font-size:clamp(34px,4vw,56px)}.tvfacts b{display:block;color:var(--gold2)}
+.tvq{font-family:"Frank Ruhl Libre",serif;font-size:clamp(28px,4.5vw,64px);margin:3vh 0}
+.tvfam .ring-c b{font-size:56px}.tvfam .fam{width:min(34vh,300px);height:min(34vh,300px)}.tvfam{font-size:clamp(20px,3vw,40px)}
+.tvfam .sub{color:#cfe3d8;font-size:clamp(16px,2vw,26px)}
+#tvDots{display:flex;gap:10px;justify-content:center;margin:1.4vh 0}
+#tvDots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}#tvDots i.on{background:var(--gold2)}
+#tvProgW{height:4px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+#tvProg{height:100%;background:var(--gold2);width:0}
+.tvx{position:absolute;top:2vh;left:2vw;background:rgba(255,255,255,.15);font-size:22px}
+
+button.chip{font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;box-shadow:none;transition:transform .2s,background .2s}
+button.chip:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--gold) 34%,transparent);filter:none}
+#spot:empty{display:none}
+.spot{position:relative;display:flex;gap:16px;align-items:center;background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:16px 22px;margin-bottom:14px;animation:pop .5s cubic-bezier(.2,.9,.3,1.15) both,glow 3.5s ease-in-out infinite}
+.spot-e{font-size:54px;animation:bob 2.2s ease-in-out infinite}
+.spot-t{font-family:"Frank Ruhl Libre",serif;font-size:26px;font-weight:900}
+.spot-m{display:flex;gap:8px;align-items:center;font-weight:700;margin:4px 0}
+.spot-m .av{width:32px;height:32px;font-size:17px}
+.spot-d{color:var(--muted)}
+.lrow{display:grid;grid-template-columns:34px 44px 1fr auto 64px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);animation:rise .6s both;animation-delay:calc(var(--i,0)*80ms)}
+.lrow .av{width:40px;height:40px;font-size:21px}
+.lrank{font-size:22px;text-align:center}
+.lrow em{font-style:normal;font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:30px;color:var(--gold);text-align:left}
+.lbd{font-size:13px;color:var(--muted);white-space:nowrap}
+.rules ol{margin:0;padding-inline-start:22px;display:grid;gap:10px}
+.rules li::marker{color:var(--gold);font-weight:800}
+.rules b{color:var(--gold)}
+.pts-table{width:auto;min-width:0;margin:6px 0 0;border-collapse:collapse}
+.pts-table td{padding:4px 14px;border:0;font-size:15px;text-align:right}
+.rxpop{position:absolute;display:none;background:var(--card);border:1px solid var(--gold);border-radius:99px;padding:4px 10px;gap:2px;box-shadow:0 8px 22px rgba(0,0,0,.3);z-index:10}
+.rxpop.open{display:flex}
+.rxpop button{background:none;padding:2px 5px;font-size:22px;box-shadow:none}
+
+.ch-f{align-items:flex-end}
+.ch-f textarea{flex:1;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);resize:none;max-height:120px;line-height:1.4}
+.cm.cont{margin-top:-7px}
+.avsp{width:30px;flex:none}
+.emopick{display:none;position:absolute;left:8px;right:8px;bottom:calc(78px + env(safe-area-inset-bottom,0px));max-height:230px;overflow:auto;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:8px;flex-wrap:wrap;gap:2px;z-index:11;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.emopick.open{display:flex}
+.emopick button{background:none;padding:2px 5px;font-size:25px;box-shadow:none}
+.rxpop{flex-wrap:wrap;max-width:260px;border-radius:18px}
+.spot.big{display:block}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.mstat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.mstat em{font-style:normal;font-size:22px;margin-inline-end:6px}
+.mstat b{color:var(--gold);font-family:"Frank Ruhl Libre",serif;font-size:17px}
+.mstat span{display:block;margin-top:2px}
+button.chip.statb{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
+.name{cursor:pointer}
+
+#chat{width:min(430px,96vw)}
+.ib{background:none;color:var(--ink);box-shadow:none;padding:6px 9px;border-radius:50%;font-size:17px;line-height:1}
+.ib:hover{background:var(--line);transform:none;filter:none;box-shadow:none}
+.ch-h{padding:12px 14px}
+.ch-t b{font-family:"Frank Ruhl Libre",serif;font-size:21px}
+.ch-t small{display:block;color:var(--muted);font-size:12px}
+.ch-hb{display:flex;gap:2px}
+.ch-search{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.ch-search[hidden]{display:none}
+.ch-search input{flex:1;font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink)}
+.ch-search span{font-size:12px;color:var(--muted);white-space:nowrap}
+.ch-pin{display:flex;gap:8px;align-items:center;padding:8px 14px;background:color-mix(in srgb,var(--gold) 13%,var(--card));border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.ch-pin[hidden]{display:none}
+.ch-pin .pt{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-b{padding:6px 0 10px;gap:0;position:relative}
+.ch-day{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:12px 14px 6px}
+.ch-day::before,.ch-day::after{content:"";flex:1;height:1px;background:var(--line)}
+.ch-new{display:flex;align-items:center;gap:8px;color:var(--neg);font-size:12px;font-weight:700;margin:8px 14px 2px}
+.ch-new::after{content:"";flex:1;height:1px;background:var(--neg)}
+.gm{display:flex;gap:10px;padding:4px 14px;position:relative}
+.gm:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.gm.ment{background:color-mix(in srgb,var(--gold) 13%,transparent);box-shadow:inset 3px 0 0 var(--gold)}
+.gm-av{width:36px;flex:none;text-align:center;padding-top:2px}
+.gm-av .av{width:34px;height:34px;font-size:18px;border-width:1px}
+.gm-t{font-size:10.5px;color:var(--muted);visibility:hidden;display:block;margin-top:5px}
+.gm.cont:hover .gm-t,.gm.cont.act .gm-t{visibility:visible}
+.gm-b{flex:1;min-width:0}
+.gm-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.gm-h b{font-size:14.5px}
+.gm-time{font-size:12px;color:var(--muted)}
+.gm-ed{font-size:11px;color:var(--muted)}
+.gm-body{word-break:break-word;white-space:pre-wrap;font-size:15.5px}
+.gm-body code{background:var(--line);border-radius:5px;padding:0 5px;font-family:monospace;font-size:14px}
+.gm-body a{color:var(--accent)}
+.gm-body mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;border-radius:3px}
+.mention{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent);border-radius:6px;padding:0 3px;font-weight:700}
+.gm-del{color:var(--muted);font-style:italic}
+.gm-q{border-inline-start:3px solid var(--gold);background:color-mix(in srgb,var(--ink) 5%,transparent);padding:4px 10px;border-radius:6px;margin:2px 0 5px;cursor:pointer;font-size:13.5px}
+.gm-q b{color:var(--gold)}
+.gm-q span{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm .cimg{max-height:240px}
+.gm .rx{margin-top:4px}
+.gm-tools{position:absolute;top:-15px;inset-inline-end:14px;display:none;gap:1px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:3}
+.gm:hover .gm-tools,.gm.act .gm-tools{display:flex}
+.gm-tools button{background:none;color:var(--ink);box-shadow:none;padding:3px 8px;font-size:16px;border-radius:8px}
+.gm-tools button:hover{background:var(--line);transform:none;filter:none}
+.gm.hl{animation:hlflash 1.8s}
+@keyframes hlflash{0%,55%{background:color-mix(in srgb,var(--gold) 34%,transparent)}100%{background:transparent}}
+.ch-seen{font-size:11.5px;color:var(--muted);padding:2px 16px;text-align:end}
+.ch-typing{min-height:18px;font-size:12.5px;color:var(--muted);padding:0 16px 2px}
+.ch-down{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(138px + env(safe-area-inset-bottom,0px));z-index:6;font-size:13px;padding:5px 16px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.ch-down[hidden]{display:none}
+.ch-f2{border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));position:relative}
+.ch-ctx{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-inline-start:3px solid var(--gold);border-radius:8px;padding:5px 10px;margin-bottom:6px;font-size:13px}
+.ch-ctx[hidden],.ch-fmt[hidden]{display:none}
+.ch-ctx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-fmt{display:flex;gap:2px;margin-bottom:4px}
+.ch-f2 textarea{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);resize:none;max-height:120px;line-height:1.4}
+.ch-tools{display:flex;align-items:center;gap:2px;margin-top:6px}
+.ch-tools .send{margin-inline-start:auto;border-radius:50%;width:40px;height:40px;padding:0;font-size:17px}
+.mentpop{display:none;position:absolute;left:12px;right:12px;bottom:calc(120px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--gold);border-radius:14px;max-height:190px;overflow:auto;z-index:12;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.mentpop.open{display:block}
+.mi{display:flex;gap:8px;align-items:center;padding:6px 12px;cursor:pointer}
+.mi.on,.mi:hover{background:var(--line)}
+.mi .av{width:26px;height:26px;font-size:14px;border-width:1px}
+.cmenu{position:absolute;display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:13;min-width:170px;padding:4px}
+.cmenu.open{display:block}
+.cmenu button{display:block;width:100%;text-align:right;background:none;color:var(--ink);box-shadow:none;border-radius:8px;padding:7px 12px}
+.cmenu button:hover{background:var(--line);transform:none;filter:none}
+#chatBadge.at{background:var(--accent)}
+.emopick{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+
+.thav{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:15px}
+.thav .av{width:28px;height:28px;border-width:1px}
+.wk-av{display:flex;gap:12px;justify-content:center;margin:10px 0 4px}
+.wk-av .av{width:72px;height:72px;border-width:3px;box-shadow:0 6px 18px rgba(184,138,46,.4);animation:bob 3s ease-in-out infinite}
+.tvav{display:flex;gap:2vw;justify-content:center;margin:2vh 0}.tvav .av{width:min(18vh,150px);height:min(18vh,150px)}
+.bets{display:grid;gap:14px}
+.bet-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.bet-t{font-family:"Frank Ruhl Libre",serif;font-size:26px;font-weight:900}
+.bet-t small{font-family:"Assistant",sans-serif;font-size:15px;color:var(--muted);font-weight:400}
+.bet-s{color:var(--muted);font-size:14px}
+.bet-dl{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 22%,transparent),color-mix(in srgb,var(--gold) 8%,transparent));border:1px solid var(--gold);border-radius:16px;padding:8px 16px;font-weight:700;text-align:center}
+.bet-dl small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.bet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.bc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:20px;padding:18px 10px 12px;transition:transform .3s,box-shadow .3s;animation:rise .7s both;animation-delay:calc(var(--i,0)*90ms)}
+.bc:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(20,40,30,.16)}
+.bc .av{width:72px;height:72px;border-width:3px;border-color:var(--c)}
+.bc>b{font-family:"Frank Ruhl Libre",serif;font-size:21px}
+.bc.lead{border-color:var(--gold);border-top-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 28%,transparent)}
+.bc.mine{background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+.bc-crown{position:absolute;top:-16px;font-size:26px;animation:bob 2.2s ease-in-out infinite}
+.bc-me{position:absolute;top:8px;inset-inline-start:8px;font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:1px 8px}
+.bc-n{font-size:13.5px;color:var(--muted)}
+.bc-bar{width:80%;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bc-bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.stack{display:flex;justify-content:center;min-height:30px;padding-inline-start:8px}
+.stack .av{width:28px;height:28px;border:2px solid var(--card);margin-inline-start:-8px}
+.bet-sub{font-family:"Frank Ruhl Libre",serif;font-size:19px;font-weight:700;margin-top:6px}
+.brows{display:grid;gap:6px}
+.brow{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 12px}
+.brow.ok{border-color:var(--accent)}.brow.no{opacity:.75}
+.brow .av{width:34px;height:34px}
+.brow .arr{color:var(--gold);font-weight:900;padding:0 4px}
+.brow em{font-style:normal;margin-inline-start:auto;font-weight:700}
+.bboard{display:grid;gap:6px}
+.bb{display:grid;grid-template-columns:40px 1fr auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.bb .av{width:36px;height:36px}
+.bb em{font-style:normal;font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:22px;color:var(--gold)}
+
+:root{--bub-o:#eceff1;--bub-m:#d3e3fd;--cbox:#edf2fa;--blue:#0b57d0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bub-o:#2a3731;--bub-m:#2b4a78;--cbox:#1f2e28}}
+:root[data-theme="dark"]{--bub-o:#2a3731;--bub-m:#2b4a78;--cbox:#1f2e28}
+.ch-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ch-t small{flex-basis:100%}
+.ch-av{display:flex}
+.ch-av .av{width:26px;height:26px;font-size:14px;border:2px solid var(--card);margin-inline-start:-7px}
+.ch-b{padding:6px 0 12px}
+.ch-day{justify-content:center;margin:16px 14px 8px;font-size:12.5px}
+.ch-day::before,.ch-day::after{display:none}
+.gm{padding:1px 12px;gap:8px;align-items:flex-start}
+.gm:hover{background:none}
+.gm:not(.cont){margin-top:9px}
+.gm.mine{justify-content:flex-end}
+.gm.mine .gm-av{display:none}
+.gm-av{width:34px;flex:none}
+.gm-b{display:flex;flex-direction:column;align-items:flex-start;max-width:80%;min-width:0}
+.gm.mine .gm-b{align-items:flex-end}
+.gm-h{padding:0 4px 2px;font-size:12px}
+.gm-h b{font-size:13px}
+.gm-bub{background:var(--bub-o);border-radius:18px;padding:8px 14px;max-width:100%;word-break:break-word}
+.gm.mine .gm-bub{background:var(--bub-m)}
+.gm-bub.imgonly{padding:4px;background:var(--bub-o)}
+.gm-bub .gm-body{font-size:15.5px}
+.gm-bub .cimg{border-radius:14px;margin:0;max-height:260px}
+.gm-bub .gm-q{margin:0 0 6px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.gm-bub.del{background:transparent;border:1px dashed var(--line)}
+.gm.ment .gm-bub{box-shadow:0 0 0 2px var(--gold)}
+.gm.ment{background:none;box-shadow:none}
+.gm .rx{margin:3px 4px 0}
+.gm-seen{display:flex;gap:2px;margin:2px 4px 0;justify-content:flex-end}
+.gm-seen .av{width:16px;height:16px;font-size:9px;border-width:1px;box-shadow:0 0 0 1.5px var(--card)}
+.gm-tools{top:-12px;inset-inline-end:auto;inset-inline-start:46px}
+.gm.mine .gm-tools{inset-inline-start:auto;inset-inline-end:46px}
+.ch-down{background:var(--blue);color:#fff;border-radius:99px;padding:8px 20px;font-weight:700;font-size:14px;box-shadow:0 8px 22px rgba(11,87,208,.45)}
+.ch-f2{padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ch-compose{display:flex;align-items:flex-end;gap:8px}
+.ch-box{flex:1;background:var(--cbox);border-radius:26px;padding:4px 14px 2px;min-width:0}
+.ch-box textarea{border:0;background:transparent;padding:9px 0 4px;border-radius:0;outline:none;width:100%}
+.ch-box .ch-tools{margin:0;padding-bottom:3px;gap:0}
+.ch-box .ib{font-size:16px;padding:5px 8px}
+.ch-compose .send{width:44px;height:44px;border-radius:50%;padding:0;font-size:18px;background:var(--blue);flex:none;margin-bottom:2px}
+.ch-compose .send:disabled{background:var(--line)}
+.ch-typing{padding:0 18px 4px}
+
+dialog input[type=radio],dialog input[type=checkbox]{width:auto;margin-inline-end:8px}
+.ch-tabs{display:flex;gap:4px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.ch-tabs button{flex:1;background:none;color:var(--muted);box-shadow:none;border-radius:12px;padding:6px 4px;font-size:13.5px}
+.ch-tabs button.on{background:var(--cbox);color:var(--ink);font-weight:700}
+.ch-tabs button:hover{transform:none;filter:none;background:var(--line)}
+.ch-panel{flex:1;overflow-y:auto;padding:10px 12px}
+.ch-panel[hidden]{display:none}
+.pn{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer}
+.pn>div{flex:1;min-width:0}.pn small{color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.pimg{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:pointer}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pimg span{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:10.5px;padding:10px 4px 3px}
+.prow2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.prow2 small{color:var(--muted)}
+button.chip.on{background:color-mix(in srgb,var(--gold) 38%,transparent);font-weight:700}
+.vm{display:flex;align-items:center;gap:8px;min-width:210px}
+.vm-play{width:34px;height:34px;border-radius:50%;padding:0;font-size:14px;flex:none}
+.vm-bar{flex:1;height:6px;background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:99px;overflow:hidden;cursor:pointer;min-width:70px}
+.vm-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
+.vm-t{font-size:12px;color:var(--muted);min-width:34px;direction:ltr}
+.vm-sp{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink);box-shadow:none;padding:1px 8px;font-size:12px}
+.ch-rec{flex:1;display:flex;align-items:center;gap:12px;background:var(--cbox);border-radius:26px;padding:6px 16px;min-height:48px}
+.ch-rec[hidden]{display:none}
+.rdot{width:12px;height:12px;border-radius:50%;background:#d93025;animation:rec 1s ease-in-out infinite}
+.rwave{display:flex;gap:3px;align-items:center;flex:1;height:24px}
+.rwave i{width:4px;background:var(--accent);border-radius:3px;animation:wave 1s ease-in-out infinite}
+.rwave i:nth-child(2n){animation-delay:.2s}.rwave i:nth-child(3n){animation-delay:.4s}
+@keyframes rec{50%{opacity:.25}}@keyframes wave{0%,100%{height:5px}50%{height:22px}}
+#chSchedChip{align-self:flex-start;margin-bottom:6px}
+#chSchedChip[hidden]{display:none}
+.sch-opts{display:grid;gap:8px;margin:10px 0}
+.sch-opts button{display:flex;justify-content:space-between;background:var(--bg);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.sch-row{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0}
+.sch-row>div{flex:1;min-width:0}.sch-row small{color:var(--muted);display:block}
+.gm-seen .av{width:18px;height:18px;font-size:10px}
+
+.bc{cursor:pointer;user-select:none}
+.bc.closed{cursor:default;opacity:.85}
+.bc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bc:active{transform:scale(.97)}
+.bc.pop{animation:popbc .7s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes popbc{0%{transform:scale(.92)}50%{transform:scale(1.07);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 35%,transparent)}100%{transform:scale(1)}}
+.bconf{text-align:center}
+.bconf .av{margin:4px auto 6px;width:96px;height:96px;border-width:4px;border-color:var(--gold);box-shadow:0 8px 22px rgba(184,138,46,.4)}
+.bconf h3{font-size:28px;margin:8px 0 2px}
+.bconf .sub{color:var(--muted);margin-bottom:6px}
+
+.bet-who{background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:12px;padding:6px 14px;font-size:13.5px}
+.bet-who.off{background:color-mix(in srgb,var(--gold) 14%,transparent);border-color:var(--gold)}
+.bres{background:var(--bg);border:1px solid var(--gold);border-radius:16px;padding:12px 14px;display:grid;gap:10px}
+.bres-w{display:flex;gap:12px;align-items:center}
+.bres-w .av{border-color:var(--gold)}
+.bres-t{font-family:"Frank Ruhl Libre",serif;font-size:22px;font-weight:900}
+.stack .ph{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);margin-inline-start:-8px;background:var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+
+.poll{margin:-52px 0 22px;position:relative;background:linear-gradient(135deg,#08172c,#10325a 55%,#08172c);color:#fff;border-radius:22px;padding:18px 20px 14px;box-shadow:0 18px 40px rgba(5,20,45,.45);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.poll[hidden]{display:none}
+.poll:not([hidden])+#weekly{margin-top:0}
+.poll::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-140px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);animation:psheen 6s ease-in-out infinite}
+@keyframes psheen{0%,55%{left:-140px}100%{left:115%}}
+.pl-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.pl-tag{display:inline-flex;align-items:center;gap:8px;background:#d8232a;color:#fff;font-weight:800;font-size:14px;border-radius:6px;padding:2px 12px}
+.pl-tag i{width:9px;height:9px;border-radius:50%;background:#fff;animation:rec 1s ease-in-out infinite}
+.pl-t{font-family:"Frank Ruhl Libre",serif;font-size:clamp(24px,5vw,36px);font-weight:900;line-height:1.1;margin-top:6px}
+.pl-s{color:#a9c4e6;font-size:15px}
+.pl-cnt{min-width:170px;text-align:end;font-size:13px;color:#a9c4e6}
+.pl-cnt b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+.pl-prog{height:7px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.pl-prog i{display:block;height:100%;background:linear-gradient(90deg,#f5b100,#ffd75e);border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.pl-row{display:grid;grid-template-columns:34px 48px 100px 1fr 82px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.09);animation:rise .6s both;animation-delay:calc(var(--i,0)*90ms)}
+.pl-rk{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-weight:800}
+.pl-row.lead .pl-rk{background:#f5b100;color:#1b1400}
+.pl-row .av{width:46px;height:46px;border-color:var(--c);font-size:24px}
+.pl-nm{font-size:19px;font-weight:800}
+.pl-bar{height:26px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden}
+.pl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff));border-radius:6px;transition:width 1.6s cubic-bezier(.2,.8,.2,1);position:relative}
+.pl-row.lead .pl-bar i{box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}
+.pl-v{font-family:"Frank Ruhl Libre",serif;font-size:30px;font-weight:900;direction:ltr;text-align:start}
+.pl-lead{font-size:11.5px;color:#ffd75e;font-weight:700;display:block;margin-top:-2px}
+.pl-foot{margin-top:8px;font-size:12px;color:#8fb0d8;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.pl-row{grid-template-columns:28px 40px 1fr 64px}.pl-bar{grid-column:1/-1;order:5}.pl-row .av{width:38px;height:38px}}
+
+button.danger{background:linear-gradient(180deg,#d4574a,#b03a2e)}
+h2[id],#weekly{scroll-margin-top:14px}
+.rail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;width:46px;max-height:calc(100vh - 24px);overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-right:0;border-radius:16px 0 0 16px;padding:6px 0;transition:width .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;box-shadow:-4px 6px 18px rgba(0,0,0,.12)}
+.rail::-webkit-scrollbar{display:none}
+.rail:hover,.rail:focus-within,.rail.open{width:214px;box-shadow:-8px 10px 28px rgba(0,0,0,.24)}
+.rail a{display:flex;align-items:center;gap:10px;padding:7px 9px;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .15s}
+.rail a:hover{background:var(--line)}
+.rail a.on{background:color-mix(in srgb,var(--gold) 24%,transparent);font-weight:700}
+.rail .ic{width:28px;text-align:center;font-size:19px;flex:none}
+.rail .lb{font-size:14.5px;opacity:0;transition:opacity .2s}
+.rail:hover .lb,.rail:focus-within .lb,.rail.open .lb{opacity:1}
+@media (max-width:640px){.rail{width:40px}.rail .ic{width:24px;font-size:17px}}
+
+.g3{display:grid;grid-template-columns:1fr 1.4fr 1.2fr;gap:6px}
+.dw{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:4px 0 8px}
+.dw-k{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px}.dw-k label{margin:0}
+.dw [hidden]{display:none}
+.fam-ribbon{margin:16px auto 0;display:grid;gap:8px;max-width:780px}
+.fam-ribbon[hidden]{display:none}
+.fr-card{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ffe08a,#e6c778);color:#2a1d00;border-radius:18px;padding:10px 18px;text-align:right;cursor:pointer;animation:pop .6s cubic-bezier(.2,.9,.3,1.2),glowg 3s ease-in-out infinite;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fr-card .fr-e{font-size:34px;animation:bob 2.2s ease-in-out infinite}
+.fr-card b{font-family:"Frank Ruhl Libre",serif;font-size:clamp(17px,3.6vw,23px);font-weight:900;display:block;line-height:1.25}
+.fr-card small{opacity:.8}
+@keyframes glowg{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.25)}50%{box-shadow:0 8px 34px rgba(255,215,94,.7)}}
+.fr-soon{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:14px}
+.fr-chip{background:rgba(255,255,255,.14);border:1px solid rgba(230,199,120,.65);border-radius:99px;padding:3px 14px;cursor:pointer;transition:transform .2s,background .2s}
+.fr-chip:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.famcard{padding:26px 10px 14px;overflow:hidden}
+.tree-wrap{position:relative;overflow-x:auto;overflow-y:hidden;direction:ltr}
+#tree{position:relative;transform-origin:0 0}
+.fm-lines{position:absolute;inset:0;pointer-events:none}
+.fm-lines path{stroke:var(--gold);stroke-width:2.2;fill:none;opacity:.75;stroke-linecap:round;stroke-linejoin:round}
+.fm-card{--gc:#b88a2e;position:absolute;width:160px;height:96px;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gc);border-radius:16px;padding:0 8px;text-align:center;cursor:pointer;direction:rtl;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 16px rgba(20,40,30,.1)}
+.fm-card:hover,.fm-card:focus-visible{transform:translateY(-5px);box-shadow:0 14px 28px rgba(20,40,30,.2);outline:none}
+.fm-card.g1{--gc:#2f9e6e}.fm-card.g2{--gc:#3d85c6}.fm-card.g3{--gc:#a26bd4}
+.fm-av{position:absolute;top:-22px;left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;border:3px solid var(--gc);background:var(--bg);overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;font-family:"Frank Ruhl Libre",serif;color:var(--gc)}
+.fm-av img{width:100%;height:100%;object-fit:cover}
+.fm-n{display:block;font-family:"Frank Ruhl Libre",serif;font-size:17px;font-weight:700;margin-top:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-d{display:block;font-size:12px;color:var(--muted);margin-top:2px;min-height:16px}
+.fm-card.dead{filter:grayscale(.55);opacity:.92}
+.fm-card.today{box-shadow:0 0 0 3px var(--gold),0 0 26px rgba(184,138,46,.6);animation:glow 2.6s ease-in-out infinite}
+.fm-b{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2a1d00;font-size:11px;font-weight:700;border-radius:99px;padding:1px 10px;white-space:nowrap}
+.fm-ring{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--card);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:15px;z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+#s-tree .sec{margin-inline-start:auto;font-size:13px;padding:4px 14px}
+
+.fm-card{width:200px;height:118px}
+.fm-av{top:-28px;margin-left:-28px;width:56px;height:56px;font-size:26px}
+.fm-n{font-size:20px;margin-top:34px;white-space:normal;line-height:1.15;max-height:2.3em;overflow:hidden}
+.fm-d{font-size:14px;margin-top:3px}
+.fm-b{font-size:12.5px;bottom:-12px}
+.fm-ring{width:34px;height:34px;font-size:18px}
+.fm-gen{position:absolute;font-family:"Frank Ruhl Libre",serif;font-size:15px;color:var(--gold);font-weight:700;writing-mode:vertical-rl;letter-spacing:1px;opacity:.9}
+.fmbtns{margin-inline-start:auto;display:flex;gap:6px}.fmbtns .sec{font-size:13px;padding:4px 12px}
+.pvimg{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;margin:6px 0}
+.crw{position:relative;width:240px;height:240px;margin:8px auto;border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;background:var(--bg)}
+.crw canvas{display:block}
+.crg{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 400px rgba(0,0,0,.5);pointer-events:none;border:2px solid #fff}
+#crop{max-width:320px}
+.fr-soon b{color:#ffe08a}
+.fr-soon{margin-top:2px}
+
+.tiles{margin:-52px 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;position:relative;z-index:1}
+#tiles~.poll,#tiles~#weekly{margin-top:0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:12px 8px 10px;box-shadow:0 8px 22px rgba(20,40,30,.1);position:relative;animation:rise .6s both;animation-delay:calc(var(--i,0)*70ms)}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(20,40,30,.2);filter:none}
+.tile.first{border-color:var(--gold);border-top-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 28%,transparent),0 8px 22px rgba(20,40,30,.1)}
+.tile.paused{opacity:.75}
+.tile .av{width:54px;height:54px;border-color:var(--c)}
+.t-rk{position:absolute;top:6px;inset-inline-start:8px;font-size:18px}
+.t-n{font-family:"Frank Ruhl Libre",serif;font-size:19px}
+.t-v{font-size:15px;font-weight:700;color:var(--accent)}
+.t-l{font-size:13px;color:var(--muted)}
+.t-bar{width:84%;height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:2px}
+.t-bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width 1.4s}
+.t-b{font-size:14px;min-height:20px;letter-spacing:2px}
+@media(max-width:640px){.tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tile{min-width:148px;scroll-snap-align:start}}
+
+.fabs{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;flex-direction:column;gap:10px}
+.fab{position:relative;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#1f7a58,#0f4a3a);color:#ffe9a8;border:2px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.3);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.fab:hover,.fab:focus-visible{transform:scale(1.1);box-shadow:0 12px 26px rgba(0,0,0,.4);outline:none}
+.fab svg{width:28px;height:28px}
+.fab::after{content:attr(data-tip);position:absolute;left:66px;white-space:nowrap;background:#12372c;color:#fff;padding:4px 12px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;border:1px solid var(--gold)}
+.fab:hover::after,.fab:focus-visible::after{opacity:1}
+@media print{.fabs,.rail,#chatBtn{display:none!important}}
+
+.fam-ribbon{max-width:920px;gap:14px}
+.fr-card{padding:16px 26px;border-radius:26px;background:linear-gradient(135deg,#fff6bf,#ffd75e 50%,#f5b100);position:relative;overflow:hidden}
+.fr-card::before,.fr-card::after{position:absolute;font-size:30px;opacity:.55;animation:flt 4s ease-in-out infinite}
+.fr-card::before{content:"🎈";top:6px;inset-inline-start:12px}
+.fr-card::after{content:"🎊";bottom:4px;inset-inline-end:14px;animation-delay:-2s}
+.fr-card b{font-size:clamp(22px,5vw,34px);line-height:1.2}
+.fr-card .fr-e{font-size:56px}
+.fr-card small{font-size:15px}
+.fr-card.ms{background:linear-gradient(135deg,#c9f2d8,#7fe0a8 55%,#3fbf8c);padding:6px 18px;border-radius:99px;gap:10px;justify-self:center;box-shadow:0 4px 12px rgba(0,0,0,.2);animation:pop .5s}
+.fr-card.ms::before,.fr-card.ms::after{display:none}
+.fr-card.ms .fr-e{font-size:24px;animation:none}
+.fr-card.ms b{font-size:16px;line-height:1.3}
+.fr-card.ms small{font-size:12px}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(6deg)}}
+.fr-soon{background:rgba(255,255,255,.1);border:1px solid rgba(230,199,120,.6);border-radius:20px;padding:12px 16px;font-size:17px;gap:10px}
+.fr-soon b{font-size:21px;color:#ffe08a;font-family:"Frank Ruhl Libre",serif}
+.fr-chip{font-size:17px;padding:6px 18px;background:rgba(255,255,255,.18);border-color:#ffd75e}
+.plbar{margin:0 0 12px;text-align:center}
+.plbar[hidden]{display:none}
+.pl-pill{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:#0b2240;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 16px;font-size:14px;box-shadow:0 6px 16px rgba(5,20,45,.35)}
+.pl-pill small{color:#a9c4e6}
+.pl-pill .pl-tag{font-size:12px;padding:1px 10px}
+dialog.wide{max-width:680px}
+.acc{cursor:pointer;user-select:none;transition:color .2s}
+.acc:hover{color:var(--gold)}
+.acc .acc-sum{font-family:"Assistant",sans-serif;font-size:14px;font-weight:400;color:var(--muted)}
+.acc .car{margin-inline-start:auto;order:3;font-size:24px;transition:transform .25s;color:var(--gold)}
+.acc[aria-expanded=true] .car{transform:rotate(180deg)}
+.acc-body[hidden]{display:none}
+
+.chatonly .hero,.chatonly main,.chatonly .rail,.chatonly .fabs,.chatonly #chatBtn,.chatonly .fam-ribbon{display:none!important}
+.chatonly{background:var(--card)}
+.chatonly #chat{transform:none!important;width:100%!important;max-width:none;left:0;right:0;border:0;box-shadow:none;transition:none}
+.chatonly .ch-hb button[title="סגירה"]{display:none}
+</style>
+</head>
+<body class="chatonly">
+<header class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="hero-in">
+    <div class="crest">⚖️</div>
+    <h1>תחרות הדיאטה המשפחתית</h1>
+    <p>כל שבוע שוקלים · מי ירד הכי הרבה אחוזים?</p>
+    <div class="badges"><span class="week-badge" id="badge" hidden></span><span class="week-badge" id="next"></span></div>
+    <div class="hbtns"><button id="bAdd">➕ הוספת משתמש</button><button id="bMe">👤 האזור האישי</button><button id="bTv">📺 מצב תצוגה</button><button id="bRules">📜 חוקי התחרות</button><button id="bTheme" title="מצב תצוגה: אוטומטי / בהיר / כהה">🌓</button><button id="bInstall" hidden>📲 התקנה כאפליקציה</button></div>
+    <div class="fam-ribbon" id="famRibbon" hidden></div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="notice"></div>
+  <section class="tiles" id="tiles" aria-label="התקדמות כל המשתתפים"></section>
+  <section class="plbar" id="poll" hidden></section>
+  <div class="card reveal" id="weekly"></div>
+  <section class="stats" id="stats"></section>
+  <div id="pending"></div>
+  <h2 class="reveal acc" id="s-bets" tabindex="0" role="button" aria-expanded="false" data-body="predCard">🎲 הימורי השבוע <small class="acc-sum" id="betSum"></small><span class="car">⌄</span></h2>
+  <div class="card acc-body" id="predCard" hidden></div>
+  <h2 class="reveal acc" id="s-league" tabindex="0" role="button" aria-expanded="false" data-body="leagueCard">🏅 ליגת הנקודות <small class="acc-sum" id="leagueSum"></small><span class="car">⌄</span></h2>
+  <div class="card acc-body" id="leagueCard" hidden><div id="league"></div><div class="note" style="margin-top:10px">🥇 מקום ראשון 4 נקודות · 🥈 שני 3 · 🥉 שלישי 2 · אחרון (מ-4 משתתפים) 0 · 🎲 ניחוש נכון +1<br>הליגה מתחילה מהשבוע של י״ב חשוון (23.10). שבוע שרק משתתף אחד עדכן בו לא נותן נקודות.</div></div>
+  <h2 class="reveal" id="s-weeks">🗓️ כל השבועות <span class="fmbtns"><button class="sec" onclick="exportXlsx()" title="ייצוא כל האחוזים לאקסל (בלי משקלים)">📥 ייצוא לאקסל</button></span></h2>
+  <div class="card tw reveal"><table id="tbl"></table></div>
+  <h2 class="reveal" id="s-stats">🔥 סטטיסטיקות</h2>
+  <div id="spot"></div>
+  <div class="ticker reveal" id="tkFacts"></div>
+  <h2 class="reveal" id="s-words">💬 מילות המנצחים והבדיחות</h2>
+  <div class="ticker reveal" id="tkQuotes"></div>
+  <div class="ticker rev reveal" id="tkJokes" style="margin-top:12px"></div>
+  <h2 class="reveal" id="s-chart">📈 המסע של כולנו</h2>
+  <div class="card chart reveal" id="chartCard"><div id="chart"></div><div class="legend" id="legend"></div></div>
+  <h2 class="reveal" id="s-race">🏁 מרוץ השבועות</h2>
+  <div class="card reveal" id="raceCard"><div class="race-head"><button id="raceBtn" aria-label="נגן">▶</button><input id="raceRange" type="range" min="0" max="0" value="0"><b id="raceLbl"></b></div><div id="raceBars"></div></div>
+  <h2 class="reveal" id="s-family">🎯 היעד המשפחתי</h2>
+  <div class="card reveal" id="family"></div>
+  <h2 class="reveal" id="rulesH">📜 חוקי התחרות</h2>
+  <div class="card reveal rules" id="rules"><ol>
+   <li><b>שקילה שבועית:</b> בכל שבוע (ביום שישי) כל משתתף נכנס לאזור האישי וכותב רק את המשקל שלו. האתר מחשב לבד כמה ירד, באילו אחוזים, ומעדכן את העמוד הראשי. מי שלא שוקל השבוע לוחץ ״דילגתי השבוע״.</li>
+   <li><b>פרטיות:</b> המשקלים נשמרים באזור האישי בלבד ומוגנים בסיסמה. לכולם מוצגים רק אחוזים.</li>
+   <li><b>המנצח השבועי:</b> מי שירד הכי הרבה אחוזים מבין מי שעדכנו באותו שבוע. כל עוד לא כולם עדכנו מופיע ״לעת עתה מוביל״.</li>
+   <li><b>ליגת הנקודות:</b> בכל שבוע הנקודות לפי הדירוג: מקום ראשון <b>4</b> נקודות, מקום שני <b>3</b>, מקום שלישי <b>2</b>, והאחרון <b>0</b> (האחרון מקבל 0 כשיש לפחות 4 משתתפים באותו שבוע). מקום רביעי ומעלה שאינו אחרון מקבל נקודה אחת. שוויון נותן לשניהם אותו מספר נקודות. <b>הליגה מתחילה מהשבוע של י״ב חשוון (23.10)</b>, ושבוע שרק משתתף אחד עדכן בו לא נותן נקודות לאף אחד.</li>
+   <li><b>הימורים:</b> כל אחד יכול להמר מי ינצח השבוע, באזור האישי, <b>עד יום חמישי בחצות (00:00 ליל שישי)</b>. מי שניחש נכון מקבל <b>נקודה אחת</b> בליגה (בשבוע שבו עדכנו לפחות שניים). <b>ההימורים אנונימיים עד שהם נסגרים:</b> עד אז רואים רק כמה הימרו על כל משתתף. ב-00:00 ליל שישי, כשכבר אי אפשר להמר, מתגלה מי הימר על מי.</li>
+   <li><b>משפט מוטיבציה ובדיחה:</b> מי שניצח בשבוע מקבל אפשרות לכתוב משפט מוטיבציה, ומי שירד הכי מעט מקבל אפשרות לכתוב בדיחה. האפשרות נפתחת אחרי שהשבוע נסגר.</li>
+   <li><b>סגירת שבוע:</b> שבוע נסגר כשכל המשתתפים עדכנו, או מיום ראשון שאחריו, גם אם לא כולם עדכנו.</li>
+   <li><b>היסטוריה ועריכה:</b> באזור האישי רואים את כל השקילות ואפשר לערוך או למחוק אותן בכל עת. האחוזים והנקודות מתעדכנים לבד.</li>
+   <li><b>תאריכים:</b> כל התאריכים באתר מחושבים אוטומטית לפי הלוח העברי.</li>
+  </ol></div>
+</main>
+<nav class="fabs" aria-label="מעבר בין דפי האתר"><a class="fab" href="https://duseldorp-family.web.app/" data-tip="גלריית תמונות" aria-label="גלריית תמונות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></a><a class="fab" href="/tree.html" data-tip="עץ המשפחה" aria-label="עץ המשפחה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><circle cx="5.5" cy="19" r="2.6"/><circle cx="18.5" cy="19" r="2.6"/><path d="M12 7.6v5M12 12.6H5.5v3.8M12 12.6h6.5v3.8"/></svg></a></nav>
+<nav class="rail" id="rail" aria-label="ניווט בין קטגוריות"></nav>
+<button id="chatBtn" aria-label="צ'אט המשפחה">💬 צ'אט<i id="chatBadge" hidden></i></button>
+<aside id="chat" aria-label="צ'אט המשפחה">
+  <div id="rxPop" class="rxpop"></div>
+  <div id="cmenu" class="cmenu"></div>
+  <div class="ch-h"><div class="ch-t"><b>💬 צ'אט המשפחה</b><div class="ch-av" id="chAv"></div><small id="chSub"></small></div><div class="ch-hb"><button class="ib" title="לאתר התחרות" onclick="location.href='/'">⚖️</button><button class="ib" id="chShort" title="קיצור לצ'אט בשולחן העבודה / במסך הבית" onclick="chatShortcut()">📲</button><button class="ib" id="chBell" title="התראות לטלפון">🔔</button><button class="ib" id="chSearchBtn" title="חיפוש בצ'אט">🔍</button><button class="ib" onclick="chatToggle(false)" title="סגירה">✕</button></div></div>
+  <div class="ch-tabs" id="chTabs"><button class="on" data-t="chat">💬 צ'אט</button><button data-t="pins">📌 הצמדות</button><button data-t="files">🖼️ מדיה וקבצים</button></div>
+  <div class="ch-search" id="chSearch" hidden><input id="chSearchIn" placeholder="חיפוש בצ'אט"><span id="chSearchCnt"></span></div>
+  <div class="ch-pin" id="chPin" hidden></div>
+  <div class="ch-b" id="chatList"></div>
+  <div class="ch-panel" id="chPanel" hidden></div>
+  <button class="ch-down" id="chDown" hidden>מעבר לתחתית הדף ⬇</button>
+  <div class="ch-typing" id="chTyping"></div>
+  <div id="emoPick" class="emopick"></div>
+  <div id="mentPop" class="mentpop"></div>
+  <div class="ch-f2">
+    <div class="ch-ctx" id="chCtx" hidden></div>
+    <button class="chip" id="chSchedChip" hidden></button>
+    <div class="ch-fmt" id="chFmt" hidden><button class="ib" onclick="chatFmt('*')" title="מודגש"><b>B</b></button><button class="ib" onclick="chatFmt('_')" title="נטוי"><i>I</i></button><button class="ib" onclick="chatFmt('~')" title="קו חוצה"><s>S</s></button><button class="ib" onclick="chatFmt('`')" title="קוד">&lt;/&gt;</button></div>
+    <div class="ch-compose">
+      <div class="ch-box">
+        <textarea id="chatIn" rows="1" maxlength="300" placeholder="כתבו הודעה (Enter לשליחה, Ctrl+Enter לשורה חדשה, @ לאזכור)"></textarea>
+        <div class="ch-tools"><button class="ib" id="chatFmtBtn" title="עיצוב טקסט">Aa</button><button class="ib" id="chatEmo" title="אימוג'ים">😊</button><button class="ib" id="chatAtt" title="צרף תמונה או קובץ">📎</button><button class="ib" id="chatMic" title="הקלטת הודעה קולית">🎤</button><button class="ib" id="chatSched" title="תזמון הודעה">⏰</button><input type="file" id="chatFile" hidden accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.zip"></div>
+      </div>
+      <div class="ch-rec" id="chRec" hidden><span class="rdot"></span><b id="recT">0:00</b><span class="rwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="ib" onclick="vrCancel()" title="ביטול">🗑️</button></div>
+      <button id="chatSend" class="send" title="שליחה">➤</button>
+    </div>
+  </div>
+</aside>
+<div id="toast"></div>
+<div id="tv"><button class="tvx" onclick="event.stopPropagation();tvClose()">✕</button><div id="tvBody"></div><div id="tvDots"></div><div id="tvProgW"><div id="tvProg"></div></div></div>
+<dialog id="crop"><h3>התאמת התמונה</h3><div class="crw" id="crW"><canvas id="crC" width="240" height="240"></canvas><div class="crg"></div></div><label>זום<input id="crZ" type="range" min="1" max="4" step="0.01" value="1"></label><div class="note">גררו את התמונה כדי למקם אותה, והזיזו את הסליידר (או גלגלת העכבר) כדי להגדיל.</div><div class="actions"><button id="crOk">אישור</button><button class="sec" id="crNo">ביטול</button></div></dialog>
+<dialog id="dlg"><div id="dbody"></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS=["#e07a5f","#3d85c6","#2f9e6e","#a26bd4","#e0a030","#d6559a","#3aa7b5","#7a8f3a"];
+const EMOS=["🦁","🐯","🐻","🦊","🐼","🦉","🐬","🦄","🌟","🚀","🍀","🏆"];
+const PHOTO_RE=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+let MEM=[],WK=[],ENT=[],D=null,BETCNT={},BETOK={},BETREV={},MYB={},BADGES=[];
+const round2=x=>Math.round(x*100)/100,fmt=x=>(x<0?"−":"")+Math.abs(x).toFixed(2)+"%";
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function friday(d){let x=5-d.getDay();if(x>3)x-=7;if(x<-3)x+=7;const r=new Date(d);r.setDate(r.getDate()+x);return r}
+const GU=[..."אבגדהוזחט"],GT=[..."יכלמנסעפצ"];
+function gem(n){if(n===15)return"ט״ו";if(n===16)return"ט״ז";const t=n>=10?GT[Math.floor(n/10)-1]+(n%10?GU[n%10-1]:""):GU[n-1];return t.length>1?t.slice(0,-1)+"״"+t.slice(-1):t+"׳"}
+function hl(id){const p=new Intl.DateTimeFormat("he-u-ca-hebrew",{day:"numeric",month:"long",timeZone:"UTC"}).formatToParts(new Date(id+"T12:00:00Z"));return gem(+p.find(x=>x.type==="day").value)+" "+p.find(x=>x.type==="month").value}
+const dm=id=>id.slice(8)+"."+id.slice(5,7);
+const DEFEM={ima:"🍀",elazar:"🦁",yosi:"🚀",rachel:"🦄"};
+const emojiOf=m=>EMOS.includes(m.av)?m.av:(DEFEM[m.id]||EMOS[[...String(m.id||m.name||"x")].reduce((x,c)=>x+c.charCodeAt(0),0)%EMOS.length]);
+function av(m,s){const z=s?`width:${s}px;height:${s}px;font-size:${Math.round(s*.54)}px;`:"";
+ if(m.photo&&PHOTO_RE.test(m.photo))return `<div class="av" style="${z}"><img src="${m.photo}" alt=""></div>`;
+ return `<div class="av" style="${z}background:${esc(m.c||"#999")}33">${esc(emojiOf(m))}</div>`}
+
+/* ===== חישוב נתונים ===== */
+const closedW=id=>{const t=new Date(id+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+2);return ymd(new Date())>=t.toISOString().slice(0,10)};
+function derive(){
+ const ms=MEM.map(d=>({id:d.id,...d.data()}));
+ const ws=WK.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id<b.id?-1:1);
+ const em={};ENT.forEach(d=>{const x=d.data();em[x.wk+"__"+x.m]=x});
+ ms.forEach(m=>m.tot=ws.reduce((s,w)=>s+((em[w.id+"__"+m.id]||{}).pct||0),0));
+ ms.sort((a,b)=>b.tot-a.tot);
+ const fr=ymd(friday(new Date()));if(!ws.length||ws[ws.length-1].id<fr)ws.push({id:fr,virtual:true});
+ ws.forEach(w=>{
+  w.v=ms.map(m=>{const e=em[w.id+"__"+m.id];return e&&e.pct!=null?e.pct:null});
+  w.has=ms.map(m=>!!em[w.id+"__"+m.id]);
+  const a=w.v.map((x,i)=>[x,i]).filter(z=>z[0]!==null);w.win=[];w.low=[];
+  if(a.length>=1){const mx=Math.max(...a.map(z=>z[0])),mn=Math.min(...a.map(z=>z[0]));
+   w.win=a.filter(z=>z[0]===mx).map(z=>z[1]);w.low=a.length<2||mx===mn?[]:a.filter(z=>z[0]===mn).map(z=>z[1])}
+  const cl=ms.map((m,i)=>m.claimed&&!isPaused(m)?i:-1).filter(i=>i>=0);
+  w.done=!w.virtual&&(closedW(w.id)||(cl.length>0&&cl.every(i=>w.has[i])));
+  w.wait=cl.filter(i=>!w.has[i]);
+ });
+ return{ms,ws};
+}
+
+/* ===== סטטיסטיקות (מחושבות מהנתונים, מוצגות רק אם נכונות) ===== */
+function facts(P,W){
+ const R=W.filter(w=>!w.virtual&&w.has.some(Boolean)),out=[];
+ if(!R.length||!P.length)return out;
+ const N=i=>esc(P[i].name),idx=P.map((_,i)=>i),names=a=>a.map(N).join(", ");
+ const WR=R.filter(w=>w.done);
+ const wins=idx.map(i=>WR.filter(w=>w.win.includes(i)).length),mw=Math.max(...wins);
+ if(mw>0)out.push(["👑","הכי הרבה ניצחונות שבועיים",names(idx.filter(i=>wins[i]===mw))+" ("+mw+")"]);
+ const wl=idx.filter(i=>wins[i]>0).sort((a,b)=>wins[b]-wins[a]);
+ if(wl.length>1)out.push(["🏆","טבלת הניצחונות",wl.map(i=>N(i)+" "+wins[i]).join(" · ")]);
+ const run=(f,L=R)=>idx.map(i=>{let b=0,c=0;L.forEach(w=>{if(f(w,i)){c++;b=Math.max(b,c)}else c=0});return[b,c]});
+ const ws=run((w,i)=>w.win.includes(i),WR);
+ const live=idx.filter(i=>ws[i][1]>=2);
+ if(live.length)out.push(["🔥","רצף ניצחונות פעיל",live.map(i=>N(i)+" · "+ws[i][1]+" שבועות ברצף").join(" | ")]);
+ const bw=Math.max(...ws.map(z=>z[0])),bl=idx.filter(i=>ws[i][0]===bw);
+ if(bw>=2&&!bl.some(i=>ws[i][1]===bw))out.push(["🏅","שיא רצף ניצחונות",names(bl)+" · "+bw+" שבועות"]);
+ const ls=run((w,i)=>w.v[i]!==null&&w.v[i]>0),bm=Math.max(...ls.map(z=>z[0]));
+ if(bm>=3)out.push(["💚","הרצף הארוך ביותר של ירידות",names(idx.filter(i=>ls[i][0]===bm))+" · "+bm+" שבועות"]);
+ let best=null,worst=null;
+ R.forEach(w=>w.v.forEach((v,i)=>{if(v===null)return;if(!best||v>best.v)best={v,i,w};if(!worst||v<worst.v)worst={v,i,w}}));
+ if(best)out.push(["🚀","שבוע השיא",N(best.i)+" · "+fmt(best.v)+" ("+esc(hl(best.w.id))+")"]);
+ if(worst&&worst.v<0)out.push(["📉","השבוע הקשה ביותר",N(worst.i)+" · "+fmt(worst.v)+" ("+esc(hl(worst.w.id))+")"]);
+ const sec=idx.map(()=>0);
+ R.forEach(w=>{const a=w.v.map((v,i)=>[v,i]).filter(z=>z[0]!==null).sort((x,y)=>y[0]-x[0]);
+  if(a.length>=2&&a[1][0]<a[0][0]&&(a.length<3||a[1][0]>a[2][0]))sec[a[1][1]]++});
+ const ms=Math.max(...sec);
+ if(ms>=2)out.push(["🥈","המקום השני",names(idx.filter(i=>sec[i]===ms))+" · "+ms+" פעמים"]);
+ const cnt=idx.map(i=>R.filter(w=>w.v[i]!==null).length),mc=Math.max(...cnt);
+ if(mc>=3)out.push(["⚖️","הכי הרבה שקילות",names(idx.filter(i=>cnt[i]===mc))+" · "+mc]);
+ const av=idx.filter(i=>cnt[i]>=3).map(i=>[i,P[i].tot/cnt[i]]).sort((a,b)=>b[1]-a[1]);
+ if(av.length)out.push(["📊","הממוצע השבועי הגבוה ביותר",N(av[0][0])+" · "+fmt(av[0][1])]);
+ const pr=idx.filter(i=>P[i].goalPct>0&&P[i].tot>0).map(i=>[i,P[i].tot/P[i].goalPct*100]).sort((a,b)=>b[1]-a[1]);
+ if(pr.length)out.push(["🎯","הכי קרוב ליעד",N(pr[0][0])+" · "+pr[0][1].toFixed(1)+"% מהדרך"]);
+ {const pt=points(P,W),mp=Math.max(0,...pt.map(z=>z.pts));if(mp>0)out.push(["🏅","מוביל ליגת הנקודות",names(idx.filter(i=>pt[i].pts===mp))+" ("+mp+" נק׳)"])}
+ if(P.length>=2)out.push(["📏","הפער בין המקום הראשון לשני",N(0)+" מול "+N(1)+" · "+(P[0].tot-P[1].tot).toFixed(2)+"%"]);
+ return out.concat(moreFacts(P,W))}
+
+/* ===== תצוגה ראשית ===== */
+function render(){
+ D=derive();const P=D.ms,W=D.ws,n=W.length,RW=W.filter(w=>!w.virtual);
+ {const cl=P.filter(m=>m.claimed);FAMMODE=cl.length>1&&cl.every(m=>treeKey(m)<1e9)}
+ {const t=new Date();t.setDate(t.getDate()+((5-t.getDay()+7)%7));$("next").textContent="📅 השקילה הקרובה: שישי, "+hl(ymd(t))+" ("+dm(ymd(t))+")"}
+ $("badge").hidden=!RW.length;if(RW.length)$("badge").textContent="עודכן עד שבוע: "+hl(RW[RW.length-1].id);
+ const lastW=[...W.keys()].reverse().find(i=>W[i].win.length);
+ const cnt=(v,dec,suf)=>{const pre=v<0?"−":"",a=Math.abs(v);return `<span class="cnt" data-to="${a}" data-dec="${dec}" data-suf="${suf||""}" data-pre="${pre}">${pre}${a.toFixed(dec)}${suf||""}</span>`};
+ let best={v:-99};W.forEach(w=>w.v.forEach((x,i)=>{if(x!==null&&x>best.v)best={v:x,i}}));
+ const wins=P.map((_,i)=>W.filter(w=>w.done&&w.win.includes(i)).length),top=Math.max(0,...wins);
+ $("stats").innerHTML=P.length?[
+  [cnt(P.reduce((s,m)=>s+m.tot,0),2,"%"),"סה״כ ירידה משפחתית"],
+  [cnt(RW.length,0,""),"שבועות שחלפו"],
+  [best.v>-99?cnt(best.v,2,"%"):"–","שבוע שיא"+(best.v>-99?" · "+esc(P[best.i].name):"")],
+  [top?P.filter((_,i)=>wins[i]===top).map(m=>esc(m.name)).join(", "):"–","הכי הרבה ניצחונות"]
+ ].map((s,i)=>`<div class="stat" style="--i:${i}"><b${String(s[0]).includes("class=\"cnt\"")?"":" class=\"t\""}>${s[0]}</b><span>${s[1]}</span></div>`).join(""):"";
+ const BG=badges(P,W);BADGES=BG;renderTiles(P,cnt);
+ {const cw=W[n-1],pw=lastW!==undefined?W[lastW]:null;
+  const chg=v=>v>0?"ירד "+v.toFixed(2)+"%":v<0?"עלה "+Math.abs(v).toFixed(2)+"%":"ללא שינוי";
+  const top2=w=>Math.max(...w.v.filter(x=>x!==null)),nm=w=>w.win.map(i=>esc(P[i].name)).join(" ו");
+  const qt=w=>w&&w.quote?`<p class="wk-q">״${esc(w.quote.text)}״</p>`:"";
+  let t,s2="",q="",won=null;
+  if(cw&&cw.win.length){const lab=esc(hl(cw.id));
+   if(cw.done){t=`<span class="crown">👑</span> המנצח השבועי: `+nm(cw);s2=chg(top2(cw))+" בשבוע "+lab;won=cw.id}
+   else{t=`<span class="crown">👑</span> לעת עתה מוביל: `+nm(cw);s2=chg(top2(cw))+" בשבוע "+lab+(cw.wait.length?" · עדיין לא עדכנו: "+cw.wait.map(i=>esc(P[i].name)).join(", "):"")}
+   q=qt(cw)}
+  else if(cw){t="🗓️ שבוע "+esc(hl(cw.id))+": עדיין אין עדכונים";if(pw){s2="המנצח בשבוע "+esc(hl(pw.id))+": "+nm(pw)+" · "+chg(top2(pw));q=qt(pw)}}
+  else t="המנצח יוכרז אחרי השקילה הראשונה";
+  const wsrc=cw&&cw.win.length?cw:pw,wa=wsrc&&wsrc.win.length?`<div class="wk-av">${wsrc.win.map(i=>av(P[i],72)).join("")}</div>`:"";
+  $("weekly").innerHTML=`<div class="wk"><div class="wk-t">${t}</div>${wa}<div class="wk-s">${s2}</div>${q}<div class="wk-act"><button class="sec" onclick="copySummary()">📋 העתק סיכום</button><button onclick="shareMail()">✉️ שליחה במייל</button></div></div>`;
+  if(won)try{if(!sessionStorage.getItem("conf"+won)){sessionStorage.setItem("conf"+won,"1");confetti()}}catch(e){}}
+ const last=W[n-1];
+ $("pending").innerHTML=last&&!last.done&&last.wait.length&&(last.virtual||last.has.some(Boolean))?`<div class="card" style="margin-bottom:12px">⏳ ממתינים לעדכון שבוע ${esc(hl(last.id))}: <b>${last.wait.map(i=>esc(P[i].name)).join(", ")}</b></div>`:"";
+ /* גרף */
+ if(n&&P.length){
+  const w=640,h=300,pl=40,pr=14,pt=16,pb=36;
+  const cum=P.map((m,k)=>{let s=0;return W.map(x=>s+=(x.v[k]||0))});
+  const mx=Math.ceil(Math.max(...cum.flat(),1)),mn=Math.min(0,Math.floor(Math.min(...cum.flat())));
+  CHD={P,W,n,cum,w,h,pl,pr,pt,pb,mx,mn,X:i=>w-pr-(n===1?0:i/(n-1))*(w-pl-pr),Y:v=>pt+(1-(v-mn)/(mx-mn))*(h-pt-pb)};
+  chartStart();
+  $("legend").innerHTML=P.map(m=>`<span><i style="background:${esc(m.c)}"></i>${esc(m.name)}</span>`).join("");
+ }else{CHD=null;$("chart").innerHTML=`<div class="empty">הגרף יופיע אחרי העדכון הראשון</div>`;$("legend").innerHTML=""}
+ const ord=famOrd(P);
+ $("tbl").innerHTML=`<thead><tr><th>שבוע</th>${ord.map(i=>P[i]).map(m=>`<th><div class="thav">${av(m,28)}<span>${esc(m.name)}</span></div></th>`).join("")}</tr></thead><tbody>`+
+  W.map((x,r)=>`<tr style="--i:${r}"><td>${esc(hl(x.id))}<br><small class="sub">${dm(x.id)}</small></td>${ord.map(i=>{const v=x.v[i];return `<td>${v===null?"–":`<span class="${x.win.includes(i)?"win":""} ${v<0?"neg":""}" style="padding:3px 8px;display:inline-block">${fmt(v)}${x.win.includes(i)?" 👑":""}</span>`}</td>`}).join("")}</tr>`).join("")+
+  `</tbody><tfoot><tr><td>סה״כ</td>${ord.map(i=>`<td>${fmt(P[i].tot)}</td>`).join("")}</tr></tfoot>`;
+ /* סרטים נעים */
+ const nm2=id=>(P.find(m=>m.id===id)||{}).name||"";
+ const tick=(id,items,empty)=>{const el=$(id);if(!items.length){el.innerHTML=`<div class="empty">${empty}</div>`;return}
+  const one=items.join(""),len=one.replace(/<[^>]*>/g,"").length;let half="",c=0;do{half+=one;c+=len}while(c<340);
+  el.innerHTML=`<div class="track" style="--dur:${Math.max(28,Math.round(c*.17))}s">${half}${half}</div>`};
+ tick("tkFacts",facts(P,W).map(f=>`<span class="ti"><em>${f[0]}</em><b>${f[1]}:</b> ${f[2]}</span><span class="sep">✦</span>`),"הסטטיסטיקות יופיעו אחרי השקילות הראשונות");
+ const say=(k,ic)=>W.filter(x=>x[k]&&x[k].text).reverse().map(x=>`<span class="ti"><em>${ic}</em>״${esc(x[k].text)}״ <small>— ${esc(nm2(x[k].by))} · ${esc(hl(x.id))}</small></span><span class="sep">✦</span>`);
+ tick("tkQuotes",say("quote","💡"),"עדיין אין משפטי מנצחים");
+ tick("tkJokes",say("joke","😄"),"עדיין אין בדיחות");
+ renderExtras(P,W,RW,cnt);
+ renderPoll(P,W);
+ renderRibbon();
+ if(CH.open)chatRender();
+ countUp();
+}
+
+/* ===== חיבור לשרת ===== */
+const A={};let TOK={},cur=null,emo=EMOS[0],photo=null;
+try{TOK=JSON.parse(localStorage.getItem("tok")||"{}")}catch(e){}
+const saveTok=()=>{try{localStorage.setItem("tok",JSON.stringify(TOK))}catch(e){}};
+async function api(a,b){try{const r=await fetch("/api/"+a,{method:b?"POST":"GET",headers:{"content-type":"application/json"},body:b?JSON.stringify(b):undefined});const j=await r.json();return r.ok?j:{err:j.err||"שגיאה"}}catch(e){return{err:"אין חיבור לשרת"}}}
+async function refresh(){const s=await api("state");
+ if(s.err){$("notice").innerHTML=`<div class="card" style="margin-top:14px">${esc(s.err)}</div>`;return}
+ $("notice").innerHTML="";
+ const sig=JSON.stringify(s);if(sig===A.sig)return;A.sig=sig;BETCNT=s.betcnt||{};BETOK=s.betok||{};BETREV=s.betrev||{};FAM_L=s.family||[];
+ MEM=Object.entries(s.members).map(([id,d])=>({id,data:()=>d}));
+ WK=Object.entries(s.weeks).map(([id,d])=>({id,data:()=>d}));
+ ENT=Object.entries(s.entries).map(([k,pct])=>{const[wk,m]=k.split("__");return{data:()=>({wk,m,pct})}});
+ render()}
+const open=h=>{$("dlg").classList.remove("wide");$("dbody").innerHTML=`<button class="close" onclick="A.close()">✕</button>`+h;if(!$("dlg").open)$("dlg").showModal()};
+A.close=()=>$("dlg").close();
+const err=t=>{const e=$("msg");if(e)e.textContent=t};
+const memOf=id=>D.ms.find(m=>m.id===id)||{};
+const emoRow=()=>`<div class="emo">${EMOS.map(e=>`<button type="button" class="${e===emo?"on":""}" onclick="A.emo('${e}',this)">${e}</button>`).join("")}</div>`;
+A.emo=(e,b)=>{emo=e;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};
+
+/* ===== הוספת משתמש ===== */
+$("bAdd").onclick=()=>{
+ emo=EMOS[0];photo=null;const un=D.ms.filter(m=>!m.claimed);
+ open(`<h3>➕ הוספת משתמש</h3>
+ ${un.length?`<label>אני כבר משתתף/ת בתחרות<select id="a_c" onchange="A.claim()"><option value="">לא, משתמש חדש</option>${un.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("")}</select></label>`:""}
+ <label>שם<input id="a_n" maxlength="20"></label>
+ <label>סמל</label>${emoRow()}
+ <label>תמונת פרופיל (לא חובה)<input type="file" accept="image/*" onchange="A.photo(this)"></label>
+ <div class="g2"><label>משקל התחלתי (ק״ג)<input id="a_s" type="number" step="0.1" inputmode="decimal"></label><label>משקל יעד (ק״ג)<input id="a_g" type="number" step="0.1" inputmode="decimal"></label></div>
+ <label id="a_cl" style="display:none">המשקל שלך בשקילה האחרונה בגיליון (ק״ג)<input id="a_cw" type="number" step="0.1" inputmode="decimal"></label>
+ <label>סיסמה לאזור האישי (לפחות 4 תווים)<input id="a_p" type="password"></label>
+ <div class="note">המשקלים נשמרים רק באזור האישי שלך ולא מוצגים לאף אחד. בעמוד הראשי יופיעו רק אחוזים.</div>
+ <div class="msg" id="msg"></div><div class="actions"><button onclick="A.doAdd()" id="a_ok">הוספה</button><button class="sec" onclick="A.close()">ביטול</button></div>`)};
+A.claim=()=>{const m=memOf($("a_c").value);$("a_n").value=m.name||"";$("a_n").readOnly=!!m.name;$("a_cl").style.display=$("a_c").value?"block":"none"};
+A.doAdd=async()=>{
+ const claim=($("a_c")||{}).value||"",name=$("a_n").value.trim(),s=parseFloat($("a_s").value),g=parseFloat($("a_g").value),p=$("a_p").value;
+ if(!name)return err("נא למלא שם");if(!(s>0)||!(g>0))return err("נא למלא משקל התחלתי ויעד");if(g>=s)return err("משקל היעד צריך להיות נמוך מההתחלתי");if(p.length<4)return err("הסיסמה קצרה מדי");
+ if(claim&&!(parseFloat($("a_cw").value)>0))return err("נא למלא את המשקל הנוכחי");
+ $("a_ok").disabled=true;
+ const r=await api("register",{claim,name,av:emo,photo,start:s,goal:g,password:p,current:parseFloat(($("a_cw")||{}).value)});
+ if(r.err){$("a_ok").disabled=false;return err(r.err)}
+ TOK[r.id]=r.token;saveTok();cur=r.id;await refresh();A.area()};
+
+/* ===== אזור אישי ===== */
+$("bMe").onclick=()=>{
+ const ids=Object.keys(TOK).filter(i=>memOf(i).name);if(ids.length===1)return A.go(ids[0]);
+ const l=D.ms.filter(m=>m.claimed);
+ if(!l.length)return open(`<h3>👤 האזור האישי</h3><p>עוד לא נרשם אף משתמש. לחצו על ״הוספת משתמש״.</p>`);
+ open(`<h3>👤 מי אתם?</h3>`+l.map(m=>`<button class="pl" onclick="A.go('${esc(m.id)}')">${av(m,36)}<b>${esc(m.name)}</b></button>`).join(""))};
+A.go=id=>{cur=id;TOK[id]?A.area():A.ask(id)};
+A.ask=id=>{cur=id;open(`<h3>🔒 ${esc(memOf(id).name)}</h3><label>סיסמה<input id="l_p" type="password"></label><div class="msg" id="msg"></div>
+ <div class="actions"><button onclick="A.login()">כניסה</button><button class="sec" onclick="A.forgot()">שכחתי סיסמה</button></div>`);
+ $("l_p").onkeydown=e=>{if(e.key==="Enter")A.login()}};
+A.login=async()=>{const r=await api("login",{id:cur,password:$("l_p").value});if(r.err)return err(r.err);TOK[cur]=r.token;saveTok();A.area()};
+A.forgot=()=>open(`<h3>איפוס סיסמה</h3><label>לאימות: מה היה המשקל ההתחלתי שהגדרת (ק״ג)?<input id="r_s" type="number" step="0.1"></label><label>סיסמה חדשה<input id="r_p" type="password"></label><div class="msg" id="msg"></div>
+ <div class="actions"><button onclick="A.reset()">איפוס</button><button class="sec" onclick="A.ask(cur)">חזרה</button></div>`);
+A.reset=async()=>{const r=await api("reset",{id:cur,start:parseFloat($("r_s").value),newPassword:$("r_p").value});if(r.err)return err(r.err);TOK[cur]=r.token;saveTok();A.area()};
+A.area=async()=>{
+ const p=await api("me",{token:TOK[cur]});if(p.err){delete TOK[cur];saveTok();return A.ask(cur)}
+ const fl=A.flash||"";A.flash="";const m=memOf(cur),kg=p.kg,lost=p.start-kg,fr=ymd(friday(new Date())),mi=D.ms.findIndex(x=>x.id===cur);
+ A.hist=p.hist||{};
+ let unlock="";
+ D.ws.filter(x=>!x.virtual).slice(-2).reverse().forEach(iw=>{if(!iw.done||mi<0)return;const L=esc(hl(iw.id));
+  if(iw.win.includes(mi)&&!iw.quote)unlock+=`<div class="box">🏆 ניצחת בשבוע ${L}! אפשר לכתוב משפט מוטיבציה:<textarea id="q_${iw.id}" rows="2" maxlength="140"></textarea><div class="actions"><button onclick="A.post('quote','${iw.id}')">פרסום</button></div></div>`;
+  if(iw.low.includes(mi)&&!iw.joke)unlock+=`<div class="box">😄 בשבוע ${L} התור שלך לכתוב בדיחה לכולם:<textarea id="j_${iw.id}" rows="2" maxlength="140"></textarea><div class="actions"><button onclick="A.post('joke','${iw.id}')">פרסום</button></div></div>`});
+ const rows=D.ws.filter(x=>!x.virtual).map(x=>({id:x.id,h:x.id in A.hist,w:A.hist[x.id],pct:x.v[mi],has:x.has[mi]})).filter(r=>r.h||r.has).reverse();
+ A.pcts=Object.fromEntries(rows.map(r=>[r.id,r.pct]));
+ IS_ADMIN=!!p.admin;
+ const me0=memOf(cur),pz=isPaused(me0);
+ const pauseBox=`<div class="box"><b>⏸ השהיית ההשתתפות שלי</b><div class="note">${pz?"אתה מושהה"+(me0.pause<"9999"?" עד "+esc(dm(me0.pause)):" עד שתחזור")+". לא מהמרים עליך, ולא מחכים לעדכון שלך.":"אם אתה יוצא לתקופה: לא יהמרו עליך ולא יחכו לעדכון השקילה שלך."}</div>${pz?`<div class="actions"><button onclick="A.pause(null)">▶ חזרה לתחרות</button></div>`:`<div class="g2"><select id="ps_d"><option value="7">שבוע</option><option value="14">שבועיים</option><option value="30">חודש</option><option value="90">3 חודשים</option><option value="forever">עד שאחזור</option><option value="date">עד תאריך…</option></select><input type="date" id="ps_x"></div><div class="actions"><button onclick="A.pause('go')">⏸ השהיה</button></div>`}</div>`;
+ const famBox=true?`<div class="box"><b>👪 עץ המשפחה (כולם יכולים לערוך)</b><div class="note">עץ המשפחה נמצא בדף נפרד. אפשר להוסיף שם בני משפחה עם ימי הולדת וימי נישואין, והאתר מאחל מזל טוב לקראת האירועים ובמהלכם.</div><div class="actions"><button onclick="location.href='/tree.html'">פתיחת עץ המשפחה</button></div></div>`:"";
+ const bw=betWeek();
+ const predBox=`<div class="box"><b>🎲 הימור: מי ינצח בשבוע ${esc(hl(bw))}?</b><div class="g2"><select id="pr_g">${D.ms.filter(x=>x.claimed&&!isPaused(x)).sort((a,b)=>famRank(a)-famRank(b)).map(x=>`<option value="${esc(x.id)}" ${(p.mypreds||{})[bw]===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select><button onclick="A.pred('${bw}')">שמירת הימור</button></div>${(p.mypreds||{})[bw]?`<div class="actions"><button class="sec" onclick="A.predDel('${bw}')">🗑️ ביטול ההימור</button></div>`:""}<div class="note">אפשר להמר ולשנות עד יום חמישי בחצות (00:00 ליל שישי). ניחוש נכון שווה נקודה, וההימורים אנונימיים: אף אחד לא רואה מי הימר על מי.</div></div>`;
+ const legN=p.legacy&&p.legacy.w?Object.keys(p.legacy.w).length:0;
+ const legNote=legN?`<div class="note" style="margin:6px 0 8px">שבועות מלפני ההצטרפות מוצגים עם משקל מחושב (≈) לפי האחוזים${p.legacy.start?`, ולפני השקילה הראשונה בגיליון: ≈${p.legacy.start} ק״ג`:""}. כדי לתקן שבוע, כתבו את המשקל האמיתי שלו בטופס העדכון, בתאריך השקילה.</div>`:"";
+ const histHtml=`<div class="box"><b>📜 ההיסטוריה שלי</b>${legNote}${rows.length?rows.map(r=>`<div class="hrow"><div><b>${esc(hl(r.id))}</b><small class="sub"> ${dm(r.id)}</small></div><div>${r.h?(r.w===null?"דילגת":r.w+" ק״ג"):((p.legacy&&p.legacy.w&&p.legacy.w[r.id]!=null)?"≈"+p.legacy.w[r.id]+" ק״ג <small class=\"sub\">מחושב</small>":"לפני ההצטרפות")}</div><div class="${r.pct<0?"neg":""}">${r.pct===null?"–":fmt(r.pct)}</div><div><button class="sec" onclick="A.${r.h?"edit":"editp"}('${r.id}')">✏️</button> <button class="sec" onclick="A.${r.h?"del":"delp"}('${r.id}')">🗑️</button></div></div>`).join(""):`<div class="note">עוד אין שקילות</div>`}</div>`;
+ emo=m.av||EMOS[0];photo=null;A.rmPhoto=false;
+ open(`<div class="me">${av(m,56)}<div><b style="font-size:20px">${esc(m.name)}</b><div class="sub">האזור האישי · נראה רק לך</div></div></div>
+ <div class="g2"><div class="stat"><b>${lost.toFixed(1)}</b><span>ק״ג שירדת</span></div><div class="stat"><b>${Math.max(0,kg-p.goal).toFixed(1)}</b><span>ק״ג עד היעד</span></div>
+ <div class="stat"><b>${kg.toFixed(1)}</b><span>משקל נוכחי</span></div><div class="stat"><b>${(lost/p.start*100).toFixed(2)}%</b><span>ירידה מההתחלה</span></div></div>
+ ${fl?`<div class="box" style="border-color:var(--accent)">✅ ${esc(fl)}</div>`:""}
+ ${unlock}
+ ${predBox}
+ <div class="box"><b>עדכון שבועי</b>
+ <div class="g2"><label>תאריך שקילה<input id="w_d" type="date" value="${fr}" onchange="A.wkNote()"></label><label>המשקל שלך השבוע (ק״ג)<input id="w_k" type="number" step="0.1" inputmode="decimal"></label></div>
+ <div class="chips" style="margin:4px 0"><button class="chip" type="button" onclick="A.setWk(0)">השבוע</button><button class="chip" type="button" onclick="A.setWk(-1)">שבוע שעבר</button><button class="chip" type="button" onclick="A.setWk(-2)">לפני שבועיים</button></div><div class="note" id="wkNote" style="color:var(--neg)"></div>
+ <div class="msg" id="msg"></div><div class="actions"><button onclick="A.week(0)">עדכון</button><button class="sec" onclick="A.week(1)">דילגתי השבוע</button></div>
+ <div class="note">מספיק לכתוב את המשקל. האתר מחשב כמה ירדת ומעדכן את העמוד הראשי באחוזים. הקילוגרמים נשארים כאן.</div></div>
+ ${pauseBox}
+ ${famBox}
+ ${histHtml}
+ <details class="box"><summary><b>הגדרות</b></summary>
+ <label>שם<input id="s_n" value="${esc(m.name)}" maxlength="20"></label><label>סמל</label>${emoRow()}
+ <label>תמונת פרופיל<input type="file" accept="image/*" onchange="A.photo(this)"></label><img id="ph_prev" class="pvimg" hidden alt="">${m.photo?`<button class="sec" type="button" onclick="A.rePhoto()">✂️ התאמת התמונה הנוכחית</button>`:""}
+ ${m.photo?`<button class="sec" type="button" onclick="A.rmPh(this)">🗑️ הסר את תמונת הפרופיל</button>`:""}
+ <div class="g2"><label>משקל התחלתי<input id="s_s" type="number" step="0.1" value="${p.start}"></label><label>משקל יעד<input id="s_g" type="number" step="0.1" value="${p.goal}"></label></div>
+ <label>מייל לתזכורת שבועית (נשמר פרטי)<input id="s_e" type="email" value="${esc(p.email||"")}"></label>
+ <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="s_r" ${p.remind?"checked":""} style="width:auto"> שלחו לי תזכורת בכל יום שישי בבוקר</label>
+ <label>סיסמה חדשה (ריק = ללא שינוי)<input id="s_p" type="password"></label>
+ <div class="msg" id="msg2"></div><div class="actions"><button onclick="A.save()">שמירת הגדרות</button><button class="sec" onclick="A.save(1)">שמירה ושליחת מייל לדוגמה</button><button class="sec" onclick="A.out()">יציאה</button></div></details>`)};
+A.pred=async wk=>{const r=await api("predict",{token:TOK[cur],wk,guess:$("pr_g").value});if(r.err)return alert(r.err);
+ const g=(D.ms.find(x=>x.id===$("pr_g").value)||{}).name||"";MYB[wk]=$("pr_g").value;await refresh();A.flash="🎲 ההימור נשמר ("+g+") וכבר מופיע באתר, בקטגוריית הימורי השבוע";A.area()};
+A.predDel=async wk=>{if(!confirm("לבטל את ההימור?"))return;const r=await api("unpredict",{token:TOK[cur],wk});if(r.err)return alert(r.err);delete MYB[wk];await refresh();A.flash="🗑️ ההימור בוטל";A.area()};
+A.pause=async v=>{let until=null;
+ if(v==="go"){const k=$("ps_d").value;until=k==="forever"?"9999-12-31":k==="date"?$("ps_x").value:addD(ilToday(),+k);if(!until)return alert("נא לבחור תאריך")}
+ const r=await api("pause",{token:TOK[cur],until});if(r.err)return alert(r.err);
+ A.sig="";await refresh();A.flash=until?"⏸ ההשתתפות שלך הושהתה":"▶ חזרת לתחרות";A.area()};
+A.out=()=>{delete TOK[cur];saveTok();MYB={};A.close();updateWho();if(D)predRender(D.ms,D.ws)};
+A.setWk=k=>{$("w_d").value=addD(ymd(friday(new Date())),7*k);A.wkNote()};
+A.wkNote=()=>{const n=$("wkNote");if(!n)return;const id=ymd(friday(new Date($("w_d").value+"T12:00:00")));n.textContent=closedW(id)?"השבוע הזה כבר נסגר. עדכון עכשיו יחשב מחדש את המנצח, הדירוג, הנקודות וההימורים של אותו שבוע ושל השבועות שאחריו.":""};
+A.week=async skip=>{
+ const dt=friday(new Date($("w_d").value+"T12:00:00")),wkid0=ymd(dt),was=((D.ws.find(x=>x.id===wkid0)||{win:[]}).win||[]).map(i=>D.ms[i].id);
+ const r=await api("week",{token:TOK[cur],wk:ymd(dt),label:hl(ymd(dt)),skip:!!skip,weight:$("w_k").value});
+ if(r.err)return err(r.err);
+ A.flash=r.lost==null?"":(r.lost>0?`ירדת ${r.lost} ק״ג (${r.pct}%) 🎉`:r.lost<0?`עלית ${Math.abs(r.lost)} ק״ג (${Math.abs(r.pct)}%)`:"ללא שינוי לעומת הפעם הקודמת");
+ await refresh();
+ if(closedW(wkid0)){const w2=D.ws.find(x=>x.id===wkid0),now2=(w2?w2.win:[]).map(i=>D.ms[i].id);
+  if(JSON.stringify(was.slice().sort())!==JSON.stringify(now2.slice().sort()))A.flash+=(A.flash?" · ":"")+"🔄 עודכן רטרואקטיבית: המנצח של שבוע "+hl(wkid0)+" הוא עכשיו "+(now2.map(id=>(D.ms.find(m=>m.id===id)||{}).name).join(" ו")||"אין")+". הדירוג והנקודות חושבו מחדש";
+  else A.flash+=(A.flash?" · ":"")+"🔄 השבוע שנסגר חושב מחדש (המנצח נשאר זהה)"}
+ A.area()};
+A.rmPh=b=>{A.rmPhoto=true;photo=null;b.textContent="✓ התמונה תוסר בשמירה";b.disabled=true};
+A.save=async t=>{
+ const r=await api("settings",{token:TOK[cur],name:$("s_n").value,av:emo,photo,start:parseFloat($("s_s").value),goal:parseFloat($("s_g").value),rmPhoto:!!A.rmPhoto,password:$("s_p").value,email:$("s_e").value,remind:$("s_r").checked});
+ if(r.err)return alert(r.err);
+ if(t){const q=await api("testmail",{token:TOK[cur]});alert(q.err||"נשלח מייל לדוגמה. בדקו גם בספאם.")}
+ await refresh();A.area()};
+A.post=async(k,wk)=>{const r=await api("post",{token:TOK[cur],kind:k,wk,text:$((k==="quote"?"q_":"j_")+wk).value});if(r.err)return alert(r.err);await refresh();A.area()};
+A.edit=async wk=>{const v=prompt("המשקל (ק״ג) לשבוע "+hl(wk)+" ("+dm(wk)+")",A.hist[wk]==null?"":A.hist[wk]);if(v===null)return;const r=await api("week",{token:TOK[cur],wk,label:hl(wk),skip:false,weight:v});if(r.err)return alert(r.err);await refresh();A.area()};
+A.editp=async wk=>{const v=prompt("האחוז של שבוע "+hl(wk)+" ("+dm(wk)+"). ירידה במספר חיובי, עלייה במינוס",A.pcts[wk]==null?"":A.pcts[wk]);if(v===null)return;const r=await api("pct",{token:TOK[cur],wk,pct:v});if(r.err)return alert(r.err);await refresh();A.area()};
+A.delp=async wk=>{if(!confirm("למחוק את השבוע "+hl(wk)+" מההיסטוריה?"))return;const r=await api("pct",{token:TOK[cur],wk,del:true});if(r.err)return alert(r.err);await refresh();A.area()};
+A.del=async wk=>{if(!confirm("למחוק את השקילה של שבוע "+hl(wk)+"?"))return;const r=await api("del",{token:TOK[cur],wk});if(r.err)return alert(r.err);await refresh();A.area()};
+
+
+/* ===== אנימציות ===== */
+const reduced=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function countUp(){if(reduced)return;document.querySelectorAll(".cnt").forEach(el=>{const to=+el.dataset.to,dec=+el.dataset.dec,suf=el.dataset.suf||"",pre=el.dataset.pre||"",t0=performance.now();
+ const f=now=>{const k=Math.min(1,(now-t0)/1500),e=1-Math.pow(1-k,3);el.textContent=pre+(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function confetti(){if(reduced)return;const box=document.createElement("div");box.className="confetti";const E=["🎉","✨","🏆","⭐","🎊"];
+ for(let i=0;i<28;i++){const s=document.createElement("span");s.textContent=E[i%5];s.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*1.3}s;font-size:${16+Math.random()*18}px`;box.appendChild(s)}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),5200)}
+let CHD=null,chartRaf=0,chartVis=true,chartT0=0,CHL={u:1,al:1};
+const ease=t=>(1-Math.cos(Math.PI*Math.max(0,Math.min(1,t))))/2;
+const mark=m=>emojiOf(m);
+const CH_T={travel:22000,hold:4500,fade:2200,gap:1200};
+function chartSvg(sfx){const{P,W,n,cum,w,h,pl,pr,mx,mn,X,Y}=CHD;
+ let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="גרף ירידה מצטברת"><defs><clipPath id="ct_${sfx}"><rect data-clip="1" x="${X(0)}" y="0" width="0" height="${h}"/></clipPath></defs>`;
+ for(let v=mn;v<=mx;v++)s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}%</text>`;
+ W.forEach((x,i)=>s+=`<text x="${X(i)}" y="${h-12}" text-anchor="middle" font-size="10" fill="var(--muted)">${esc(hl(x.id))}</text>`);
+ P.forEach((m,q)=>{const pts=cum[q].map((v,i)=>[X(i),Y(v)]),str=pts.map(z=>z.join(",")).join(" "),c=esc(m.c);
+  s+=`<polyline fill="none" stroke="${c}" stroke-opacity=".28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${str}"/>`;
+  s+=`<polyline data-trail="${q}" fill="none" stroke="${c}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#ct_${sfx})" points="${str}"/>`;
+  pts.forEach((z,i)=>{if(W[i].has[q])s+=`<circle cx="${z[0]}" cy="${z[1]}" r="3.6" fill="${c}" fill-opacity=".55"/>`});
+  const e=pts[n-1];
+  s+=`<g data-mk="${q}" transform="translate(${e[0]},${e[1]})"><circle class="pulse" r="9" fill="${c}" style="display:none"/>${m.photo&&PHOTO_RE.test(m.photo)?`<circle r="13" fill="${c}" stroke="#fff" stroke-width="2"/><clipPath id="cp_${sfx}${q}"><circle r="11"/></clipPath><image href="${m.photo}" x="-11" y="-11" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp_${sfx}${q})"/>`:`<circle r="12" fill="${c}" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13">${esc(mark(m))}</text>`}</g>`});
+ return s+"</svg>"}
+function chartBuild(){if(!CHD)return;$("chart").innerHTML=chartSvg("c");const tc=$("tvChart");if(tc)tc.innerHTML=chartSvg("t");chartFrame(CHL.u,CHL.al)}
+function chartFrame(u,al){if(!CHD)return;CHL={u,al};const{P,n,cum,X,Y}=CHD;
+ const f=Math.max(0,Math.min(1,u))*(n-1),i=Math.min(n-2,Math.floor(f)),t=f-i,cx=n>1?X(0)+(X(n-1)-X(0))*(f/(n-1)):X(0);
+ [$("chart"),$("tvChart")].forEach(root=>{if(!root)return;
+  const r=root.querySelector("rect[data-clip]");if(r){r.setAttribute("x",cx);r.setAttribute("width",Math.max(0,X(0)-cx+4))}
+  P.forEach((m,q)=>{const v=n>1?cum[q][i]+(cum[q][i+1]-cum[q][i])*t:cum[q][0];
+   const g=root.querySelector(`[data-mk="${q}"]`);if(g){g.setAttribute("transform",`translate(${cx},${Y(v)})`);g.setAttribute("opacity",al);const p=g.querySelector(".pulse");if(p)p.style.display=u>=1&&al>.9?"":"none"}
+   const tr=root.querySelector(`[data-trail="${q}"]`);if(tr)tr.setAttribute("opacity",al)})})}
+function chartLoop(now){chartRaf=0;if(!CHD)return;
+ if(reduced){chartFrame(1,1);return}
+ const T=CH_T,tot=T.travel+T.hold+T.fade+T.gap,t=(now-chartT0)%tot;let u,al;
+ if(t<T.travel){u=ease(t/T.travel);al=Math.min(1,t/1400)}
+ else if(t<T.travel+T.hold){u=1;al=1}
+ else if(t<T.travel+T.hold+T.fade){u=1;al=1-ease((t-T.travel-T.hold)/T.fade)}
+ else{u=0;al=0}
+ chartFrame(u,al);
+ if(chartVis||TV.open)chartRaf=requestAnimationFrame(chartLoop)}
+function chartStart(){if(!CHD)return;chartBuild();if(!chartRaf){chartT0=performance.now();chartRaf=requestAnimationFrame(chartLoop)}}
+{const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
+ document.querySelectorAll(".reveal").forEach(el=>io?io.observe(el):el.classList.add("in"));
+ if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>{chartVis=e.isIntersecting;if(chartVis)chartStart()}),{threshold:.05}).observe($("chartCard"))}
+
+
+/* ===== תכונות: מדליות, יעד משפחתי, מרוץ, תחזיות, סיכום, מצב תצוגה ===== */
+function badges(P,W){
+ const R=W.filter(w=>!w.virtual&&w.has.some(Boolean)),WR=R.filter(w=>w.done),idx=P.map((_,i)=>i),out=idx.map(()=>[]);
+ const add=(i,e,t,d)=>out[i].push([e,t,"",d]);
+ idx.forEach(i=>{let c=0,lw=null;WR.forEach(w=>{if(w.win.includes(i)){c++;lw=w}else c=0});if(c>=3)add(i,"🔥",c+" ניצחונות ברצף",c+" שבועות רצופים של ניצחון, עד שבוע "+esc(hl(lw.id)))});
+ const wn=idx.map(i=>WR.filter(w=>w.win.includes(i)).length),mw=Math.max(0,...wn);
+ if(mw>=3)idx.forEach(i=>{if(wn[i]===mw)add(i,"👑","מלך הניצחונות ("+mw+")",mw+" ניצחונות שבועיים, הכי הרבה בתחרות")});
+ const cn=idx.map(i=>R.filter(w=>w.v[i]!==null).length),mc=Math.max(0,...cn);
+ if(mc>=4)idx.forEach(i=>{if(cn[i]===mc)add(i,"🎯","הכי עקבי",cn[i]+" שקילות מתוך "+R.length+" שבועות")});
+ let best=null;R.forEach(w=>w.v.forEach((v,i)=>{if(v!==null&&(!best||v>best.v))best={v,i,w}}));
+ if(best&&best.v>0)add(best.i,"🚀","שיא שבועי","ירידה של "+best.v.toFixed(2)+"% בשבוע "+esc(hl(best.w.id))+" ("+dm(best.w.id)+"), השיא של כל התחרות");
+ for(const w of R){const hit=idx.filter(i=>w.v[i]!==null&&w.v[i]>0);if(hit.length){hit.forEach(i=>add(i,"🌱","הראשון לרדת","ירד "+w.v[i].toFixed(2)+"% כבר בשבוע "+esc(hl(w.id))+", בין הראשונים בתחרות"));break}}
+ idx.forEach(i=>{let prev=null,hit=null;R.forEach(w=>{const v=w.v[i];if(v===null)return;if(prev!==null&&prev<0&&v>=1)hit={p:prev,v,w};prev=v});if(hit)add(i,"💪","קאמבק","אחרי עלייה של "+Math.abs(hit.p).toFixed(2)+"% חזר עם ירידה של "+hit.v.toFixed(2)+"% בשבוע "+esc(hl(hit.w.id)))});
+ idx.forEach(i=>{let c=0,b=0;R.forEach(w=>{const v=w.v[i];if(v===null)return;c=v>0?c+1:0;b=Math.max(b,c)});if(b>=4)add(i,"💚","רצף ירידות "+b,b+" שבועות ברצף של ירידה במשקל")});
+ idx.forEach(i=>{const g=P[i].goalPct;if(g>0&&P[i].tot/g>=.5)add(i,"🏁","חצי דרך ליעד",(P[i].tot/g*100).toFixed(0)+"% מהדרך ליעד ("+P[i].tot.toFixed(2)+"% מתוך "+g.toFixed(2)+"%)")});
+ return out.concat(moreFacts(P,W))}
+const HOLI={from:"2026-09-18",to:"2026-10-16"};
+function analyze(P,W){
+ const R=W.filter(w=>!w.virtual&&w.has.some(Boolean));if(!R.length||!P.length)return null;
+ const eps={rec:[],open:[]},hol=[];
+ P.forEach((m,q)=>{let c=0,open=null,B=0,gained=false,minC=0,recW=null,started=false;
+  R.forEach(w=>{const v=w.v[q];if(v===null)return;const before=c;c+=v;
+   if(open&&c>=open.base-1e-9){open.rec=w;eps.rec.push({q,...open});open=null}
+   if(!open&&v<0)open={base:before,start:w,min:c};else if(open)open.min=Math.min(open.min,c);
+   if(w.id<HOLI.from){B=c;minC=c}
+   else{started=true;if(!gained&&w.id<=HOLI.to&&c<B-1e-9){gained=true;minC=c}
+    if(gained){minC=Math.min(minC,c);if(!recW&&c>=B-1e-9)recW=w}}});
+  if(open)eps.open.push({q,...open,miss:open.base-c});
+  if(gained)hol.push({q,gain:B-minC,rec:recW,miss:Math.max(0,B-c)})});
+ return{R,eps,hol}}
+function moreFacts(P,W){
+ const A=analyze(P,W),out=[];if(!A)return out;const nm=q=>esc(P[q].name);
+ if(A.eps.rec.length){const f=A.eps.rec.slice().sort((a,b)=>a.rec.id<b.rec.id?-1:1)[0],t=A.eps.rec.filter(e=>e.rec.id===f.rec.id);
+  out.push(["🔄","הראשון שהחזיר את מה שהעלה",t.map(e=>nm(e.q)).join(", ")+" · חזר לרמה שלפני העלייה בשבוע "+esc(hl(f.rec.id))])}
+ if(A.hol.length){
+  out.push(["🍂","מה עלה בחגים",A.hol.slice().sort((a,b)=>b.gain-a.gain).map(h=>nm(h.q)+" "+h.gain.toFixed(2)+"%").join(" · ")]);
+  const rc=A.hol.filter(h=>h.rec);
+  if(rc.length){const f=rc.slice().sort((a,b)=>a.rec.id<b.rec.id?-1:1)[0],t=rc.filter(h=>h.rec.id===f.rec.id);
+   out.push(["🎉","הראשון שהחזיר את מה שהעלה בחגים",t.map(h=>nm(h.q)).join(", ")+" · בשבוע "+esc(hl(f.rec.id))])}
+  const op=A.hol.filter(h=>!h.rec).sort((a,b)=>a.miss-b.miss);
+  if(op.length)out.push(["🧗","בדרך להחזיר את מה שהעלו בחגים",op.map(h=>nm(h.q)+" (חסר "+h.miss.toFixed(2)+"%)").join(" · ")])}
+ P.forEach((m,q)=>{const vs=A.R.map(w=>w.v[q]).filter(v=>v!==null);if(!vs.length)return;
+  out.push(["📊",nm(q),fmt(m.tot)+" ב-"+vs.length+" שקילות · ממוצע "+fmt(m.tot/vs.length)+" לשבוע · שיא "+fmt(Math.max(...vs))]);
+  if(q>0)out.push(["🎯",nm(q)+" במרדף",(P[0].tot-m.tot).toFixed(2)+"% מהמקום הראשון"+(q>1?" · "+(P[q-1].tot-m.tot).toFixed(2)+"% מ"+nm(q-1):"")])});
+ return out}
+function memberFacts(P,W,q){
+ const A=analyze(P,W),m=P[q],out=[];
+ const R=W.filter(w=>!w.virtual&&w.has.some(Boolean)),WR=R.filter(w=>w.done),vs=R.map(w=>[w,w.v[q]]).filter(z=>z[1]!==null),n=vs.length;
+ if(!n){out.push(["⏳","עוד אין שקילות","אין עדיין שקילות באתר"]);return out}
+ out.push(["📊","סה״כ ירידה",fmt(m.tot)+" ב-"+n+" שקילות"]);
+ out.push(["📈","ממוצע שבועי",fmt(m.tot/n)]);
+ if(m.goalPct>0)out.push(["🎯","התקדמות ליעד",(m.tot/m.goalPct*100).toFixed(1)+"% מהדרך · נותרו "+Math.max(0,m.goalPct-m.tot).toFixed(2)+"%"]);
+ out.push(["🏅","מקום בדירוג","מקום "+(q+1)+" מתוך "+P.length+(q>0?" · "+(P[0].tot-m.tot).toFixed(2)+"% מהמקום הראשון":" · מוביל")]);
+ const bw=vs.reduce((a,b)=>b[1]>a[1]?b:a),ww=vs.reduce((a,b)=>b[1]<a[1]?b:a);
+ out.push(["🚀","השבוע הטוב ביותר",fmt(bw[1])+" ("+esc(hl(bw[0].id))+")"]);
+ if(ww[1]<0)out.push(["📉","השבוע הקשה ביותר",fmt(ww[1])+" ("+esc(hl(ww[0].id))+")"]);
+ const lw=vs[vs.length-1];out.push(["🗓️","השקילה האחרונה",fmt(lw[1])+" בשבוע "+esc(hl(lw[0].id))]);
+ const wn=WR.filter(w=>w.win.includes(q)).length;out.push(["🏆","ניצחונות שבועיים",String(wn)]);
+ let sw=0;WR.forEach(w=>{sw=w.win.includes(q)?sw+1:0});if(sw>=2)out.push(["🔥","רצף ניצחונות פעיל",sw+" שבועות"]);
+ let ls=0,bl=0;vs.forEach(z=>{ls=z[1]>0?ls+1:0;bl=Math.max(bl,ls)});out.push(["💚","רצף ירידות",(ls?"פעיל: "+ls+" · ":"")+"הכי ארוך: "+bl+" שבועות"]);
+ const pt=points(P,W)[q];out.push(["🏅","נקודות בליגה",pt.pts+" נק׳"+(pt.bet?" · "+pt.bet+" ניחושים נכונים":"")]);
+ if(A){const h=A.hol.find(x=>x.q===q);
+  if(h)out.push(["🍂","בחגים",h.rec?"העלה "+h.gain.toFixed(2)+"% והחזיר בשבוע "+esc(hl(h.rec.id)):"עלה "+h.gain.toFixed(2)+"% · חסר "+h.miss.toFixed(2)+"% כדי להחזיר"]);
+  const e=A.eps.rec.filter(x=>x.q===q).length;if(e)out.push(["🔄","החזיר את מה שהעלה",e+(e===1?" פעם":" פעמים")])}
+ return out}
+function memStats(r){const P=D.ms,m=P[r],el=$("spot"),f=memberFacts(P,D.ws,r);
+ el.innerHTML=`<div class="spot big"><button class="close" onclick="$('spot').innerHTML=''">✕</button><div class="spot-m" style="font-size:21px">${av(m,44)} <b>${esc(m.name)}</b> · סטטיסטיקות</div><div class="mgrid">${f.map(x=>`<div class="mstat"><em>${x[0]}</em><b>${x[1]}</b><span>${x[2]}</span></div>`).join("")}</div></div>`;
+ el.scrollIntoView({behavior:"smooth",block:"center"})}
+function spot(r,k){const P=D.ms,b=(BADGES[r]||[])[k];if(!b)return;const m=P[r],el=$("spot");
+ el.innerHTML=`<div class="spot"><button class="close" onclick="$('spot').innerHTML=''">✕</button><div class="spot-e">${b[0]}</div><div><div class="spot-t">${esc(b[1])}</div><div class="spot-m">${av(m,32)} ${esc(m.name)}</div><div class="spot-d">${b[3]}</div></div></div>`;
+ el.scrollIntoView({behavior:"smooth",block:"center"})}
+/* ליגת הנקודות */
+const FAM=["אמא","יעקב","אלעזר","יוסי","דוד","רחלי"];
+let FAMMODE=false;
+function ordKey(p){const b=p&&p.birth;if(!b)return 1e9;if(b.k==="g"){const[y,m,d]=b.date.split("-").map(Number);return y+(m-1)/12+d/372}
+ if(!b.y)return 1e9;const i=HEBM.indexOf(b.m),yy=i<4?b.y-3761+.7+i*.08:b.y-3760+(i-4)*.08;return yy+b.d/4000}
+const treeKey=m=>{const p=FAM_L.find(x=>x.name===(m||{}).name);return p?ordKey(p):1e9};
+const famRank=m=>{if(FAMMODE)return treeKey(m);const i=FAM.indexOf((m||{}).name);return i<0?99:i};
+const famOrd=P=>P.map((_,i)=>i).sort((a,b)=>famRank(P[a])-famRank(P[b])||a-b);
+const POINTS_FROM="2026-10-23";
+function points(P,W){
+ const out=P.map(()=>({pts:0,r1:0,r2:0,r3:0,r0:0,bet:0}));
+ W.filter(w=>!w.virtual&&w.done&&w.id>=POINTS_FROM).forEach(w=>{
+  const a=w.v.map((v,i)=>[v,i]).filter(z=>z[0]!==null);if(a.length<2)return;
+  const mx=Math.max(...a.map(z=>z[0])),mn=Math.min(...a.map(z=>z[0]));
+  a.forEach(([v,i])=>{const rank=1+a.filter(z=>z[0]>v).length;let p;
+   if(a.length>=4&&mx>mn&&v===mn)p=0;else p=rank===1?4:rank===2?3:rank===3?2:1;
+   out[i].pts+=p;if(p===0)out[i].r0++;else if(rank===1)out[i].r1++;else if(rank===2)out[i].r2++;else if(rank===3)out[i].r3++})});
+ P.forEach((m,q)=>{const k=BETOK[m.id]||0;out[q].bet=k;out[q].pts+=k});
+ return out}
+function leagueRender(P,W,cnt){const el=$("league");
+ if(!P.length){el.innerHTML=`<div class="empty">הליגה תתחיל אחרי השקילות הראשונות</div>`;return}
+ const pt=points(P,W),rows=P.map((m,q)=>({m,s:pt[q]})).sort((a,b)=>b.s.pts-a.s.pts||b.m.tot-a.m.tot);
+ {const t0=rows[0];$("leagueSum").textContent=t0&&t0.s.pts>0?"· מוביל: "+t0.m.name+" ("+t0.s.pts+" נק׳)":"· הליגה מתחילה בקרוב"}
+ el.innerHTML=rows.map((r,i)=>`<div class="lrow" style="--i:${i}"><span class="lrank">${["🥇","🥈","🥉"][i]||i+1}</span>${av(r.m,40)}<b>${esc(r.m.name)}</b><span class="lbd">🥇${r.s.r1} · 🥈${r.s.r2} · 🥉${r.s.r3} · ⛔${r.s.r0}${r.s.bet?` · 🎲${r.s.bet}`:""}</span><em>${cnt(r.s.pts,0,"")}</em></div>`).join("")}
+const un=h=>{const e=document.createElement("textarea");e.innerHTML=String(h).replace(/<[^>]*>/g,"");return e.value};
+function summaryText(){
+ if(!D||!D.ms.length)return "";
+ const P=D.ms,W=D.ws.filter(w=>!w.virtual&&w.has.some(Boolean)),w=W[W.length-1];
+ let t="⚖️ תחרות הדיאטה המשפחתית\n";
+ if(w){t+="סיכום שבוע "+hl(w.id)+" ("+dm(w.id)+")\n";
+  if(w.win.length){const v=Math.max(...w.v.filter(x=>x!==null));t+=(w.done?"👑 המנצח: ":"👑 לעת עתה מוביל: ")+w.win.map(i=>P[i].name).join(" ו")+" · "+(v>0?"ירד "+v.toFixed(2)+"%":v<0?"עלה "+Math.abs(v).toFixed(2)+"%":"ללא שינוי")+"\n"}
+  if(w.quote)t+="💡 ״"+w.quote.text+"״\n"}
+ t+="\n🏆 הדירוג:\n"+P.map((m,r)=>(["🥇","🥈","🥉"][r]||(r+1)+".")+" "+m.name+" — "+m.tot.toFixed(2)+"%").join("\n");
+ {const pt=points(P,D.ws);if(pt.some(z=>z.pts>0))t+="\n\n🏅 ליגת הנקודות:\n"+P.map((m,q)=>({m,p:pt[q].pts})).sort((a,b)=>b.p-a.p).map(z=>z.m.name+" — "+z.p+" נק׳").join("\n")}
+ const f=facts(P,D.ws).slice(0,2).map(x=>x[0]+" "+x[1]+": "+un(x[2]));
+ if(f.length)t+="\n\n"+f.join("\n");
+ return t+"\n\n"+location.origin}
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)};
+async function copySummary(){const t=summaryText();
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
+ toast("הסיכום הועתק ✓")}
+function shareMail(){location.href="mailto:?subject="+encodeURIComponent("תחרות הדיאטה - סיכום שבועי")+"&body="+encodeURIComponent(summaryText())}
+/* יעד משפחתי */
+function famMarkup(P,cnt,final){
+ const gm=P.filter(m=>m.goalPct>0),avgT=P.reduce((s,m)=>s+m.tot,0)/P.length,avgG=gm.length?gm.reduce((s,m)=>s+m.goalPct,0)/gm.length:0;
+ const pr=avgG?Math.max(0,Math.min(1,avgT/avgG)):0,C=2*Math.PI*70,off=final?C*(1-pr):C;
+ const ms=[25,50,75,100].map(x=>`<span class="chip ${pr*100>=x?"on":""}">${pr*100>=x?"✓ ":""}${x}%</span>`).join("");
+ return {pr,C,html:`<div class="famwrap"><div class="fam"><svg viewBox="0 0 180 180"><defs><linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold2)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient></defs><circle cx="90" cy="90" r="70" fill="none" stroke="var(--line)" stroke-width="14"/><circle class="ringArc" cx="90" cy="90" r="70" fill="none" stroke="url(#goldg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 90 90)"/></svg><div class="ring-c"><b>${cnt(pr*100,0,"%")}</b><span>מהיעד</span></div></div>
+ <div class="fam-t"><div class="fam-h">ביחד ירדנו ${cnt(avgT,2,"%")}</div><div class="sub">ממוצע משפחתי · היעד המשפחתי ${avgG?avgG.toFixed(2)+"%":"טרם הוגדר"}</div><div class="chips" style="margin-top:10px;justify-content:center">${ms}</div></div></div>`}}
+function familyRender(P,cnt){const el=$("family");
+ if(!P.length){el.innerHTML=`<div class="empty">היעד המשפחתי יופיע אחרי שיצטרפו משתתפים</div>`;return}
+ const m=famMarkup(P,cnt,false);el.innerHTML=m.html;
+ setTimeout(()=>{const a=el.querySelector(".ringArc");if(a)a.style.strokeDashoffset=m.C*(1-m.pr)},250)}
+/* מרוץ שבועות */
+const RACE={i:0,playing:false,t:0,key:"",auto:false};
+function raceStop(){clearInterval(RACE.t);RACE.playing=false;$("raceBtn").textContent="▶"}
+function raceSetup(P,RW){
+ const key=P.map(m=>m.id+"|"+m.name+"|"+(m.av||"")+"|"+(m.photo?m.photo.length:0)).join(",");
+ if(key!==RACE.key){RACE.key=key;$("raceBars").style.height=(P.length*52)+"px";
+  $("raceBars").innerHTML=P.map(m=>`<div class="rb" id="rb_${esc(m.id)}"><div>${av(m,38)}</div><div class="rb-n">${esc(m.name)}</div><div class="rb-t"><i style="background:${esc(m.c)}"></i></div><div class="rb-v">0%</div></div>`).join("")}
+ const r=$("raceRange");r.max=Math.max(0,RW.length-1);if(RACE.i>RW.length-1)RACE.i=Math.max(0,RW.length-1);
+ raceDraw()}
+function raceDraw(){
+ if(!D)return;const P=D.ms,RW=D.ws.filter(w=>!w.virtual);if(!RW.length)return;const i=Math.min(RACE.i,RW.length-1);
+ const vals=P.map((_,q)=>RW.slice(0,i+1).reduce((s,w)=>s+(w.v[q]||0),0));
+ const order=P.map((_,q)=>q).sort((a,b)=>vals[b]-vals[a]),mx=Math.max(1,...vals);
+ order.forEach((q,rank)=>{const el=$("rb_"+P[q].id);if(!el)return;el.style.transform=`translateY(${rank*52}px)`;
+  el.querySelector(".rb-t i").style.width=Math.max(2,Math.max(0,vals[q])/mx*100)+"%";
+  const v=el.querySelector(".rb-v");v.textContent=fmt(vals[q]);v.classList.toggle("neg",vals[q]<0)});
+ $("raceLbl").textContent=hl(RW[i].id)+" · "+dm(RW[i].id);$("raceRange").value=i}
+function raceToggle(){const RW=D.ws.filter(w=>!w.virtual);if(RW.length<2)return;
+ if(RACE.playing){raceStop();return}
+ if(RACE.i>=RW.length-1){RACE.i=0;raceDraw()}
+ RACE.playing=true;$("raceBtn").textContent="⏸";
+ RACE.t=setInterval(()=>{if(RACE.i>=RW.length-1){raceStop();return}RACE.i++;raceDraw()},1200)}
+$("raceRange").oninput=e=>{raceStop();RACE.i=+e.target.value;raceDraw()};
+$("raceBtn").onclick=raceToggle;
+if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!RACE.auto&&D&&D.ws.filter(w=>!w.virtual).length>1){RACE.auto=true;setTimeout(()=>{RACE.i=0;raceDraw();raceToggle()},700)}}),{threshold:.35}).observe($("raceCard"));
+/* תחזיות */
+const ilToday=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem"}).format(new Date());
+const addD=(d,n)=>{const t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const isPaused=m=>!!(m&&m.pause&&ilToday()<=m.pause);
+function renderTiles(P,cnt){const el=$("tiles");
+ if(!P.length){el.innerHTML="";return}
+ const medals=["🥇","🥈","🥉"];
+ el.innerHTML=P.map((m,r)=>{const g=m.goalPct||0,left=g?Math.max(0,g-m.tot):null,prog=g?Math.max(0,Math.min(100,m.tot/g*100)):0,bd=(BADGES[r]||[]).slice(0,4).map(b=>b[0]).join("");
+  return `<button class="tile ${r===0?"first":""} ${isPaused(m)?"paused":""}" style="--c:${esc(m.c)};--i:${r}" onclick="tileOpen(${r})" aria-label="${esc(m.name)}: פרטים וסטטיסטיקות">
+   <span class="t-rk">${medals[r]||r+1}</span>${av(m,54)}<b class="t-n">${esc(m.name)}</b>
+   <span class="t-v">ירד ${cnt(m.tot,2,"%")}</span>
+   <span class="t-l">${g?(left>0?"נותרו "+left.toFixed(2)+"%":"הושג היעד 🎯"):"טרם הוגדר יעד"}</span>
+   <span class="t-bar"><i style="width:${prog}%"></i></span>
+   <span class="t-b">${isPaused(m)?"⏸ מושהה":esc(bd)}</span></button>`}).join("")}
+function tileOpen(r){const P=D.ms,m=P[r];if(!m)return;const f=memberFacts(P,D.ws,r),bd=BADGES[r]||[];
+ open(`<div class="bconf">${av(m,84)}<h3>${esc(m.name)}</h3><div class="sub">${m.goalPct?`יעד ${m.goalPct.toFixed(2)}% · ירד ${m.tot.toFixed(2)}%`:`ירד ${m.tot.toFixed(2)}%`}${isPaused(m)?" · ⏸ מושהה":""}</div></div>
+  <div class="mgrid">${f.map(x=>`<div class="mstat"><em>${x[0]}</em><b>${x[1]}</b><span>${x[2]}</span></div>`).join("")}</div>
+  ${bd.length?`<div class="bet-sub" style="margin-top:12px">הישגים</div><div class="mgrid">${bd.map(b=>`<div class="mstat"><em>${b[0]}</em><b>${esc(b[1])}</b><span>${b[3]}</span></div>`).join("")}</div>`:""}
+  <div class="actions" style="justify-content:center"><button class="sec" onclick="A.close()">סגירה</button></div>`)}
+function betWeek(){const td=ilToday(),dow=new Date(td+"T12:00:00Z").getUTCDay();let k=(5-dow+7)%7;if(k===0)k=7;return addD(td,k)}
+function betDeadline(bw){const U=Date.UTC(+bw.slice(0,4),+bw.slice(5,7)-1,+bw.slice(8,10));let h=3;
+ try{const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",timeZoneName:"shortOffset"}).formatToParts(new Date(U)).find(x=>x.type==="timeZoneName"),m=/GMT([+-]\d+)/.exec(p.value);if(m)h=+m[1]}catch(e){}
+ return U-h*3600000}
+function betCountdown(){const el=$("betCd");if(!el)return;const ms=betDeadline(betWeek())-Date.now();
+ if(ms<=0){el.textContent="ההימורים נסגרו";const sm=$("betSum");if(sm)sm.textContent="· ההימורים נסגרו";return}
+ const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+ el.textContent="נותרו "+(d?d+" ימים ו-":"")+h+" שעות"+(d?"":" ו-"+m+" דקות");const sm=$("betSum");if(sm)sm.textContent="· נסגר "+el.textContent.replace("נותרו","בעוד")}
+setInterval(betCountdown,30000);
+function betSwitch(){const c=chatTok();if(c){delete TOK[c.id];saveTok()}MYB={};A.close();updateWho();if(D)predRender(D.ms,D.ws);$("bMe").click()}
+let myId="";
+async function loadMyBets(){const c=chatTok();myId=c?c.id:"";if(!c){MYB={};if(D)predRender(D.ms,D.ws);return}
+ const r=await api("mybets",{token:c.t});MYB=r.mine||{};IS_ADMIN=!!r.admin;if(D){predRender(D.ms,D.ws)}}
+function updateWho(){const c=chatTok(),t=c&&D?"👤 "+(memOf(c.id).name||"האזור האישי")+" · מחובר":"👤 האזור האישי";const b=$("bMe");if(b.textContent!==t)b.textContent=t}
+setInterval(()=>{updateWho();const c=chatTok(),id=c?c.id:"";if(id!==myId)loadMyBets()},1500);
+function betPick(id){
+ const m=D.ms.find(x=>x.id===id);if(!m||!m.claimed)return;const bw=betWeek();
+ if(betDeadline(bw)-Date.now()<=0)return open(`<h3>ההימורים נסגרו</h3><p>ההימורים לשבוע ${esc(hl(bw))} נסגרו ביום חמישי בחצות.</p><div class="actions"><button onclick="A.close()">סגירה</button></div>`);
+ const c=chatTok();
+ if(!c)return open(`<div class="bconf">${av(m,84)}<h3>כדי להמר צריך להיכנס</h3><p>בחרתם ב${esc(m.name)}. היכנסו קודם לאזור האישי ואז לחצו שוב על הריבוע.</p><div class="actions" style="justify-content:center"><button onclick="A.close();$('bMe').click()">כניסה לאזור האישי</button><button class="sec" onclick="A.close()">ביטול</button></div></div>`);
+ const me=memOf(c.id),cur=MYB[bw];
+ if(cur===id)return open(`<div class="bconf">${av(m,96)}<h3>ביטול ההימור</h3><div class="sub">${esc(me.name||"")} המרת על ${esc(m.name)} בשבוע ${esc(hl(bw))}</div><div class="note">לבטל את ההימור? אפשר להמר שוב עד יום חמישי בחצות.</div><div class="msg" id="msg"></div><div class="actions" style="justify-content:center"><button id="betDel" class="danger" onclick="betCancel()">כן, לבטל את ההימור</button><button class="sec" onclick="A.close()">להשאיר את ההימור</button></div></div>`);
+ open(`<div class="bconf">${av(m,96)}<h3>בחרת ב${esc(m.name)}</h3>
+  <div class="sub">ההימור של ${esc(me.name||"")} על המנצח בשבוע ${esc(hl(bw))} (${dm(bw)})</div>
+  ${cur===id?`<div class="note">כבר המרת על ${esc(m.name)}.</div>`:cur?`<div class="note">ההימור הקודם שלך היה על ${esc(memOf(cur).name||"")}. האישור יחליף אותו.</div>`:""}
+  <div class="note">ההימור אנונימי עד סגירת ההימורים (00:00 ליל שישי): עד אז רואים רק כמה הימרו על כל משתתף. אפשר לשנות עד יום חמישי בחצות (00:00 ליל שישי).</div>
+  <div class="note"><a href="#" onclick="betSwitch();return false">לא ${esc(me.name||"")}? החלפת משתמש</a></div>
+  <div class="msg" id="msg"></div>
+  <div class="actions" style="justify-content:center"><button id="betOk" onclick="betConfirm('${esc(m.id)}')">אישור</button><button class="sec" onclick="A.close()">ביטול</button></div></div>`)}
+async function betCancel(){const c=chatTok();if(!c)return;const ok=$("betDel");if(ok)ok.disabled=true;
+ const r=await api("unpredict",{token:c.t,wk:betWeek()});
+ if(r.err){if(ok)ok.disabled=false;return err(r.err)}
+ delete MYB[betWeek()];await refresh();predRender(D.ms,D.ws);A.close();toast("🗑️ ההימור בוטל")}
+async function betConfirm(id){const c=chatTok();if(!c)return;const ok=$("betOk");ok.disabled=true;
+ const r=await api("predict",{token:c.t,wk:betWeek(),guess:id});
+ if(r.err){ok.disabled=false;return err(r.err)}
+ MYB[betWeek()]=id;await refresh();predRender(D.ms,D.ws);A.close();toast("🎲 ההימור שלך נשמר: "+(memOf(id).name||""));
+ const el=document.querySelector('.bc[data-id="'+id+'"]');if(el){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}}
+function predRender(P,W){
+ const el=$("predCard"),bw=betWeek(),cnt=BETCNT[bw]||{},cand=P.filter(m=>m.claimed&&!isPaused(m)).sort((a,b)=>famRank(a)-famRank(b)),byId=id=>P.find(m=>m.id===id);
+ const sum=o=>Object.values(o).reduce((x,y)=>x+y,0),total=sum(cnt),mx=Math.max(0,...Object.values(cnt)),c=chatTok(),mine=c?MYB[bw]:null,closedNow=betDeadline(bw)-Date.now()<=0;
+ let h=`<div class="bets"><div class="bet-head"><div><div class="bet-t">מי ינצח בשבוע ${esc(hl(bw))}? <small>(${dm(bw)})</small></div><div class="bet-s">${closedNow?"ההימורים לשבוע הזה נסגרו":"לחצו על המשתתף שאתם חושבים שינצח · ניחוש נכון שווה נקודה אחת בליגה"}</div></div><div class="bet-dl">⏳ <span id="betCd"></span><small>נסגר ביום חמישי בחצות (00:00 ליל שישי)</small></div></div>`;
+ h+=c&&D?`<div class="bet-who">🔒 מחובר כ${esc(memOf(c.id).name||"")} · ההימור נשמר מהחשבון האישי שלך, והוא אנונימי עד סגירת ההימורים</div>`:`<div class="bet-who off">כדי להמר צריך להתחבר לאזור האישי</div>`;
+ if(!cand.length)h+=`<div class="empty">ההימורים ייפתחו כשיצטרפו משתתפים</div>`;
+ else h+=`<div class="bet-grid">${cand.map((m,k)=>{const n=cnt[m.id]||0,lead=n&&n===mx;
+  return `<div class="bc ${lead?"lead":""} ${mine===m.id?"mine":""} ${closedNow?"closed":""}" data-id="${esc(m.id)}" role="button" tabindex="0" aria-label="המרה על ${esc(m.name)}" onclick="betPick('${esc(m.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();betPick('${esc(m.id)}')}" style="--c:${esc(m.c)};--i:${k}">${lead?`<span class="bc-crown">👑</span>`:""}${mine===m.id?`<span class="bc-me">ההימור שלך</span>`:""}${av(m,72)}<b>${esc(m.name)}</b><div class="bc-n">${n?n+" "+(n===1?"הימור":"הימורים"):"אין הימורים"}</div><div class="bc-bar"><i style="width:${total?Math.round(n/total*100):0}%"></i></div><div class="stack">${Array.from({length:Math.min(n,8)},()=>`<span class="ph" title="מי הימר יתגלה כשההימורים נסגרים">?</span>`).join("")}</div></div>`}).join("")}</div>`;
+ h+=`<div class="note">${total?total+" הימרו עד כה. ":"עוד אף אחד לא המר. "}רואים כמה הימרו על כל משתתף, ומי הימר על מי יתגלה ב-00:00 ליל שישי, כשההימורים נסגרים.${closedNow?"":" אפשר לשנות את ההימור עד שהוא נסגר."}</div>`;
+ const lk=Object.keys(BETCNT).filter(k=>k<bw).sort().pop(),lr=Object.keys(BETREV).filter(k=>k<bw).sort().pop();
+ if(lk&&lk!==lr){const cc=BETCNT[lk]||{};if(sum(cc))h+=`<div class="bet-sub">שבוע ${esc(hl(lk))}</div><div class="note">מי הימר על מי יתגלה ב-00:00 ליל שישי, כשההימורים נסגרים. עד אז רואים רק כמה הימרו על כל משתתף:</div><div class="chips">${Object.entries(cc).sort((x,y)=>y[1]-x[1]).map(([id,n])=>{const m=byId(id);return m?`<span class="chip">${esc(m.name)}: ${n}</span>`:""}).join("")}</div>`}
+ if(lr){const rv=BETREV[lr],lw=W.find(x=>x.id===lr),wins=lw&&lw.done?lw.win.map(i=>P[i].id):[],fin=!!(lw&&lw.done)||closedW(lr);
+  const rows=Object.entries(rv).sort((x,y)=>famRank(byId(x[0]))-famRank(byId(y[0]))).map(([u,g])=>{const a=byId(u),b=byId(g);if(!a||!b)return"";const ok=wins.includes(g);
+   return `<div class="brow ${wins.length?(ok?"ok":"no"):""}">${av(a,34)}<b>${esc(a.name)}</b><span class="arr">←</span>${av(b,34)}<b>${esc(b.name)}</b><em>${wins.length?(ok?"✅ ניחוש נכון":"❌"):""}</em></div>`}).filter(Boolean).join("");
+  h+=`<div class="bet-sub">הימורי שבוע ${esc(hl(lr))} · ${wins.length?"המנצח: "+wins.map(id=>esc(byId(id).name)).join(" ו")+" 👑":fin?"לא נקבע מנצח לשבוע הזה":"ממתינים לתוצאות השקילות"}</div><div class="brows">${rows}</div>`}
+ const st={};Object.values(BETREV).forEach(g=>Object.keys(g).forEach(u=>{st[u]=(st[u]||0)+1}));
+ const bb=P.map(m=>({m,n:st[m.id]||0,ok:BETOK[m.id]||0})).filter(z=>z.n>0||z.ok>0).sort((a,b)=>b.ok-a.ok||a.n-b.n);
+ if(bb.length)h+=`<div class="bet-sub">🏆 המנחשים המובילים</div><div class="bboard">${bb.map(z=>`<div class="bb">${av(z.m,36)}<b>${esc(z.m.name)}</b><span class="sub">${z.ok} נכונות מתוך ${Math.max(z.n,z.ok)}</span><em>${z.ok}</em></div>`).join("")}</div>`;
+ el.innerHTML=h+"</div>";betCountdown()}
+function pollHtml(P,pl,final){
+ const rows=Object.entries(pl.items).map(([id,v])=>({m:P.find(x=>x.id===id),v:+v})).filter(r=>r.m).sort((a,b)=>b.v-a.v),mx=Math.max(1,...rows.map(r=>r.v));
+ const cn=(v,suf)=>final?`${v.toFixed(1)}${suf}`:`<span class="cnt" data-to="${v}" data-dec="1" data-suf="${suf}" data-pre="">${v.toFixed(1)}${suf}</span>`;
+ return `<div class="pl-head"><div><span class="pl-tag"><i></i>מדגם</span><div class="pl-t">${esc(pl.title||"מדגם השבוע")}</div>${pl.sub?`<div class="pl-s">${esc(pl.sub)}</div>`:""}</div>${pl.ct?`<div class="pl-cnt"><b>${esc(pl.ct)}</b><div class="pl-prog"><i data-w="${pl.counted}" style="width:${final?pl.counted:0}%"></i></div></div>`:""}</div>`
+  +rows.map((r,i)=>`<div class="pl-row ${i===0?"lead":""}" style="--c:${esc(r.m.c)};--i:${i}"><div class="pl-rk">${i+1}</div>${av(r.m,46)}<div><div class="pl-nm">${esc(r.m.name)}</div>${i===0?`<span class="pl-lead">מוביל במדגם</span>`:""}</div><div class="pl-bar"><i data-w="${Math.round(r.v/mx*100)}" style="width:${final?Math.round(r.v/mx*100):0}%"></i></div><div class="pl-v">${cn(r.v,"%")}</div></div>`).join("")
+  +`<div class="pl-foot"><span>המדגם מחושב אוטומטית מהימורי המשפחה ואינו תוצאה רשמית. התוצאות האמיתיות לפי השקילות של כולם.</span><span>מתעדכן בזמן אמת · ${esc(hm(pl.ts||Date.now()))}</span></div>`}
+function pollModel(P,W){
+ const cl=P.filter(m=>m.claimed&&!isPaused(m));if(cl.length<2)return null;
+ const td=ilToday(),bw=betWeek(),sum=o=>Object.values(o).reduce((x,y)=>x+y,0);
+ let wk=null,phase="";
+ const closedKeys=Object.keys(BETCNT).filter(k=>k<=td&&sum(BETCNT[k]||{})>0&&!closedW(k)&&!(W.find(x=>x.id===k)||{}).done).sort();
+ if(closedKeys.length){wk=closedKeys.pop();phase="count"}
+ else if(sum(BETCNT[bw]||{})>0){wk=bw;phase="bet"}
+ if(!wk)return null;
+ const cc=BETCNT[wk]||{},tot=sum(cc),items={};
+ cl.forEach(m=>{items[m.id]=Math.round((cc[m.id]||0)/tot*1000)/10});
+ let counted,ct,title,sub;
+ if(phase==="bet"){counted=Math.round(tot/cl.length*100);ct="הימרו "+Math.min(100,counted)+"% מהמשתתפים";title="מדגם: מי ינצח השבוע?";sub="לפי הימורי המשפחה · מתעדכן בזמן אמת"}
+ else{const w=W.find(x=>x.id===wk),upd=cl.filter(m=>w&&w.has[P.indexOf(m)]).length;counted=Math.round(upd/cl.length*100);ct="נספרו "+counted+"% מהשקילות";title="מדגם השבוע: מי ינצח?";sub="לפי הימורי המשפחה · ספירת השקילות נמשכת"}
+ return{wk,phase,title,sub,counted:Math.min(100,counted),ct,items,ts:Date.now()}}
+function renderPoll(P,W){const el=$("poll"),pl=pollModel(P,W);
+ if(!pl){el.hidden=true;el.innerHTML="";return}
+ const rows=Object.entries(pl.items).map(([id,v])=>({m:P.find(x=>x.id===id),v})).filter(r=>r.m).sort((a,b)=>b.v-a.v),top=rows[0];
+ if(!top){el.hidden=true;return}
+ const sig=JSON.stringify([pl.wk,pl.phase,pl.items,pl.counted,top.m.name]);if(el.dataset.sig===sig&&!el.hidden)return;el.dataset.sig=sig;
+ el.hidden=false;el.innerHTML=`<button class="pl-pill" onclick="pollOpen()" aria-label="פתיחת המדגם"><span class="pl-tag"><i></i>מדגם</span><span>📊 ${esc(top.m.name)} מוביל ${top.v.toFixed(1)}%</span><small>${esc(pl.ct)} · לחצו לפירוט</small></button>`}
+function pollOpen(){const pl=pollModel(D.ms,D.ws);if(!pl)return;
+ open(`<div class="poll" style="margin:0">${pollHtml(D.ms,pl,false)}</div>`);$("dlg").classList.add("wide");
+ setTimeout(()=>{$("dbody").querySelectorAll(".pl-bar i,.pl-prog i").forEach(e=>e.style.width=e.dataset.w+"%");countUp()},250)}
+function renderExtras(P,W,RW,cnt){familyRender(P,cnt);leagueRender(P,W,cnt);raceSetup(P,RW);predRender(P,W)}
+/* מצב תצוגה */
+const TV={open:false,i:0,t:0};
+function tvSlides(){
+ const P=D.ms,W=D.ws,S=[],wk=$("weekly").querySelector(".wk");
+ if(wk)S.push(`<div class="tvbig">${wk.querySelector(".wk-t").innerHTML}</div>${wk.querySelector(".wk-av")?`<div class="tvav">${wk.querySelector(".wk-av").innerHTML}</div>`:""}<div class="tvsub">${wk.querySelector(".wk-s").innerHTML}</div>${wk.querySelector(".wk-q")?wk.querySelector(".wk-q").outerHTML:""}`);
+ if(P.length)S.push(`<h3 class="tvh">🏆 הדירוג</h3>`+P.map((m,r)=>`<div class="tvr">${av(m,64)}<b>${["🥇","🥈","🥉"][r]||""} ${esc(m.name)}</b><span class="tvbar"><i style="width:${m.goalPct?Math.max(2,Math.min(100,m.tot/m.goalPct*100)):Math.max(2,Math.min(100,m.tot*5))}%;background:${esc(m.c)}"></i></span><em>${m.tot.toFixed(2)}%</em></div>`).join(""));
+ {const pt=points(P,W);if(pt.some(z=>z.pts>0))S.push(`<h3 class="tvh">🏅 ליגת הנקודות</h3>`+P.map((m,q)=>({m,p:pt[q].pts})).sort((a,b)=>b.p-a.p).map((z,r)=>`<div class="tvr">${av(z.m,64)}<b>${["🥇","🥈","🥉"][r]||""} ${esc(z.m.name)}</b><span class="tvbar"><i style="width:${Math.max(2,z.p/Math.max(1,...pt.map(x=>x.pts))*100)}%;background:${esc(z.m.c)}"></i></span><em>${z.p}</em></div>`).join(""))}
+ if(CHD)S.push(`<h3 class="tvh">📈 המסע של כולנו</h3><div class="tvchart" id="tvChart"></div>`);
+ if(P.length)S.push(`<h3 class="tvh">🎯 היעד המשפחתי</h3><div class="tvfam">${famMarkup(P,(v,d,s)=>(v<0?"−":"")+Math.abs(v).toFixed(d)+(s||""),true).html}</div>`);
+ const fx=facts(P,W);if(fx.length)S.push(`<h3 class="tvh">🔥 סטטיסטיקות</h3><div class="tvfacts">${fx.slice(0,6).map(f=>`<div><em>${f[0]}</em><b>${f[1]}</b><span>${f[2]}</span></div>`).join("")}</div>`);
+ const lq=W.filter(x=>x.quote&&x.quote.text).pop(),lj=W.filter(x=>x.joke&&x.joke.text).pop();
+ if(lq||lj)S.push(`<h3 class="tvh">💬 מילים מהמנצחים</h3>${lq?`<div class="tvq">💡 ״${esc(lq.quote.text)}״</div>`:""}${lj?`<div class="tvq">😄 ״${esc(lj.joke.text)}״</div>`:""}`);
+ return S}
+function tvShow(i){const S=tvSlides();if(!S.length)return;TV.i=((i%S.length)+S.length)%S.length;
+ $("tvBody").innerHTML=`<div class="tv-slide">${S[TV.i]}</div>`;
+ $("tvDots").innerHTML=S.map((_,k)=>`<i class="${k===TV.i?"on":""}"></i>`).join("");
+ if($("tvChart"))chartBuild();
+ const p=$("tvProg");p.style.transition="none";p.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transition="width 12s linear";p.style.width="100%"}))}
+function tvOpen(){if(!D)return;TV.open=true;$("tv").classList.add("open");tvShow(0);clearInterval(TV.t);TV.t=setInterval(()=>tvShow(TV.i+1),12000);chartStart();
+ try{if($("tv").requestFullscreen)$("tv").requestFullscreen().catch(()=>{})}catch(e){}}
+function tvClose(){TV.open=false;clearInterval(TV.t);$("tv").classList.remove("open");try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+$("tv").onclick=()=>tvShow(TV.i+1);$("bTv").onclick=tvOpen;$("bRules").onclick=()=>$("rulesH").scrollIntoView({behavior:"smooth",block:"start"});
+document.addEventListener("keydown",e=>{if(!TV.open)return;if(e.key==="Escape")tvClose();else if(e.key==="ArrowLeft")tvShow(TV.i+1);else if(e.key==="ArrowRight")tvShow(TV.i-1)});
+document.addEventListener("fullscreenchange",()=>{if(TV.open&&!document.fullscreenElement&&TV.fs)tvClose();TV.fs=!!document.fullscreenElement});
+
+/* ===== צ'אט בסגנון Google Chat ===== */
+const CH={tab:"chat",ft:"all",sched:[],open:false,msgs:[],typing:[],seen:{},err:null,stick:false,sig:"",reply:null,edit:null,q:"",unreadFrom:0,pinIdx:0,lastTyping:0,sentSeen:0,menuId:null,ment:null};let chTick=0;
+const RXS=["👏", "👍", "❤️", "😂", "🔥", "💪", "🎉", "😮", "😢", "🙏", "💯", "🤩", "😍", "👌", "🏆", "🌟"];
+const seen=()=>{try{return +localStorage.getItem("chatseen")||0}catch(e){return 0}};
+const setSeen=t=>{try{localStorage.setItem("chatseen",String(t))}catch(e){}};
+const fsize=n=>n>1048576?(n/1048576).toFixed(1)+"MB":Math.max(1,Math.round(n/1024))+"KB";
+const hm=ts=>new Date(ts).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
+const dayLbl=ts=>{const d=new Date(ts),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);return d.toDateString()===n.toDateString()?"היום":d.toDateString()===y.toDateString()?"אתמול":d.toLocaleDateString("he-IL")};
+const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function chatTok(){const ids=Object.keys(TOK),id=(cur&&TOK[cur])?cur:ids[0];return id?{id,t:TOK[id]}:null}
+function fmtText(t,hi){let h=esc(t);
+ h=h.replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*([^*\n]+)\*/g,"<b>$1</b>").replace(/(^|[\s(>])_([^_\n]+)_(?=$|[\s).,!?<])/g,"$1<i>$2</i>").replace(/~([^~\n]+)~/g,"<s>$1</s>");
+ h=h.replace(/(https?:\/\/[^\s<]+)/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+ (D?D.ms:[]).map(m=>m.name).filter(Boolean).sort((a,b)=>b.length-a.length).forEach(n=>{h=h.replace(new RegExp("@"+reEsc(esc(n))+"(?![\\p{L}\\p{N}])","gu"),x=>`<span class="mention">${x}</span>`)});
+ if(hi){const re=new RegExp(reEsc(esc(hi)),"gi");h=h.split(/(<[^>]+>)/).map(p=>p[0]==="<"?p:p.replace(re,"<mark>$&</mark>")).join("")}
+ return h}
+const brief=m=>esc((m.text||"").slice(0,80)||(m.f?"📎 "+m.f.name:""));
+function chatRender(){
+ const c=chatTok(),L=$("chatList");
+ $("chatIn").disabled=$("chatSend").disabled=$("chatAtt").disabled=$("chatMic").disabled=$("chatSched").disabled=!c;
+ $("chSub").textContent=D?D.ms.filter(m=>m.claimed).length+" משתתפים":"";
+ if(!c){CH.sig="";L.innerHTML=`<div class="empty">כדי להשתתף בצ'אט צריך להיכנס.<br><br><button onclick="chatToggle(false);$('bMe').click()">כניסה לאזור האישי</button></div>`;return}
+ const me=memOf(c.id),q=(CH.q||"").trim();
+ const sig=JSON.stringify([CH.msgs,CH.seen,q,CH.unreadFrom,c.id,D?D.ms.map(m=>m.id+(m.av||"")+(m.photo?m.photo.length:0)+m.name).join():0]);if(sig===CH.sig&&!CH.stick)return;CH.sig=sig;
+ let list=CH.msgs;if(q){const lq=q.toLowerCase();list=list.filter(m=>!m.del&&((m.text||"").toLowerCase().includes(lq)||(m.f&&m.f.name.toLowerCase().includes(lq))))}
+ $("chSearchCnt").textContent=q?(list.length===1?"תוצאה אחת":list.length+" תוצאות"):"";
+ const myRe=me.name?new RegExp("@"+reEsc(me.name)+"(?![\\p{L}\\p{N}])","u"):null;
+ const marks={};
+ if(!q)Object.entries(CH.seen).forEach(([uid,ts])=>{if(uid===c.id)return;for(let k=CH.msgs.length-1;k>=0;k--){const m=CH.msgs[k];if(!m.del&&m.ts<=ts&&m.by!==uid){(marks[m.id]=marks[m.id]||[]).push(uid);break}}});
+ let last="",divDone=false;
+ const rows=list.map((m,ix)=>{
+  const d=new Date(m.ts),day=d.toDateString(),mem=memOf(m.by),mine=m.by===c.id;
+  let pre=day!==last?`<div class="ch-day"><span>${esc(dayLbl(m.ts))}</span></div>`:"";last=day;
+  if(!q&&CH.unreadFrom&&!divDone&&m.ts>CH.unreadFrom&&!mine){pre+=`<div class="ch-new">הודעות חדשות</div>`;divDone=true}
+  const pv=list[ix-1],cont=!q&&pv&&pv.by===m.by&&new Date(pv.ts).toDateString()===day&&m.ts-pv.ts<300000&&!pv.del&&!(pre);
+  const ment=!m.del&&myRe&&m.text&&!mine&&myRe.test(m.text);
+  let bub;
+  if(m.del)bub=`<div class="gm-bub del"><div class="gm-del">🚫 ההודעה נמחקה</div></div>`;
+  else{
+   const qq=m.q?`<div class="gm-q" onclick="chatJump('${esc(m.q.id)}')"><b>${esc(memOf(m.q.by).name||"")}</b><span>${m.q.gone?"הודעה שנמחקה":(esc(m.q.text||"")||"📎 "+esc(m.q.f||""))}</span></div>`:"";
+   const fl=m.f?(m.f.aud?vmHtml(m):m.f.img?`<img class="cimg" src="/api/file/${esc(m.f.id)}" loading="lazy" alt="" onclick="window.open(this.src,'_blank')">`:`<a class="cfile" href="/api/file/${esc(m.f.id)}" download="${esc(m.f.name)}">📎 ${esc(m.f.name)} <small>${fsize(m.f.size)}</small></a>`):"";
+   const rx=Object.entries(m.r||{}).map(([e,ids])=>`<button class="rxc ${ids.includes(c.id)?"on":""}" title="${esc(ids.map(u=>memOf(u).name||"").join(", "))}" onclick="chatReact('${m.id}','${e}')">${e} ${ids.length}</button>`).join("");
+   bub=`<div class="gm-bub ${m.f&&m.f.img&&!m.text&&!qq?"imgonly":""}" title="${hm(m.ts)}">${qq}${fl}${m.text?`<div class="gm-body">${fmtText(m.text,q)}</div>`:""}</div>`+(rx?`<div class="rx">${rx}</div>`:"")}
+  const head=cont?"":`<div class="gm-h">${mine?"":`<b>${esc(mem.name||"")}</b> `}<span class="gm-time">${m.sched?"⏰ ":""}${hm(m.ts)}</span>${m.ed&&!m.del?` <span class="gm-ed">(נערך)</span>`:""}${m.pin?` <span title="הודעה מוצמדת">📌</span>`:""}</div>`;
+  const mk=marks[m.id]?`<div class="gm-seen">${marks[m.id].map(u=>`<span title="נראה על ידי ${esc(memOf(u).name||"")}">${av(memOf(u),16)}</span>`).join("")}</div>`:"";
+  const tools=m.del?"":`<div class="gm-tools"><button title="הוסף תגובה" onclick="rxOpen(event,'${m.id}')">☺</button><button title="השב בציטוט" onclick="chatReply('${m.id}')">↩</button><button title="עוד" onclick="chatMenu(event,'${m.id}')">⋮</button></div>`;
+  return pre+`<div class="gm ${mine?"mine":""} ${cont?"cont":""} ${ment?"ment":""}" id="m_${esc(m.id)}"><div class="gm-av">${mine||cont?"":av(mem,34)}</div><div class="gm-b">${head}${bub}${mk}</div>${tools}</div>`});
+ const seenLine="";
+ $("chAv").innerHTML=D?D.ms.filter(m=>m.claimed).slice(0,6).map(m=>av(m,26)).join(""):"";
+ const atBottom=L.scrollTop+L.clientHeight>=L.scrollHeight-80,st=L.scrollTop;
+ L.innerHTML=rows.length?rows.join("")+seenLine:`<div class="empty">${q?"לא נמצאו הודעות":"עוד אין הודעות. תהיו הראשונים!"}</div>`;
+ if(atBottom||CH.stick)L.scrollTop=L.scrollHeight;else L.scrollTop=st;
+ CH.stick=false;chatScrollUi();vmRebind()}
+function chatScrollUi(){const L=$("chatList");$("chDown").hidden=L.scrollHeight-L.scrollTop-L.clientHeight<160}
+function chatPinBar(){const pins=CH.msgs.filter(m=>m.pin&&!m.del).sort((a,b)=>a.pin.ts-b.pin.ts),el=$("chPin");
+ if(!pins.length){el.hidden=true;return}
+ const p=pins[pins.length-1-(CH.pinIdx%pins.length)];el.hidden=false;
+ el.innerHTML=`<span>📌</span><div style="flex:1;min-width:0"><b>${pins.length>1?pins.length+" הודעות מוצמדות":"הודעה מוצמדת"}</b><div class="pt">${esc(memOf(p.by).name||"")}: ${brief(p)}</div></div>`;
+ el.onclick=()=>{CH.pinIdx++;chatJump(p.id);chatPinBar()}}
+function chatTypingRender(){const n=CH.typing.map(i=>memOf(i).name).filter(Boolean);$("chTyping").textContent=n.length?n.join(" ו")+(n.length>1?" מקלידים...":" מקליד/ה..."):""}
+function chatBadge(){setTimeout(()=>{const b=$("chatBadge");document.title=(b&&!b.hidden&&b.textContent?"("+b.textContent+") ":"")+"צ'אט המשפחה"},0);const c=chatTok(),me=c?memOf(c.id):{},myRe=me.name?new RegExp("@"+reEsc(me.name)+"(?![\\p{L}\\p{N}])","u"):null;
+ const un=c?CH.msgs.filter(m=>m.ts>seen()&&m.by!==c.id&&!m.del):[],at=un.some(m=>myRe&&m.text&&myRe.test(m.text)),b=$("chatBadge");
+ b.hidden=!un.length||CH.open;b.textContent=(at?"@":"")+un.length;b.classList.toggle("at",at)}
+async function chatLoad(){const c=chatTok();if(!c){chatRender();return}
+ const r=await api("chat",{token:c.t,all:CH.tab!=="chat"});
+ if(r.err){CH.err=r.err;if(/להיכנס/.test(r.err)){delete TOK[c.id];saveTok()}chatRender();return}
+ CH.err=null;CH.msgs=r.msgs;CH.typing=r.typing||[];CH.seen=r.seen||{};
+ chatRender();chatTypingRender();chatPinBar();if(CH.tab!=="chat")chatPanelRender();
+ if(CH.open&&CH.msgs.length){const lt=CH.msgs[CH.msgs.length-1].ts;setSeen(lt);if(lt>CH.sentSeen){CH.sentSeen=lt;api("seen",{token:c.t,ts:lt})}}
+ chatBadge()}
+function chatInstallNow(){if(!deferredInstall)return;deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null});A.close()}
+function chatLayout(fw,fh){fh=fh||1;
+ try{const W=Math.round(screen.availWidth*fw),H=Math.round(screen.availHeight*fh),L=screen.availLeft||0,T0=screen.availTop||0;window.resizeTo(W,H);window.moveTo(L,T0);localStorage.setItem("chat_layout",String(fw));toast("הצ'אט סודר בצד שמאל של המסך")}
+ catch(e){toast("הדפדפן לא מאפשר לשנות את גודל החלון כאן. אפשר לגרור אותו לקצה השמאלי")}}
+function chatPopup(){window.open("/chat.html","famchat","width="+Math.round(screen.availWidth/4)+",height="+screen.availHeight+",left=0,top=0")}
+function chatShortcut(){const only=document.body.classList.contains("chatonly");
+ open(`<h3>📲 הצ'אט כקיצור נפרד</h3><div class="note" style="margin:0 0 8px">הצ'אט נפתח כדף משלו, בלי האתר, ואפשר להתקין אותו כאפליקציה עם קיצור בשולחן העבודה או במסך הבית.</div>
+ <div class="actions" style="justify-content:flex-start">${only?"":`<button onclick="location.href='/chat.html'">פתיחת דף הצ'אט</button><button class="sec" onclick="chatPopup()">פתיחה בחלון נפרד (רבע מסך משמאל)</button>`}${only&&deferredInstall?`<button onclick="chatInstallNow()">📲 התקנה מיידית</button>`:""}</div>
+ ${only?`<div class="bet-sub">סידור החלון (במחשב)</div><div class="actions" style="justify-content:flex-start"><button onclick="chatLayout(.25)">רבע מסך משמאל</button><button class="sec" onclick="chatLayout(.5)">חצי מסך משמאל</button><button class="sec" onclick="chatLayout(.25,.5)">רבע עליון שמאלי</button></div><div class="note">הדפדפן זוכר את הגודל והמיקום לפעם הבאה.</div>`:""}
+ <div class="bet-sub">איך מוסיפים קיצור</div>
+ <ul style="margin:6px 18px;line-height:1.7"><li><b>מחשב (Chrome / Edge):</b> פותחים את דף הצ'אט, לוחצים ⋮ ואז "שמירה ושיתוף" ← "התקנת הדף כאפליקציה" (או "יצירת קיצור"), ומסמנים "פתיחה כחלון". נוצר קיצור בשולחן העבודה.</li><li><b>אייפון:</b> פותחים את דף הצ'אט ב-Safari, "שיתוף" ← "הוספה למסך הבית".</li><li><b>אנדרואיד:</b> ⋮ ← "התקנת אפליקציה" או "הוספה למסך הבית".</li></ul>
+ <div class="note">קישור ישיר: <b dir="ltr">${esc(location.origin)}/chat.html</b></div>
+ <div class="actions"><button class="sec" onclick="A.close()">סגירה</button></div>`)}
+function chatToggle(o){CH.open=o===undefined?!CH.open:o;$("chat").classList.toggle("open",CH.open);
+ if(CH.open){CH.unreadFrom=seen();CH.stick=true;CH.sig="";chatRender();chatLoad();schedCount()}else{CH.unreadFrom=0;chatBadge()}}
+/* פעולות על הודעות */
+function popPlace(pop,btn){const ch=$("chat"),cr=ch.getBoundingClientRect(),br=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+ let left=br.right-cr.left-pw;left=Math.max(8,Math.min(left,cr.width-pw-8));
+ let top=br.top-cr.top-ph-6;if(top<56)top=br.bottom-cr.top+6;pop.style.left=left+"px";pop.style.top=top+"px"}
+let RXM=null;
+function rxOpen(ev,mid){ev.stopPropagation();const pop=$("rxPop");$("cmenu").classList.remove("open");
+ if(RXM===mid&&pop.classList.contains("open")){pop.classList.remove("open");RXM=null;return}
+ RXM=mid;pop.innerHTML=RXS.map(e=>`<button onclick="rxPick('${e}')">${e}</button>`).join("");pop.classList.add("open");popPlace(pop,ev.currentTarget)}
+function rxPick(e){const mid=RXM;$("rxPop").classList.remove("open");RXM=null;if(mid)chatReact(mid,e)}
+async function chatReact(mid,e){const c=chatTok();if(!c)return;const r=await api("react",{token:c.t,mid,emoji:e});if(r.err)return alert(r.err);CH.sig="";chatLoad()}
+function chatMenu(ev,mid){ev.stopPropagation();const m=CH.msgs.find(x=>x.id===mid),c=chatTok();if(!m||!c)return;const pop=$("cmenu");$("rxPop").classList.remove("open");RXM=null;
+ if(CH.menuId===mid&&pop.classList.contains("open")){pop.classList.remove("open");CH.menuId=null;return}
+ CH.menuId=mid;const mine=m.by===c.id;
+ pop.innerHTML=[`<button onclick="chatReply('${mid}')">↩ השב בציטוט</button>`,m.text?`<button onclick="chatCopy('${mid}')">📋 העתק טקסט</button>`:"",`<button onclick="chatPin('${mid}')">📌 ${m.pin?"בטל הצמדה":"הצמד הודעה"}</button>`,mine&&m.text?`<button onclick="chatEditStart('${mid}')">✏️ ערוך</button>`:"",mine?`<button onclick="chatDelete('${mid}')">🗑️ מחק</button>`:""].join("");
+ pop.classList.add("open");popPlace(pop,ev.currentTarget)}
+function chatMenuClose(){$("cmenu").classList.remove("open");CH.menuId=null}
+function chatCtx(){const el=$("chCtx");
+ if(CH.edit){el.hidden=false;el.innerHTML=`<span>✏️ עריכת הודעה</span><button class="ib" onclick="chatCancelCtx()">✕</button>`}
+ else if(CH.reply){const r=CH.reply;el.hidden=false;el.innerHTML=`<span>↩ מגיב/ה ל<b>${esc(memOf(r.by).name||"")}</b>: ${brief(r)}</span><button class="ib" onclick="chatCancelCtx()">✕</button>`}
+ else{el.hidden=true;el.innerHTML=""}}
+function chatCancelCtx(){if(CH.edit)$("chatIn").value="";CH.reply=null;CH.edit=null;chatCtx();autosize($("chatIn"))}
+function chatReply(mid){chatMenuClose();const m=CH.msgs.find(x=>x.id===mid);if(!m||m.del)return;CH.edit=null;CH.reply=m;chatCtx();$("chatIn").focus()}
+function chatEditStart(mid){chatMenuClose();const m=CH.msgs.find(x=>x.id===mid);if(!m||m.del)return;CH.reply=null;CH.edit=m;chatCtx();const i=$("chatIn");i.value=m.text||"";autosize(i);i.focus()}
+async function chatDelete(mid){chatMenuClose();const c=chatTok();if(!c||!confirm("למחוק את ההודעה?"))return;const r=await api("delmsg",{token:c.t,mid});if(r.err)return alert(r.err);CH.sig="";chatLoad()}
+async function chatPin(mid){chatMenuClose();const c=chatTok();if(!c)return;const r=await api("pin",{token:c.t,mid});if(r.err)return alert(r.err);CH.sig="";chatLoad()}
+async function chatCopy(mid){chatMenuClose();const m=CH.msgs.find(x=>x.id===mid);if(!m)return;
+ try{await navigator.clipboard.writeText(m.text||"")}catch(e){const a=document.createElement("textarea");a.value=m.text||"";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}toast("הטקסט הועתק ✓")}
+function chatJump(id){if(CH.q){CH.q="";$("chSearchIn").value="";CH.sig="";chatRender()}
+ const el=document.getElementById("m_"+id);if(!el)return toast("ההודעה לא נמצאת בהיסטוריה");
+ el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("hl");void el.offsetWidth;el.classList.add("hl")}
+/* כתיבה ושליחה */
+const autosize=el=>{el.style.height="auto";el.style.height=Math.min(el.scrollHeight,120)+"px"};
+function insertAtCursor(el,txt){const st=el.selectionStart==null?el.value.length:el.selectionStart,en=el.selectionEnd==null?st:el.selectionEnd;
+ if(el.value.length-(en-st)+txt.length>300)return;el.value=el.value.slice(0,st)+txt+el.value.slice(en);el.selectionStart=el.selectionEnd=st+txt.length;el.focus();autosize(el)}
+function chatFmt(a){const i=$("chatIn"),s0=i.selectionStart,e0=i.selectionEnd,sel=i.value.slice(s0,e0);
+ if(i.value.length+2>300)return;i.value=i.value.slice(0,s0)+a+sel+a+i.value.slice(e0);i.selectionStart=i.selectionEnd=sel?s0+a.length*2+sel.length:s0+a.length;i.focus();autosize(i)}
+async function chatSend(){const c=chatTok(),i=$("chatIn"),t=i.value.trim();if(!c||!t)return;
+ const r=CH.edit?await api("edit",{token:c.t,mid:CH.edit.id,text:t}):await api("say",{token:c.t,text:t,q:CH.reply?CH.reply.id:undefined});
+ if(r.err)return alert(r.err);
+ i.value="";autosize(i);CH.reply=null;CH.edit=null;chatCtx();mentHide();CH.stick=true;CH.sig="";chatLoad()}
+function chatTyping(){const c=chatTok();if(!c||Date.now()-CH.lastTyping<3000)return;CH.lastTyping=Date.now();api("typing",{token:c.t})}
+function mentToken(){const i=$("chatIn"),p=i.selectionStart==null?i.value.length:i.selectionStart,m=/(^|\s)@([^\s@]*)$/.exec(i.value.slice(0,p));return m?{q:m[2],start:p-m[2].length-1,end:p}:null}
+function mentShow(){const tk=mentToken(),el=$("mentPop");if(!tk){mentHide();return}
+ const me=chatTok(),L=(D?D.ms:[]).filter(m=>m.claimed&&(!me||m.id!==me.id)&&m.name.toLowerCase().includes(tk.q.toLowerCase()));
+ if(!L.length){mentHide();return}CH.ment={list:L,i:0};
+ el.innerHTML=L.map((m,k)=>`<div class="mi ${k===0?"on":""}" data-k="${k}">${av(m,26)}<b>${esc(m.name)}</b></div>`).join("");el.classList.add("open")}
+function mentHide(){CH.ment=null;$("mentPop").classList.remove("open")}
+function mentMove(d){const M=CH.ment;if(!M)return;M.i=(M.i+d+M.list.length)%M.list.length;[...$("mentPop").children].forEach((x,k)=>x.classList.toggle("on",k===M.i))}
+function mentPick(k){const M=CH.ment,tk=mentToken();if(!M||!tk)return mentHide();const m=M.list[k],i=$("chatIn");
+ i.value=i.value.slice(0,tk.start)+"@"+m.name+" "+i.value.slice(tk.end);i.selectionStart=i.selectionEnd=tk.start+m.name.length+2;i.focus();mentHide();autosize(i)}
+$("mentPop").onmousedown=e=>{const it=e.target.closest(".mi");if(it){e.preventDefault();mentPick(+it.dataset.k)}};
+$("chatIn").oninput=e=>{autosize(e.target);chatTyping();mentShow()};
+$("chatIn").onkeydown=e=>{if(e.isComposing)return;
+ if(CH.ment){if(e.key==="ArrowDown"){e.preventDefault();return mentMove(1)}if(e.key==="ArrowUp"){e.preventDefault();return mentMove(-1)}
+  if(e.key==="Enter"||e.key==="Tab"){e.preventDefault();return mentPick(CH.ment.i)}if(e.key==="Escape"){e.preventDefault();return mentHide()}}
+ if(e.key==="Escape"&&(CH.reply||CH.edit)){chatCancelCtx();return}
+ if(e.key!=="Enter")return;e.preventDefault();
+ if(e.ctrlKey||e.shiftKey||e.metaKey)insertAtCursor(e.target,"\n");else chatSend()};
+const EMOJIS=["😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "😊", "😇", "🙂", "😉", "😍", "🥰", "😘", "😋", "😛", "😜", "🤪", "😎", "🤓", "🤩", "🥳", "😏", "😌", "😴", "🤔", "🤗", "🤭", "😮", "😲", "😢", "😭", "😤", "😡", "🥺", "😱", "😬", "🙄", "🤤", "🥵", "🥶", "🤯", "😈", "👍", "👎", "👏", "🙌", "🤝", "🙏", "💪", "👌", "✌️", "🤞", "🤟", "👋", "🤙", "👊", "✊", "👀", "❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "💖", "💝", "💯", "✨", "🌟", "⭐", "🔥", "🎉", "🎊", "🎈", "🎁", "🏆", "🥇", "🥈", "🥉", "🏅", "🍎", "🍏", "🍌", "🍇", "🍓", "🍉", "🥗", "🥦", "🥕", "🥑", "🍅", "🥒", "🍋", "🥤", "💧", "🍫", "🍰", "🍩", "🍕", "🍔", "🍟", "🍪", "🥐", "🍷", "☕", "🍯", "⚽", "🏀", "🏋️", "🚴", "🏊", "👟", "⚖️", "📉", "📈", "📊", "🎯", "🚀", "🌈", "☀️", "🌸", "🍀", "🦁", "🐯", "🐻", "🦊", "🐼", "🦉", "🐬", "🦄"];
+$("emoPick").innerHTML=EMOJIS.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join("");
+$("emoPick").onclick=e=>{const b=e.target.closest("button[data-e]");if(b)insertAtCursor($("chatIn"),b.dataset.e)};
+$("chatEmo").onclick=e=>{e.stopPropagation();$("emoPick").classList.toggle("open")};
+$("chatFmtBtn").onclick=()=>{$("chFmt").hidden=!$("chFmt").hidden};
+$("chSearchBtn").onclick=()=>{const s0=$("chSearch");s0.hidden=!s0.hidden;if(!s0.hidden)$("chSearchIn").focus();else{CH.q="";$("chSearchIn").value="";CH.sig="";chatRender()}};
+$("chSearchIn").oninput=e=>{CH.q=e.target.value;CH.sig="";chatRender()};
+$("chatList").onscroll=chatScrollUi;
+$("chDown").onclick=()=>{const L=$("chatList");L.scrollTo({top:L.scrollHeight,behavior:"smooth"})};
+$("chatList").onclick=e=>{if(e.target.closest("button,a,img,.gm-q"))return;const g=e.target.closest(".gm");document.querySelectorAll("#chatList .gm.act").forEach(x=>{if(x!==g)x.classList.remove("act")});if(g)g.classList.toggle("act")};
+document.addEventListener("click",ev=>{
+ const p=$("rxPop");if(p.classList.contains("open")&&!p.contains(ev.target)){p.classList.remove("open");RXM=null}
+ const m=$("cmenu");if(m.classList.contains("open")&&!m.contains(ev.target))chatMenuClose();
+ const e=$("emoPick");if(e.classList.contains("open")&&!e.contains(ev.target)&&ev.target.id!=="chatEmo")e.classList.remove("open")});
+/* קבצים */
+const EXT={pdf:"application/pdf",txt:"text/plain",zip:"application/zip",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",xls:"application/vnd.ms-excel",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif"};
+const extType=f=>EXT[(f.name.split(".").pop()||"").toLowerCase()]||f.type||"";
+const b64=buf=>{let s0="";const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s0+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s0)};
+function resizeImg(f){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL("image/jpeg",.82).split(",")[1])};im.onerror=no;im.src=URL.createObjectURL(f)})}
+async function chatUpload(f){const c=chatTok();if(!c)return alert("יש להיכנס כדי לשלוח קבצים");
+ let type=extType(f),name=f.name,data;
+ try{if(/^image\/(jpeg|png|webp|gif)$/.test(type)){data=await resizeImg(f);type="image/jpeg";name=name.replace(/\.\w+$/,"")+".jpg"}
+  else{if(f.size>4*1048576)return alert("הקובץ גדול מדי (עד 4MB)");data=b64(await f.arrayBuffer())}}catch(e){return alert("לא הצלחתי לקרוא את הקובץ")}
+ $("chatAtt").textContent="⏳";
+ const r=await api("upload",{token:c.t,name,type,data,text:$("chatIn").value.trim(),q:CH.reply?CH.reply.id:undefined});
+ $("chatAtt").textContent="📎";if(r.err)return alert(r.err);
+ $("chatIn").value="";autosize($("chatIn"));CH.reply=null;chatCtx();CH.stick=true;CH.sig="";chatLoad()}
+$("chatBtn").onclick=()=>chatToggle();$("chatSend").onclick=chatSend;
+$("chatAtt").onclick=()=>$("chatFile").click();
+$("chatFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)await chatUpload(f)};
+
+/* ===== לשוניות: הצמדות, מדיה וקבצים ===== */
+const mmss=x=>Math.floor(x/60)+":"+String(Math.round(x%60)).padStart(2,"0");
+function chatTab(t){CH.tab=t;document.querySelectorAll("#chTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+ const chat=t==="chat";$("chatList").hidden=!chat;$("chPanel").hidden=chat;$("chPin").style.display=chat?"":"none";$("chTyping").style.display=chat?"":"none";
+ document.querySelector(".ch-f2").hidden=!chat;if(!chat){$("chSearch").hidden=true;$("chDown").hidden=true}
+ if(chat){CH.sig="";chatRender()}else{chatLoad()}}
+function chatGoto(id){chatTab("chat");setTimeout(()=>chatJump(id),80)}
+function chatPanelRender(){const el=$("chPanel"),msgs=CH.msgs;
+ if(CH.tab==="pins"){const pins=msgs.filter(m=>m.pin&&!m.del).sort((a,b)=>b.pin.ts-a.pin.ts);
+  el.innerHTML=pins.length?pins.map(m=>`<div class="pn" onclick="chatGoto('${m.id}')">${av(memOf(m.by),34)}<div><b>${esc(memOf(m.by).name||"")}</b> <small>${esc(dayLbl(m.ts))} ${hm(m.ts)}</small><div>${brief(m)}</div></div><button class="ib" title="בטל הצמדה" onclick="event.stopPropagation();chatPin('${m.id}')">📌</button></div>`).join(""):`<div class="empty">אין הודעות מוצמדות.<br>אפשר להצמיד הודעה מהתפריט ⋮</div>`;return}
+ const F=msgs.filter(m=>m.f&&!m.del),kind=m=>m.f.aud?"aud":m.f.img?"img":"file",ft=CH.ft;
+ const chips=[["all","הכל"],["img","תמונות"],["aud","הקלטות"],["file","קבצים"]].map(([k,l])=>`<button class="chip ${ft===k?"on":""}" onclick="CH.ft='${k}';chatPanelRender()">${l} (${k==="all"?F.length:F.filter(m=>kind(m)===k).length})</button>`).join("");
+ const L=F.filter(m=>ft==="all"||kind(m)===ft).sort((a,b)=>b.ts-a.ts),imgs=L.filter(m=>kind(m)==="img"),rest=L.filter(m=>kind(m)!=="img");
+ el.innerHTML=`<div class="chips" style="margin:0 0 10px">${chips}</div>`+(!L.length?`<div class="empty">עוד אין פריטים</div>`:
+  (imgs.length?`<div class="pgrid">${imgs.map(m=>`<div class="pimg" onclick="chatGoto('${m.id}')"><img src="/api/file/${esc(m.f.id)}" loading="lazy" alt=""><span>${esc(memOf(m.by).name||"")} · ${esc(dayLbl(m.ts))}</span></div>`).join("")}</div>`:"")+
+  rest.map(m=>m.f.aud?`<div class="prow2">${vmHtml(m)}<small>${esc(memOf(m.by).name||"")} · ${esc(dayLbl(m.ts))} ${hm(m.ts)}</small></div>`:`<div class="prow2"><a class="cfile" href="/api/file/${esc(m.f.id)}" download="${esc(m.f.name)}">📎 ${esc(m.f.name)} <small>${fsize(m.f.size)}</small></a><small>${esc(memOf(m.by).name||"")} · ${esc(dayLbl(m.ts))}</small><button class="ib" title="קפוץ להודעה" onclick="chatGoto('${m.id}')">↗</button></div>`).join(""))}
+document.querySelectorAll("#chTabs button").forEach(b=>b.onclick=()=>chatTab(b.dataset.t));
+/* ===== הודעות קוליות ===== */
+function vmHtml(m){return `<div class="vm" data-src="/api/file/${esc(m.f.id)}" data-dur="${m.f.dur||0}"><button class="vm-play" onclick="vmToggle(this)">▶</button><div class="vm-bar" onclick="vmSeek(event,this)"><i></i></div><span class="vm-t">${mmss(m.f.dur||0)}</span><button class="vm-sp" onclick="vmSpeed(this)">1×</button></div>`}
+const VM={a:null,el:null,src:""};
+function vmStop(){if(VM.a)VM.a.pause();if(VM.el){const b=VM.el.querySelector(".vm-play");if(b)b.textContent="▶"}}
+function vmToggle(btn){const el=btn.closest(".vm");
+ if(VM.el===el&&VM.a&&!VM.a.paused){VM.a.pause();btn.textContent="▶";return}
+ if(VM.src!==el.dataset.src||!VM.a){vmStop();VM.src=el.dataset.src;VM.el=el;VM.a=new Audio(VM.src);VM.a.playbackRate=+(el.dataset.sp||1);
+  VM.a.ontimeupdate=()=>{const x=VM.el;if(!x)return;const d=VM.a.duration||+x.dataset.dur||1;x.querySelector(".vm-bar i").style.width=Math.min(100,VM.a.currentTime/d*100)+"%";x.querySelector(".vm-t").textContent=mmss(VM.a.currentTime)};
+  VM.a.onended=()=>{const x=VM.el;if(!x)return;x.querySelector(".vm-play").textContent="▶";x.querySelector(".vm-bar i").style.width="0";x.querySelector(".vm-t").textContent=mmss(+x.dataset.dur||0)}}
+ VM.el=el;VM.a.play().then(()=>btn.textContent="⏸").catch(()=>alert("לא ניתן להשמיע את ההקלטה בדפדפן הזה"))}
+function vmSeek(ev,bar){const el=bar.closest(".vm");if(VM.el!==el||!VM.a||!VM.a.duration)return;const r=bar.getBoundingClientRect(),f=(r.right-ev.clientX)/r.width;VM.a.currentTime=Math.max(0,Math.min(1,f))*VM.a.duration}
+function vmSpeed(b){const el=b.closest(".vm"),v=({1:1.5,1.5:2,2:1})[+(el.dataset.sp||1)];el.dataset.sp=v;b.textContent=v+"×";if(VM.el===el&&VM.a)VM.a.playbackRate=v}
+function vmRebind(){if(!VM.a||!VM.src)return;const el=[...document.querySelectorAll("#chatList .vm")].find(x=>x.dataset.src===VM.src);if(el){VM.el=el;el.querySelector(".vm-play").textContent=VM.a.paused?"▶":"⏸"}}
+const VR={rec:null,chunks:[],t0:0,iv:0,stream:null,mime:"",cancel:false};
+async function vrStart(){const c=chatTok();if(!c)return alert("יש להיכנס כדי לשלוח הקלטות");
+ if(!navigator.mediaDevices||!window.MediaRecorder)return alert("הדפדפן הזה לא תומך בהקלטה");
+ try{VR.stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return alert("אין גישה למיקרופון. אפשר לאשר אותה בהגדרות הדפדפן.")}
+ const mt=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+ VR.mime=mt;VR.chunks=[];VR.cancel=false;VR.rec=new MediaRecorder(VR.stream,mt?{mimeType:mt}:undefined);
+ VR.rec.ondataavailable=e=>{if(e.data&&e.data.size)VR.chunks.push(e.data)};VR.rec.onstop=vrDone;VR.rec.start();VR.t0=Date.now();
+ $("chRec").hidden=false;document.querySelector(".ch-box").hidden=true;$("chatSend").onclick=vrSend;
+ VR.iv=setInterval(()=>{const x=(Date.now()-VR.t0)/1000;$("recT").textContent=mmss(x);if(x>=180)vrSend()},250)}
+function vrUi(){clearInterval(VR.iv);$("chRec").hidden=true;document.querySelector(".ch-box").hidden=false;$("chatSend").onclick=chatSend}
+function vrStop(){if(VR.rec&&VR.rec.state!=="inactive")VR.rec.stop();vrUi()}
+function vrCancel(){VR.cancel=true;vrStop()}
+function vrSend(){VR.cancel=false;vrStop()}
+async function vrDone(){if(VR.stream)VR.stream.getTracks().forEach(t=>t.stop());if(VR.cancel||!VR.chunks.length)return;
+ const dur=(Date.now()-VR.t0)/1000;if(dur<.7)return toast("ההקלטה קצרה מדי");
+ const base=(VR.rec.mimeType||VR.mime||"audio/webm").split(";")[0],blob=new Blob(VR.chunks,{type:base});
+ if(blob.size>4*1048576)return alert("ההקלטה ארוכה מדי");
+ const c=chatTok();if(!c)return;$("chatMic").textContent="⏳";
+ const r=await api("upload",{token:c.t,name:"הקלטה."+(base.split("/")[1]||"webm"),type:base,data:b64(await blob.arrayBuffer()),dur:Math.round(dur),q:CH.reply?CH.reply.id:undefined});
+ $("chatMic").textContent="🎤";if(r.err)return alert(r.err);CH.reply=null;chatCtx();CH.stick=true;CH.sig="";chatLoad()}
+$("chatMic").onclick=vrStart;
+/* ===== תזמון הודעות ===== */
+const fdt=ts=>new Date(ts).toLocaleString("he-IL",{weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+function atDay(off,h){const d=new Date();d.setDate(d.getDate()+off);d.setHours(h,0,0,0);return d.getTime()}
+function nextDow(dow,h){const d=new Date();d.setHours(h,0,0,0);let k=(dow-d.getDay()+7)%7;if(k===0&&d.getTime()<=Date.now()+60000)k=7;d.setDate(d.getDate()+k);return d.getTime()}
+function schedOpen(){const t=$("chatIn").value.trim();if(!chatTok())return;if(!t)return toast("כתבו קודם את ההודעה ואז לחצו על ⏰");
+ const now=Date.now(),opts=[["בעוד שעה",now+3600e3],["הערב ב-20:00",atDay(0,20)],["מחר בבוקר ב-08:00",atDay(1,8)],["מוצאי שבת ב-20:00",nextDow(6,20)],["ביום ראשון ב-08:00",nextDow(0,8)]].filter(o=>o[1]>now+60000);
+ const p=n=>String(n).padStart(2,"0"),d0=new Date(now+120000),min=`${d0.getFullYear()}-${p(d0.getMonth()+1)}-${p(d0.getDate())}T${p(d0.getHours())}:${p(d0.getMinutes())}`;
+ open(`<h3>⏰ תזמון הודעה</h3><div class="note" style="margin:0 0 6px">״${esc(t.slice(0,90))}${t.length>90?"…":""}״</div>
+ <div class="sch-opts">${opts.map(o=>`<button onclick="schedGo(${o[1]})"><span>${o[0]}</span><small>${esc(fdt(o[1]))}</small></button>`).join("")}</div>
+ <label>או לבחור זמן אחר<input type="datetime-local" id="sch_dt" min="${min}"></label><div class="msg" id="msg"></div>
+ <div class="actions"><button onclick="schedCustom()">תזמון</button><button class="sec" onclick="A.close()">ביטול</button></div>`)}
+function schedCustom(){const v=$("sch_dt").value;if(!v)return err("נא לבחור תאריך ושעה");schedGo(new Date(v).getTime())}
+async function schedGo(at){const c=chatTok(),i=$("chatIn"),t=i.value.trim();if(!c||!t)return;
+ const r=await api("schedule",{token:c.t,text:t,at,q:CH.reply?CH.reply.id:undefined});if(r.err)return err(r.err);
+ i.value="";autosize(i);CH.reply=null;CH.edit=null;chatCtx();A.close();toast("ההודעה תישלח "+fdt(at)+" ✓");schedCount()}
+async function schedCount(){const c=chatTok();if(!c)return;const r=await api("schedlist",{token:c.t});if(r.err)return;CH.sched=r.list||[];
+ const el=$("chSchedChip");el.hidden=!CH.sched.length;el.textContent="⏰ "+CH.sched.length+" "+(CH.sched.length===1?"הודעה מתוזמנת":"הודעות מתוזמנות")}
+function schedList(){open(`<h3>⏰ הודעות מתוזמנות</h3>`+(CH.sched.length?CH.sched.map(x=>`<div class="sch-row"><div><b>${esc(fdt(x.at))}</b><small>${esc(x.text.slice(0,120))}</small></div><button class="sec" onclick="schedCancel('${x.id}')">ביטול</button></div>`).join(""):`<div class="empty">אין הודעות מתוזמנות</div>`)+`<div class="actions"><button class="sec" onclick="A.close()">סגירה</button></div>`)}
+async function schedCancel(id){const c=chatTok();if(!c)return;const r=await api("schedcancel",{token:c.t,sid:id});if(r.err)return alert(r.err);await schedCount();schedList()}
+$("chatSched").onclick=schedOpen;$("chSchedChip").onclick=schedList;
+/* ===== התראות לטלפון ===== */
+const urlB64=x=>{const p="=".repeat((4-x.length%4)%4),r=atob((x+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(ch=>ch.charCodeAt(0)))};
+const pushSup=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+async function pushEndpoint(){try{const reg=await navigator.serviceWorker.getRegistration("/"),sub=reg&&await reg.pushManager.getSubscription();return sub?sub.endpoint:null}catch(e){return null}}
+const pushForm=()=>{const m=document.querySelector("input[name=pm]:checked");return{mode:m?m.value:"all",quiet:!!($("pq")&&$("pq").checked),weekly:!!($("pw")&&$("pw").checked)}};
+async function pushUi(){const c=chatTok();
+ if(!c)return open(`<h3>🔔 התראות לטלפון</h3><p>כדי להפעיל התראות צריך קודם להיכנס לאזור האישי.</p>`);
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=!!(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));let body;
+ if(!pushSup())body=`<p>הדפדפן הזה לא תומך בהתראות${ios&&!standalone?". באייפון צריך קודם להוסיף את האתר למסך הבית: כפתור השיתוף ואז ״הוסף למסך הבית״, לפתוח אותו משם, ולהפעיל התראות כאן.":"."}</p>`;
+ else{const [st,ep]=await Promise.all([api("pushstate",{token:c.t}),pushEndpoint()]),on=!!(ep&&st.endpoints&&st.endpoints.includes(ep)),pr=st.prefs||{mode:"all",quiet:true,weekly:true};
+  body=`<p class="sub">${on?"✅ ההתראות פעילות במכשיר הזה.":"ההתראות לא פעילות במכשיר הזה."}${st.devices?` מכשירים רשומים: ${st.devices}.`:""}</p>
+  <div class="box"><label><input type="radio" name="pm" value="all" ${pr.mode==="all"?"checked":""}> על כל הודעה בצ'אט</label><label><input type="radio" name="pm" value="mentions" ${pr.mode==="mentions"?"checked":""}> רק על אזכורים (@) ותגובות להודעות שלי</label>
+  <label><input type="checkbox" id="pq" ${pr.quiet?"checked":""}> שקט בשבת (שישי 14:00 עד מוצאי שבת 20:00)</label><label><input type="checkbox" id="pw" ${pr.weekly?"checked":""}> תזכורת שקילה בשישי בבוקר</label></div>
+  <div class="msg" id="msg"></div><div class="actions">${on?`<button onclick="pushSave()">שמירת הגדרות</button><button class="sec" onclick="pushTest()">התראה לדוגמה</button><button class="sec" onclick="pushOff()">כיבוי במכשיר הזה</button>`:`<button onclick="pushEnable()">הפעלת התראות במכשיר הזה</button>`}</div>`}
+ open(`<h3>🔔 התראות לטלפון</h3>${body}`)}
+async function pushEnable(){const c=chatTok();
+ try{const perm=await Notification.requestPermission();if(perm!=="granted")return err("לא ניתנה הרשאה להתראות. אפשר לאשר אותה בהגדרות הדפדפן של האתר.");
+  const reg=await navigator.serviceWorker.register("/sw.js");await navigator.serviceWorker.ready;
+  const k=await api("pushkey");if(k.err)return err(k.err);
+  const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64(k.key)});
+  const r=await api("pushsub",{token:c.t,sub:sub.toJSON(),prefs:pushForm()});if(r.err)return err(r.err);pushUi()}
+ catch(e){err("ההפעלה נכשלה: "+(e.message||e))}}
+async function pushSave(){const c=chatTok(),r=await api("pushprefs",{token:c.t,prefs:pushForm()});err(r.err||"✓ נשמר")}
+async function pushTest(){const c=chatTok(),r=await api("pushtest",{token:c.t});err(r.err||(r.sent?"✓ נשלחה התראה לדוגמה":"לא נמצא מכשיר פעיל"))}
+async function pushOff(){const c=chatTok();try{const reg=await navigator.serviceWorker.getRegistration("/"),sub=reg&&await reg.pushManager.getSubscription();
+  if(sub){const ep=sub.endpoint;await sub.unsubscribe();await api("pushoff",{token:c.t,endpoint:ep})}}catch(e){}pushUi()}
+$("chBell").onclick=pushUi;
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+if(location.hash==="#chat")setTimeout(()=>chatToggle(true),1500);
+if(location.hash==="#me")setTimeout(()=>$("bMe").click(),1200);
+window.addEventListener("hashchange",()=>{if(location.hash==="#chat")chatToggle(true)});
+setInterval(()=>{if(document.hidden)return;chTick++;if(CH.open||chTick%18===0)chatLoad()},5000);
+
+
+
+/* ===== עץ משפחה, ימי הולדת וימי נישואין ===== */
+let FAM_L=[],IS_ADMIN=false,famPhotoData=null,famRm=false;
+const HEBM=["תשרי","חשוון","כסלו","טבת","שבט","אדר","אדר א׳","אדר ב׳","ניסן","אייר","סיוון","תמוז","אב","אלול"];
+const hebF=new Intl.DateTimeFormat("he-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const hebParts=d=>{const p=hebF.formatToParts(d);return{d:+p.find(x=>x.type==="day").value,m:p.find(x=>x.type==="month").value,y:+p.find(x=>x.type==="year").value}};
+const DAYMS=864e5,utcNoon=x=>new Date(x+"T12:00:00Z"),isoOf=d=>d.toISOString().slice(0,10);
+const monthMatch=(em,m)=>em===m||(em==="אדר"&&m==="אדר ב׳")||(em==="אדר ב׳"&&m==="אדר")||(em==="אדר א׳"&&m==="אדר");
+function nextOcc(ev,today){today=today||ilToday();const t0=utcNoon(today);
+ if(ev.k==="g"){const[y,m,d]=ev.date.split("-").map(Number),y0=t0.getUTCFullYear();
+  for(let k=0;k<2;k++){let dt=new Date(Date.UTC(y0+k,m-1,d,12));if(m===2&&d===29&&dt.getUTCMonth()!==1)dt=new Date(Date.UTC(y0+k,1,28,12));if(dt>=t0)return{date:isoOf(dt),days:Math.round((dt-t0)/DAYMS),n:dt.getUTCFullYear()-y}}return null}
+ if(ev.k==="h"){for(const dd of(ev.d===30?[30,29]:[ev.d])){for(let i=0;i<400;i++){const dt=new Date(t0.getTime()+i*DAYMS),hp=hebParts(dt);if(hp.d===dd&&monthMatch(ev.m,hp.m))return{date:isoOf(dt),days:i,n:ev.y?hp.y-ev.y:null}}}}
+ return null}
+function famEvents(today){const out=[],seen={};
+ FAM_L.forEach(p=>{
+  if(p.birth&&!p.dead){const o=nextOcc(p.birth,today);if(o)out.push({t:"b",p,o,key:"b"+p.id})}
+  if(p.anniv&&p.spouse){const q=FAM_L.find(x=>x.id===p.spouse),k="a"+[p.id,p.spouse].sort().join("-");
+   if(q&&!p.dead&&!q.dead&&!seen[k]){seen[k]=1;const o=nextOcc(p.anniv,today);if(o)out.push({t:"a",p,q,o,key:k})}}});
+ return out.sort((a,b)=>a.o.days-b.o.days)}
+const famInit=p=>esc((p.name||"?")[0]);
+const famName=p=>esc(p.name)+(p.dead?(p.gender==="f"?" ע״ה":" ז״ל"):"");
+const famBirthTxt=p=>{const b=p.birth;if(!b)return"";if(b.k==="h")return gem(b.d)+" "+b.m;const[y,m,d]=b.date.split("-");return d+"."+m+"."+y};
+const famAvHtml=(p,sz)=>`<div class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.5)}px;--c:#b88a2e">${p.photoId?`<img src="/api/file/${esc(p.photoId)}" alt="">`:famInit(p)}</div>`;
+function famWeekEvents(today){
+ today=today||ilToday();const t0=utcNoon(today),dow=t0.getUTCDay(),ws=new Date(t0.getTime()-dow*DAYMS),out=[],bg={};
+ const getBG=p=>{if(p.id in bg)return bg[p.id];let r=null;const b=p.birth;
+  if(b){if(b.k==="g")r=b.date;else if(b.y&&hebParts(t0).y-b.y<=1){for(let i=0;i<=75;i++){const dt=new Date(t0.getTime()-i*DAYMS),hp=hebParts(dt);if(hp.d===b.d&&hp.y===b.y&&monthMatch(b.m,hp.m)){r=isoOf(dt);break}}}}
+  return bg[p.id]=r};
+ for(let i=0;i<14;i++){const dt=new Date(ws.getTime()+i*DAYMS),iso=isoOf(dt),hp=hebParts(dt),[gy,gm,gd]=iso.split("-").map(Number),leap=gy%4===0&&(gy%100!==0||gy%400===0);
+  const hit=ev=>ev.k==="g"?(()=>{const[,m,d]=ev.date.split("-").map(Number);return m===gm&&(d===gd||(m===2&&d===29&&gd===28&&!leap))})():(ev.d===hp.d&&monthMatch(ev.m,hp.m));
+  const yrs=ev=>ev.k==="g"?gy-Number(ev.date.slice(0,4)):ev.y?hp.y-ev.y:null;
+  FAM_L.forEach(p=>{
+   if(p.birth&&!p.dead){
+    const n=yrs(p.birth);if(hit(p.birth)&&n!==0)out.push({t:"b",p,iso,i,n});
+    const mt=p.gender==="m"?13:p.gender==="f"?12:0;
+    if(mt){let hb=p.birth.k==="h"?p.birth:null;if(!hb){const q=hebParts(utcNoon(p.birth.date));hb={d:q.d,m:q.m,y:q.y}}
+     if(hb.y&&hp.y===hb.y+mt&&hb.d===hp.d&&monthMatch(hb.m,hp.m))out.push({t:"bm",p,iso,i,n:mt})}
+    if(p.gender==="m"){const g=getBG(p);if(g&&Math.round((dt-utcNoon(g))/DAYMS)===7)out.push({t:"br",p,iso,i})}}
+   if(p.anniv&&p.spouse){const q=FAM_L.find(x=>x.id===p.spouse);if(q&&!p.dead&&!q.dead&&p.id<q.id&&hit(p.anniv)&&yrs(p.anniv)!==0)out.push({t:"a",p,q,iso,i,n:yrs(p.anniv)})}})}
+ const bm=new Set(out.filter(e=>e.t==="bm").map(e=>e.p.id+e.iso));
+ return{out:out.filter(e=>!(e.t==="b"&&bm.has(e.p.id+e.iso))),todayIdx:dow}}
+function milestones(){const out=[];if(!D)return out;
+ D.ms.forEach(m=>{if(!m.claimed||!(m.goalPct>0))return;const pr=m.tot/m.goalPct*100,mx=[100,75,50,25].find(x=>pr>=x);if(!mx)return;
+  let seen=false;try{seen=!!localStorage.getItem("mss_"+m.id+"_"+mx);if(!seen&&!localStorage.getItem("msc_"+m.id+"_"+mx)){localStorage.setItem("msc_"+m.id+"_"+mx,"1");out.fresh=true}}catch(e){}
+  if(!seen)out.push({m,mx})});return out}
+function msOpen(id,mx){try{localStorage.setItem("mss_"+id+"_"+mx,"1")}catch(e){}renderRibbon();const r=D.ms.findIndex(m=>m.id===id);if(r>=0)tileOpen(r)}
+function renderRibbon(){const el=$("famRibbon"),R=famWeekEvents(),ti=R.todayIdx,ev=R.out,mil=milestones();
+ if(!ev.length&&!mil.length){el.hidden=true;el.innerHTML="";return}
+ const nm=e=>e.t==="a"?esc(e.p.name)+" ו"+esc(e.q.name):esc(e.p.name),rnd=n=>n>0&&n%10===0;
+ const greet=e=>({
+  b:`מזל טוב ל${nm(e)} ליום ההולדת${e.n>0?" ה-"+e.n:""}${rnd(e.n)?" (יום הולדת עגול!)":""}${(e.n===13&&e.p.gender==="m")?" (גיל בר מצווה)":(e.n===12&&e.p.gender==="f")?" (גיל בת מצווה)":""}! עד מאה ועשרים שנה`,
+  a:`מזל טוב ל${nm(e)} ליום הנישואין${e.n>0?" ה-"+e.n:""}${rnd(e.n)||e.n===25||e.n===50?" (יום נישואין עגול!)":""}! שתזכו לנחת, לשמחה ולשנים טובות`,
+  br:`מזל טוב לברית המילה של ${nm(e)}! שיגדל לתורה, לחופה ולמעשים טובים`,
+  bm:`מזל טוב ל${nm(e)} ל${e.p.gender==="f"?"בת מצווה":"בר מצווה"}! שתזכו לנחת ולשמחה`})[e.t];
+ const ico=e=>({b:"🎂",a:"💍",br:"👶",bm:e.p.gender==="f"?"🎀":"📖"})[e.t];
+ const lab=e=>({b:"יום הולדת",a:"יום נישואין",br:"ברית",bm:e.p.gender==="f"?"בת מצווה":"בר מצווה"})[e.t];
+ const day=e=>new Date(e.iso+"T12:00:00Z").toLocaleDateString("he-IL",{weekday:"long",timeZone:"UTC"});
+ const chips=a=>a.map(e=>`<span class="fr-chip" onclick="famOpen('${esc(e.p.id)}')">${ico(e)} ${lab(e)} ${e.t==="a"?"ל":"ל"}${nm(e)} · ${day(e)} ${esc(hl(e.iso))}</span>`).join("");
+ const td=ev.filter(e=>e.i===ti),before=ev.filter(e=>e.i<ti),later=ev.filter(e=>e.i>ti&&e.i<7),next=ev.filter(e=>e.i>=7);
+ const row=(t,a)=>a.length?`<div class="fr-soon"><b>${t}</b>${chips(a)}</div>`:"";
+ el.hidden=false;
+ el.innerHTML=mil.map(x=>`<div class="fr-card ms" role="button" tabindex="0" onclick="msOpen('${esc(x.m.id)}',${x.mx})" onkeydown="if(event.key==='Enter')msOpen('${esc(x.m.id)}',${x.mx})"><span class="fr-e">${x.mx>=100?"🏆":"🎯"}</span><div><b>${esc(x.m.name)} ${x.mx>=100?"הגיע/ה ליעד!":"הגיע/ה ל-"+x.mx+"% מהיעד"}</b><small>לחצו לפרטים וסטטיסטיקות</small></div></div>`).join("")+td.map(e=>`<div class="fr-card" onclick="famOpen('${esc(e.p.id)}')"><span class="fr-e">${ico(e)}</span><div><b>🎉 ${greet(e)} 🎊</b><small>${esc(hl(e.iso))} · היום</small></div></div>`).join("")
+  +row("🎈 השבוע היה:",before)+row("🎊 בהמשך השבוע:",later)+row("🥳 בשבוע הבא יהיה:",next)
+  +(before.length||later.length||next.length?`<div class="fr-soon" style="justify-content:center">🎉🎈 מזל טוב לכל החוגגים! 🎈🎉</div>`:"");
+ if(td.length||mil.fresh)try{const k="famconf"+ilToday()+(mil.fresh?"m":"");if(!localStorage.getItem(k)||mil.fresh){localStorage.setItem(k,"1");confetti()}}catch(x){}}
+function famOpen(id){location.href="/tree.html#"+id}
+/* ===== עורך תמונה: מיקום, גודל וחיתוך ===== */
+const CR={img:null,s:1,min:1,ox:0,oy:0,done:null,drag:null,S:240};
+function cropClamp(){const S=CR.S,w=CR.img.width*CR.s,h=CR.img.height*CR.s;CR.ox=Math.min(0,Math.max(S-w,CR.ox));CR.oy=Math.min(0,Math.max(S-h,CR.oy))}
+function cropDraw(){cropClamp();const c=$("crC").getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,CR.S,CR.S);c.drawImage(CR.img,CR.ox,CR.oy,CR.img.width*CR.s,CR.img.height*CR.s)}
+function cropZoom(z){const S=CR.S,cx=(S/2-CR.ox)/CR.s,cy=(S/2-CR.oy)/CR.s;CR.s=CR.min*z;CR.ox=S/2-cx*CR.s;CR.oy=S/2-cy*CR.s;cropDraw()}
+function cropOpen(src,done){const im=new Image();im.crossOrigin="anonymous";
+ im.onload=()=>{CR.img=im;CR.done=done;CR.min=Math.max(CR.S/im.width,CR.S/im.height);CR.s=CR.min;CR.ox=(CR.S-im.width*CR.s)/2;CR.oy=(CR.S-im.height*CR.s)/2;$("crZ").value=1;cropDraw();$("crop").showModal()};
+ im.onerror=()=>alert("לא ניתן לטעון את התמונה");im.src=src}
+function cropResult(){const o=document.createElement("canvas");o.width=o.height=192;const k=CR.S/CR.s;o.getContext("2d").drawImage(CR.img,-CR.ox/CR.s,-CR.oy/CR.s,k,k,0,0,192,192);return o.toDataURL("image/jpeg",.85)}
+{const w=$("crW");
+ w.addEventListener("pointerdown",e=>{CR.drag={x:e.clientX,y:e.clientY};try{w.setPointerCapture(e.pointerId)}catch(_){}});
+ w.addEventListener("pointermove",e=>{if(!CR.drag||!CR.img)return;CR.ox+=e.clientX-CR.drag.x;CR.oy+=e.clientY-CR.drag.y;CR.drag={x:e.clientX,y:e.clientY};cropDraw()});
+ const up=()=>{CR.drag=null};w.addEventListener("pointerup",up);w.addEventListener("pointercancel",up);
+ w.addEventListener("wheel",e=>{if(!CR.img)return;e.preventDefault();const z=Math.max(1,Math.min(4,(+$("crZ").value)*(e.deltaY<0?1.08:.93)));$("crZ").value=z;cropZoom(z)},{passive:false});
+ $("crZ").addEventListener("input",e=>cropZoom(+e.target.value));
+ $("crOk").onclick=()=>{const d=cropResult();$("crop").close();if(CR.done)CR.done(d)};
+ $("crNo").onclick=()=>$("crop").close()}
+A.photo=inp=>{const f=inp.files[0];if(!f)return;cropOpen(URL.createObjectURL(f),d=>{photo=d;const pv=$("ph_prev");if(pv){pv.src=d;pv.hidden=false}})};
+A.rePhoto=()=>{const m=memOf(cur);if(m.photo)cropOpen(m.photo,d=>{photo=d;const pv=$("ph_prev");if(pv){pv.src=d;pv.hidden=false}})};
+function famPh(inp){const f=inp.files[0];if(!f)return;cropOpen(URL.createObjectURL(f),d=>{famPhotoData=d;const pv=$("f_prev");if(pv){pv.src=d;pv.hidden=false}})}
+function famRePh(id){const p=FAM_L.find(x=>x.id===id);if(p&&p.photoId)cropOpen("/api/file/"+p.photoId,d=>{famPhotoData=d;const pv=$("f_prev");if(pv){pv.src=d;pv.hidden=false}})}
+
+
+/* ===== ייצוא לאקסל (אחוזים בלבד, בלי משקלים) ===== */
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ const u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>>24&255];
+ files.forEach(([name,txt])=>{const nb=enc.encode(name),db=enc.encode(txt),c=crc32(db);
+  const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
+  parts.push(lh,nb,db);
+  cd.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+  off+=lh.length+nb.length+db.length});
+ const cdl=cd.reduce((s,x)=>s+x.length,0),end=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cdl),...u32(off),0,0]);
+ const all=[...parts,...cd,end],out=new Uint8Array(all.reduce((s,x)=>s+x.length,0));let p=0;all.forEach(x=>{out.set(x,p);p+=x.length});return out}
+const xlCol=i=>{let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+const xlEsc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function xlSheet(rows){return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><cols><col min="1" max="1" width="22" customWidth="1"/><col min="2" max="30" width="14" customWidth="1"/></cols><sheetData>${rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>v===null||v===undefined||v===""?"":(typeof v==="number"?`<c r="${xlCol(ci)}${ri+1}"><v>${v}</v></c>`:`<c r="${xlCol(ci)}${ri+1}" t="inlineStr"><is><t>${xlEsc(v)}</t></is></c>`)).join("")}</row>`).join("")}</sheetData></worksheet>`}
+function xlsxBytes(sheets){
+ const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`;
+ const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+ const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xlEsc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`;
+ const wr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}</Relationships>`;
+ return zipStore([["[Content_Types].xml",ct],["_rels/.rels",rels],["xl/workbook.xml",wb],["xl/_rels/workbook.xml.rels",wr],...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,xlSheet(s.rows)])])}
+function xlsxData(){
+ const P=D.ms,ord=famOrd(P),M=ord.map(i=>P[i]),RW=D.ws.filter(w=>!w.virtual&&w.has.some(Boolean)),r2=x=>Math.round(x*100)/100;
+ const dmy=iso=>iso.split("-").reverse().join(".");
+ const wk=[["שבוע (תאריך עברי)","תאריך",...M.map(m=>m.name+" (ירידה %)")]],cu=[["שבוע (תאריך עברי)","תאריך",...M.map(m=>m.name+" (מצטבר %)")]],run=M.map(()=>0);
+ RW.forEach(w=>{wk.push([hl(w.id),dmy(w.id),...ord.map(i=>w.v[i]===null?null:r2(w.v[i]))]);ord.forEach((i,k)=>{run[k]+=w.v[i]||0});cu.push([hl(w.id),dmy(w.id),...run.map(r2)])});
+ wk.push(["סה״כ","",...ord.map(i=>r2(P[i].tot))]);
+ const pt=points(P,D.ws),sm=[["משתתף","סה״כ ירידה %","יעד %","נותר ליעד %","התקדמות ליעד %","מספר שקילות","ממוצע שבועי %","ניצחונות שבועיים","נקודות בליגה"]];
+ ord.forEach(i=>{const m=P[i],n=RW.filter(w=>w.v[i]!==null).length,wins=RW.filter(w=>w.done&&w.win.includes(i)).length,g=m.goalPct||0;
+  sm.push([m.name,r2(m.tot),g?r2(g):null,g?r2(Math.max(0,g-m.tot)):null,g?r2(Math.max(0,m.tot/g*100)):null,n,n?r2(m.tot/n):null,wins,pt[i].pts])});
+ return[{name:"אחוזים שבועיים",rows:wk},{name:"מצטבר",rows:cu},{name:"סיכום",rows:sm}]}
+function exportXlsx(){if(!D||!D.ms.length)return toast("אין עדיין נתונים לייצוא");
+ const bytes=xlsxBytes(xlsxData()),blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="תחרות-דיאטה-אחוזים-"+ilToday()+".xlsx";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("הקובץ הורד: אחוזים בלבד, בלי משקלים")}
+
+/* ===== כותרות נפתחות (הימורים וליגה) ===== */
+document.querySelectorAll("h2.acc").forEach(h=>{let o=false;try{o=localStorage.getItem("acc_"+h.id)==="1"}catch(e){}accSet(h,o);
+ h.addEventListener("click",()=>accSet(h,$(h.dataset.body).hidden));h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();h.click()}})});
+/* ===== מצב תצוגה (בהיר/כהה) והתקנה כאפליקציה ===== */
+{const k="theme",gv=()=>{try{return localStorage.getItem(k)||"auto"}catch(e){return"auto"}},ap=x=>{if(x==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=x};ap(gv());
+ $("bTheme").onclick=()=>{const n={auto:"light",light:"dark",dark:"auto"}[gv()];try{localStorage.setItem(k,n)}catch(e){}ap(n);toast("מצב תצוגה: "+({auto:"אוטומטי",light:"בהיר",dark:"כהה"})[n])}}
+let deferredInstall=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("bInstall").hidden=false});
+$("bInstall").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$("bInstall").hidden=true};
+/* ===== סרגל ניווט צדדי ===== */
+const RAIL=[["weekly","👑","מנצח השבוע"],["s-bets","🎲","הימורי השבוע"],["s-league","🏅","ליגת הנקודות"],["s-weeks","🗓️","כל השבועות"],["s-stats","🔥","סטטיסטיקות"],["s-words","💬","משפטים ובדיחות"],["s-chart","📈","המסע של כולנו"],["s-race","🏁","מרוץ השבועות"],["s-family","🎯","היעד המשפחתי"],["rulesH","📜","חוקי התחרות"]];
+function accSet(h,open){const b=$(h.dataset.body);b.hidden=!open;h.setAttribute("aria-expanded",open?"true":"false");try{localStorage.setItem("acc_"+h.id,open?"1":"0")}catch(e){}}
+function railJump(id){const el=document.getElementById(id);if(!el)return;if(el.classList.contains("acc"))accSet(el,true);const de=document.documentElement,old=de.style.scrollBehavior;de.style.scrollBehavior="auto";el.scrollIntoView({block:"start"});de.style.scrollBehavior=old}
+{const nav=$("rail");nav.innerHTML=RAIL.filter(r=>$(r[0])).map(r=>`<a href="#${r[0]}" data-t="${r[0]}" title="${r[2]}"><span class="ic">${r[1]}</span><span class="lb">${r[2]}</span></a>`).join("");
+ const touch=!!(window.matchMedia&&matchMedia("(hover: none)").matches);
+ nav.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();if(touch&&!nav.classList.contains("open")){nav.classList.add("open");return}railJump(a.dataset.t);nav.classList.remove("open")});
+ document.addEventListener("click",e=>{if(!nav.contains(e.target))nav.classList.remove("open")});
+ let tk=0;const mark=()=>{tk=0;let cur=null;RAIL.forEach(r=>{const el=$(r[0]);if(el&&el.getBoundingClientRect().top<=140)cur=r[0]});nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.t===cur))};
+ addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(mark)},{passive:true});mark()}
+render();refresh();
+setTimeout(()=>chatToggle(true),400);
+try{if(matchMedia("(display-mode: standalone)").matches&&!localStorage.getItem("chat_layout"))setTimeout(()=>chatLayout(.25),700)}catch(e){}
+setInterval(()=>{if(!document.hidden&&!$("dlg").open)refresh()},300000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("dlg").open)refresh()});
+</script>
+</body>
+</html>

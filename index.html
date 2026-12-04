@@ -589,7 +589,11 @@ h2[id],#weekly{scroll-margin-top:14px}
 .fr-card b{font-size:clamp(22px,5vw,34px);line-height:1.2}
 .fr-card .fr-e{font-size:56px}
 .fr-card small{font-size:15px}
-.fr-card.ms{background:linear-gradient(135deg,#c9f2d8,#7fe0a8 55%,#3fbf8c)}
+.fr-card.ms{background:linear-gradient(135deg,#c9f2d8,#7fe0a8 55%,#3fbf8c);padding:6px 18px;border-radius:99px;gap:10px;justify-self:center;box-shadow:0 4px 12px rgba(0,0,0,.2);animation:pop .5s}
+.fr-card.ms::before,.fr-card.ms::after{display:none}
+.fr-card.ms .fr-e{font-size:24px;animation:none}
+.fr-card.ms b{font-size:16px;line-height:1.3}
+.fr-card.ms small{font-size:12px}
 @keyframes flt{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(6deg)}}
 .fr-soon{background:rgba(255,255,255,.1);border:1px solid rgba(230,199,120,.6);border-radius:20px;padding:12px 16px;font-size:17px;gap:10px}
 .fr-soon b{font-size:21px;color:#ffe08a;font-family:"Frank Ruhl Libre",serif}
@@ -664,7 +668,7 @@ dialog.wide{max-width:680px}
 <aside id="chat" aria-label="צ'אט המשפחה">
   <div id="rxPop" class="rxpop"></div>
   <div id="cmenu" class="cmenu"></div>
-  <div class="ch-h"><div class="ch-t"><b>💬 צ'אט המשפחה</b><div class="ch-av" id="chAv"></div><small id="chSub"></small></div><div class="ch-hb"><button class="ib" id="chBell" title="התראות לטלפון">🔔</button><button class="ib" id="chSearchBtn" title="חיפוש בצ'אט">🔍</button><button class="ib" onclick="chatToggle(false)" title="סגירה">✕</button></div></div>
+  <div class="ch-h"><div class="ch-t"><b>💬 צ'אט המשפחה</b><div class="ch-av" id="chAv"></div><small id="chSub"></small></div><div class="ch-hb"><button class="ib" id="chShort" title="קיצור לצ'אט בשולחן העבודה / במסך הבית" onclick="chatShortcut()">📲</button><button class="ib" id="chBell" title="התראות לטלפון">🔔</button><button class="ib" id="chSearchBtn" title="חיפוש בצ'אט">🔍</button><button class="ib" onclick="chatToggle(false)" title="סגירה">✕</button></div></div>
   <div class="ch-tabs" id="chTabs"><button class="on" data-t="chat">💬 צ'אט</button><button data-t="pins">📌 הצמדות</button><button data-t="files">🖼️ מדיה וקבצים</button></div>
   <div class="ch-search" id="chSearch" hidden><input id="chSearchIn" placeholder="חיפוש בצ'אט"><span id="chSearchCnt"></span></div>
   <div class="ch-pin" id="chPin" hidden></div>
@@ -1362,6 +1366,19 @@ async function chatLoad(){const c=chatTok();if(!c){chatRender();return}
  chatRender();chatTypingRender();chatPinBar();if(CH.tab!=="chat")chatPanelRender();
  if(CH.open&&CH.msgs.length){const lt=CH.msgs[CH.msgs.length-1].ts;setSeen(lt);if(lt>CH.sentSeen){CH.sentSeen=lt;api("seen",{token:c.t,ts:lt})}}
  chatBadge()}
+function chatInstallNow(){if(!deferredInstall)return;deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null});A.close()}
+function chatLayout(fw,fh){fh=fh||1;
+ try{const W=Math.round(screen.availWidth*fw),H=Math.round(screen.availHeight*fh),L=screen.availLeft||0,T0=screen.availTop||0;window.resizeTo(W,H);window.moveTo(L,T0);localStorage.setItem("chat_layout",String(fw));toast("הצ'אט סודר בצד שמאל של המסך")}
+ catch(e){toast("הדפדפן לא מאפשר לשנות את גודל החלון כאן. אפשר לגרור אותו לקצה השמאלי")}}
+function chatPopup(){window.open("/chat.html","famchat","width="+Math.round(screen.availWidth/4)+",height="+screen.availHeight+",left=0,top=0")}
+function chatShortcut(){const only=document.body.classList.contains("chatonly");
+ open(`<h3>📲 הצ'אט כקיצור נפרד</h3><div class="note" style="margin:0 0 8px">הצ'אט נפתח כדף משלו, בלי האתר, ואפשר להתקין אותו כאפליקציה עם קיצור בשולחן העבודה או במסך הבית.</div>
+ <div class="actions" style="justify-content:flex-start">${only?"":`<button onclick="location.href='/chat.html'">פתיחת דף הצ'אט</button><button class="sec" onclick="chatPopup()">פתיחה בחלון נפרד (רבע מסך משמאל)</button>`}${only&&deferredInstall?`<button onclick="chatInstallNow()">📲 התקנה מיידית</button>`:""}</div>
+ ${only?`<div class="bet-sub">סידור החלון (במחשב)</div><div class="actions" style="justify-content:flex-start"><button onclick="chatLayout(.25)">רבע מסך משמאל</button><button class="sec" onclick="chatLayout(.5)">חצי מסך משמאל</button><button class="sec" onclick="chatLayout(.25,.5)">רבע עליון שמאלי</button></div><div class="note">הדפדפן זוכר את הגודל והמיקום לפעם הבאה.</div>`:""}
+ <div class="bet-sub">איך מוסיפים קיצור</div>
+ <ul style="margin:6px 18px;line-height:1.7"><li><b>מחשב (Chrome / Edge):</b> פותחים את דף הצ'אט, לוחצים ⋮ ואז "שמירה ושיתוף" ← "התקנת הדף כאפליקציה" (או "יצירת קיצור"), ומסמנים "פתיחה כחלון". נוצר קיצור בשולחן העבודה.</li><li><b>אייפון:</b> פותחים את דף הצ'אט ב-Safari, "שיתוף" ← "הוספה למסך הבית".</li><li><b>אנדרואיד:</b> ⋮ ← "התקנת אפליקציה" או "הוספה למסך הבית".</li></ul>
+ <div class="note">קישור ישיר: <b dir="ltr">${esc(location.origin)}/chat.html</b></div>
+ <div class="actions"><button class="sec" onclick="A.close()">סגירה</button></div>`)}
 function chatToggle(o){CH.open=o===undefined?!CH.open:o;$("chat").classList.toggle("open",CH.open);
  if(CH.open){CH.unreadFrom=seen();CH.stick=true;CH.sig="";chatRender();chatLoad();schedCount()}else{CH.unreadFrom=0;chatBadge()}}
 /* פעולות על הודעות */
@@ -1599,10 +1616,11 @@ function famWeekEvents(today){
    if(p.anniv&&p.spouse){const q=FAM_L.find(x=>x.id===p.spouse);if(q&&!p.dead&&!q.dead&&p.id<q.id&&hit(p.anniv)&&yrs(p.anniv)!==0)out.push({t:"a",p,q,iso,i,n:yrs(p.anniv)})}})}
  const bm=new Set(out.filter(e=>e.t==="bm").map(e=>e.p.id+e.iso));
  return{out:out.filter(e=>!(e.t==="b"&&bm.has(e.p.id+e.iso))),todayIdx:dow}}
-function milestones(){const out=[];if(!D)return out;const now=Date.now();
+function milestones(){const out=[];if(!D)return out;
  D.ms.forEach(m=>{if(!m.claimed||!(m.goalPct>0))return;const pr=m.tot/m.goalPct*100,mx=[100,75,50,25].find(x=>pr>=x);if(!mx)return;
-  const k="ms_"+m.id+"_"+mx;let ts=0;try{ts=+localStorage.getItem(k)||0;if(!ts){ts=now;localStorage.setItem(k,String(ts));out.fresh=true}}catch(e){ts=now}
-  if(now-ts<864e5)out.push({m,mx})});return out}
+  let seen=false;try{seen=!!localStorage.getItem("mss_"+m.id+"_"+mx);if(!seen&&!localStorage.getItem("msc_"+m.id+"_"+mx)){localStorage.setItem("msc_"+m.id+"_"+mx,"1");out.fresh=true}}catch(e){}
+  if(!seen)out.push({m,mx})});return out}
+function msOpen(id,mx){try{localStorage.setItem("mss_"+id+"_"+mx,"1")}catch(e){}renderRibbon();const r=D.ms.findIndex(m=>m.id===id);if(r>=0)tileOpen(r)}
 function renderRibbon(){const el=$("famRibbon"),R=famWeekEvents(),ti=R.todayIdx,ev=R.out,mil=milestones();
  if(!ev.length&&!mil.length){el.hidden=true;el.innerHTML="";return}
  const nm=e=>e.t==="a"?esc(e.p.name)+" ו"+esc(e.q.name):esc(e.p.name),rnd=n=>n>0&&n%10===0;
@@ -1618,7 +1636,7 @@ function renderRibbon(){const el=$("famRibbon"),R=famWeekEvents(),ti=R.todayIdx,
  const td=ev.filter(e=>e.i===ti),before=ev.filter(e=>e.i<ti),later=ev.filter(e=>e.i>ti&&e.i<7),next=ev.filter(e=>e.i>=7);
  const row=(t,a)=>a.length?`<div class="fr-soon"><b>${t}</b>${chips(a)}</div>`:"";
  el.hidden=false;
- el.innerHTML=mil.map(x=>`<div class="fr-card ms" onclick="$('tiles').scrollIntoView({block:'center'})"><span class="fr-e">${x.mx>=100?"🏆":"🎯"}</span><div><b>🎉 ${esc(x.m.name)} ${x.mx>=100?"הגיע/ה ליעד!":"הגיע/ה ל-"+x.mx+"% מהיעד!"} 🏅</b><small>כל הכבוד! המשך כך</small></div></div>`).join("")+td.map(e=>`<div class="fr-card" onclick="famOpen('${esc(e.p.id)}')"><span class="fr-e">${ico(e)}</span><div><b>🎉 ${greet(e)} 🎊</b><small>${esc(hl(e.iso))} · היום</small></div></div>`).join("")
+ el.innerHTML=mil.map(x=>`<div class="fr-card ms" role="button" tabindex="0" onclick="msOpen('${esc(x.m.id)}',${x.mx})" onkeydown="if(event.key==='Enter')msOpen('${esc(x.m.id)}',${x.mx})"><span class="fr-e">${x.mx>=100?"🏆":"🎯"}</span><div><b>${esc(x.m.name)} ${x.mx>=100?"הגיע/ה ליעד!":"הגיע/ה ל-"+x.mx+"% מהיעד"}</b><small>לחצו לפרטים וסטטיסטיקות</small></div></div>`).join("")+td.map(e=>`<div class="fr-card" onclick="famOpen('${esc(e.p.id)}')"><span class="fr-e">${ico(e)}</span><div><b>🎉 ${greet(e)} 🎊</b><small>${esc(hl(e.iso))} · היום</small></div></div>`).join("")
   +row("🎈 השבוע היה:",before)+row("🎊 בהמשך השבוע:",later)+row("🥳 בשבוע הבא יהיה:",next)
   +(before.length||later.length||next.length?`<div class="fr-soon" style="justify-content:center">🎉🎈 מזל טוב לכל החוגגים! 🎈🎉</div>`:"");
  if(td.length||mil.fresh)try{const k="famconf"+ilToday()+(mil.fresh?"m":"");if(!localStorage.getItem(k)||mil.fresh){localStorage.setItem(k,"1");confetti()}}catch(x){}}
