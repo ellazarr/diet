@@ -610,6 +610,7 @@ dialog.wide{max-width:680px}
 .acc .car{margin-inline-start:auto;order:3;font-size:24px;transition:transform .25s;color:var(--gold)}
 .acc[aria-expanded=true] .car{transform:rotate(180deg)}
 .acc-body[hidden]{display:none}
+body.popwin #chPop{display:none}
 </style>
 </head>
 <body>
@@ -668,7 +669,7 @@ dialog.wide{max-width:680px}
 <aside id="chat" aria-label="צ'אט המשפחה">
   <div id="rxPop" class="rxpop"></div>
   <div id="cmenu" class="cmenu"></div>
-  <div class="ch-h"><div class="ch-t"><b>💬 צ'אט המשפחה</b><div class="ch-av" id="chAv"></div><small id="chSub"></small></div><div class="ch-hb"><button class="ib" id="chShort" title="קיצור לצ'אט בשולחן העבודה / במסך הבית" onclick="chatShortcut()">📲</button><button class="ib" id="chBell" title="התראות לטלפון">🔔</button><button class="ib" id="chSearchBtn" title="חיפוש בצ'אט">🔍</button><button class="ib" onclick="chatToggle(false)" title="סגירה">✕</button></div></div>
+  <div class="ch-h"><div class="ch-t"><b>💬 צ'אט המשפחה</b><div class="ch-av" id="chAv"></div><small id="chSub"></small></div><div class="ch-hb"><button class="ib" id="chPop" title="חלון צף בצד שמאל (רבע מסך)" onclick="chatPopup()">↗</button><button class="ib" id="chShort" title="קיצור לצ'אט בשולחן העבודה / במסך הבית" onclick="chatShortcut()">📲</button><button class="ib" id="chBell" title="התראות לטלפון">🔔</button><button class="ib" id="chSearchBtn" title="חיפוש בצ'אט">🔍</button><button class="ib" onclick="chatToggle(false)" title="סגירה">✕</button></div></div>
   <div class="ch-tabs" id="chTabs"><button class="on" data-t="chat">💬 צ'אט</button><button data-t="pins">📌 הצמדות</button><button data-t="files">🖼️ מדיה וקבצים</button></div>
   <div class="ch-search" id="chSearch" hidden><input id="chSearchIn" placeholder="חיפוש בצ'אט"><span id="chSearchCnt"></span></div>
   <div class="ch-pin" id="chPin" hidden></div>
@@ -1368,15 +1369,17 @@ async function chatLoad(){const c=chatTok();if(!c){chatRender();return}
  chatBadge()}
 function chatInstallNow(){if(!deferredInstall)return;deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null});A.close()}
 function chatLayout(fw,fh){fh=fh||1;
+ if(window.name!=="famchat"){toast("סידור החלון זמין רק בחלון הצף. לחצו על ↗ כדי לפתוח אותו");return}
  try{const W=Math.round(screen.availWidth*fw),H=Math.round(screen.availHeight*fh),L=screen.availLeft||0,T0=screen.availTop||0;window.resizeTo(W,H);window.moveTo(L,T0);localStorage.setItem("chat_layout",String(fw));toast("הצ'אט סודר בצד שמאל של המסך")}
  catch(e){toast("הדפדפן לא מאפשר לשנות את גודל החלון כאן. אפשר לגרור אותו לקצה השמאלי")}}
-function chatPopup(){window.open("/chat.html","famchat","width="+Math.round(screen.availWidth/4)+",height="+screen.availHeight+",left=0,top=0")}
+function chatPopup(){const l=screen.availLeft||0,t=screen.availTop||0;window.open("/chat.html","famchat","popup=yes,width="+Math.round(screen.availWidth/4)+",height="+screen.availHeight+",left="+l+",top="+t)}
+function chatHome(){if(window.name==="famchat"&&window.opener&&!window.opener.closed){window.opener.focus()}else location.href="/"}
 function chatShortcut(){const only=document.body.classList.contains("chatonly");
- open(`<h3>📲 הצ'אט כקיצור נפרד</h3><div class="note" style="margin:0 0 8px">הצ'אט נפתח כדף משלו, בלי האתר, ואפשר להתקין אותו כאפליקציה עם קיצור בשולחן העבודה או במסך הבית.</div>
+ open(`<h3>📲 הצ'אט כקיצור נפרד</h3>${location.protocol==="file:"?`<div class="note" style="color:var(--neg);font-weight:700">שים לב: הדף נפתח מקובץ במחשב ולא מהאתר. כדי להתקין, פותחים את כתובת האתר (https) אחרי שהגרסה הועלתה.</div>`:""}<div class="note" style="margin:0 0 8px">הצ'אט נפתח כדף משלו, בלי האתר, ואפשר להתקין אותו כאפליקציה עם קיצור בשולחן העבודה או במסך הבית.</div>
  <div class="actions" style="justify-content:flex-start">${only?"":`<button onclick="location.href='/chat.html'">פתיחת דף הצ'אט</button><button class="sec" onclick="chatPopup()">פתיחה בחלון נפרד (רבע מסך משמאל)</button>`}${only&&deferredInstall?`<button onclick="chatInstallNow()">📲 התקנה מיידית</button>`:""}</div>
- ${only?`<div class="bet-sub">סידור החלון (במחשב)</div><div class="actions" style="justify-content:flex-start"><button onclick="chatLayout(.25)">רבע מסך משמאל</button><button class="sec" onclick="chatLayout(.5)">חצי מסך משמאל</button><button class="sec" onclick="chatLayout(.25,.5)">רבע עליון שמאלי</button></div><div class="note">הדפדפן זוכר את הגודל והמיקום לפעם הבאה.</div>`:""}
+ ${window.name==="famchat"?`<div class="bet-sub">סידור החלון (במחשב)</div><div class="actions" style="justify-content:flex-start"><button onclick="chatLayout(.25)">רבע מסך משמאל</button><button class="sec" onclick="chatLayout(.5)">חצי מסך משמאל</button><button class="sec" onclick="chatLayout(.25,.5)">רבע עליון שמאלי</button></div><div class="note">הדפדפן זוכר את הגודל והמיקום לפעם הבאה.</div>`:""}
  <div class="bet-sub">איך מוסיפים קיצור</div>
- <ul style="margin:6px 18px;line-height:1.7"><li><b>מחשב (Chrome / Edge):</b> פותחים את דף הצ'אט, לוחצים ⋮ ואז "שמירה ושיתוף" ← "התקנת הדף כאפליקציה" (או "יצירת קיצור"), ומסמנים "פתיחה כחלון". נוצר קיצור בשולחן העבודה.</li><li><b>אייפון:</b> פותחים את דף הצ'אט ב-Safari, "שיתוף" ← "הוספה למסך הבית".</li><li><b>אנדרואיד:</b> ⋮ ← "התקנת אפליקציה" או "הוספה למסך הבית".</li></ul>
+ <ul style="margin:6px 18px;line-height:1.7"><li><b>מחשב (Chrome / Edge):</b> פותחים את דף הצ'אט, לוחצים ⋮ ואז "הפעלת Cast, שמירה ושיתוף" ← "התקנת הדף כאפליקציה" (או "יצירת קיצור…"), ומסמנים "פתיחה כחלון". נוצר קיצור בשולחן העבודה.</li><li><b>אייפון:</b> פותחים את דף הצ'אט ב-Safari, "שיתוף" ← "הוספה למסך הבית".</li><li><b>אנדרואיד:</b> ⋮ ← "התקנת אפליקציה" או "הוספה למסך הבית".</li></ul>
  <div class="note">קישור ישיר: <b dir="ltr">${esc(location.origin)}/chat.html</b></div>
  <div class="actions"><button class="sec" onclick="A.close()">סגירה</button></div>`)}
 function chatToggle(o){CH.open=o===undefined?!CH.open:o;$("chat").classList.toggle("open",CH.open);
